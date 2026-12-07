@@ -1,0 +1,9 @@
+{
+  "name": "wahaj",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "test": "tsx --test tests/*.test.ts",
+    "db:test": "bash tests/db/run.sh"
+  }
+}

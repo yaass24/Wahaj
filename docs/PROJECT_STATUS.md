@@ -1,0 +1,27 @@
+# Project Status
+
+Updated 2026-12-08. Status labels: Implemented · Tested · Deployed · Awaiting credentials · Awaiting approval · Not implemented.
+
+**Environment limit this session:** npm registry access was blocked, so no framework packages (Next.js, Expo, Supabase client) could be installed, and no web or mobile build has been run.
+
+| Area | Status |
+|---|---|
+| Monorepo root, workspace config | Implemented |
+| Design tokens (new palette), CSS vars, Tailwind preset | Implemented · Tested (palette + WCAG contrast) |
+| DB migration 0001: enums, business-day function | Implemented · Tested (applies on PG16) |
+| DB migration 0002: profiles, settings, admin RBAC, taxonomy, skills, follows, blocks | Implemented · Tested (applies) — RLS **not yet written** |
+| DB: content, trust, companies, messaging, notifications, moderation, audit | Not implemented |
+| RLS policies + RLS tests | Not implemented |
+| Web app (Next.js) | Not implemented |
+| Mobile app (Expo) | Not implemented |
+| Admin portal | Not implemented |
+| Cloudflare / CI | Not implemented |
+| Supabase project, deployment | Awaiting credentials |
+| Original logo vectors (dark + white) | Awaiting owner |
+
+## Next steps (in order)
+1. Migrations 0003–0007 (works/boards/social, verification/reviews, companies/opportunities, messaging/notifications/reports/audit, functions) and 0008 RLS, plus SQL RLS tests in `tests/db/`.
+2. Shared packages: `shared` (business rules, status transitions), `localization` (ar/en), `validation`.
+3. `apps/web` Next.js + Tailwind using the token preset; OpenNext + Wrangler config.
+4. `apps/mobile` Expo Router app using the same tokens; FLAG_SECURE / iOS capture detection.
+5. GitHub Actions: tests, migration check, builds.

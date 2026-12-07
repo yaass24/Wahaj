@@ -1,0 +1,13 @@
+# Decision Log
+
+| Date | Decision | Status |
+|---|---|---|
+| 2026-12-08 | Repository was empty (README only); full monorepo initialized. | Done |
+| 2026-12-08 | Visual identity: clean burgundy and neutral palette replaces the original multi-colour palette (owner instruction). Category colour accents removed from the schema. | Approved by owner |
+| 2026-12-08 | Muted text #737373 fails AA on #F7F7F7; rule: no muted body text on gray surfaces. | Technical, needs owner awareness |
+| 2026-12-08 | Business days exclude Fri/Sat (GCC); public holidays not modelled in the MVP. | Provisional |
+| 2026-12-08 | Taxonomy is limited to two category levels plus skills. | Done |
+| 2026-12-08 | Skills are soft-archived to keep verification and audit history. | Done |
+| 2026-12-08 | Email stays only in auth.users; optional location and links are in separate rows with an `is_public` flag so RLS can hide them. | Done |
+| — | Recommendations use the same request → accept workflow as reviews (provisional, section 28). | Awaiting owner confirmation |
+| — | Next.js on Cloudflare via OpenNext (`@opennextjs/cloudflare`); to be verified against current Cloudflare docs at install time. | Planned |
