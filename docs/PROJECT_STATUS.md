@@ -11,11 +11,14 @@ Updated 2026-12-08. Status labels: Implemented · Tested · Deployed · Awaiting
 | DB migration 0001: enums, business-day function | Implemented · Tested (applies on PG16) |
 | DB migration 0002: profiles, settings, admin RBAC, taxonomy, skills, follows, blocks | Implemented · Tested (applies) — RLS **not yet written** |
 | DB: content, trust, companies, messaging, notifications, moderation, audit | Not implemented |
-| RLS policies + RLS tests | Not implemented |
+| RLS for accounts/taxonomy/follows/blocks (migration 0003) | Implemented · Tested (23 checks) |
+| RLS for content, trust, companies, messaging | Not implemented |
+| CI (unit, migrations+RLS, secret scan) | Implemented · not yet run on GitHub |
 | Web app (Next.js) | Not implemented |
 | Mobile app (Expo) | Not implemented |
 | Admin portal | Not implemented |
-| Cloudflare / CI | Not implemented |
+| Cloudflare deployment | Not implemented — owner chose Cloudflare; needs Account ID + API token |
+| Editorial redesign (reference: portfolio site) | Design preview awaiting owner approval |
 | Supabase project, deployment | Awaiting credentials |
 | Logo: dark PNG supplied; white variant derived | Awaiting owner confirmation of white variant |
 | Typography tokens, self-hosted font setup, script detection | Implemented · Tested (unit). WOFF2 files not yet copied (needs `pnpm install` + sync script) |
