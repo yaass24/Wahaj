@@ -17,7 +17,7 @@ Updated 2026-12-08. Status labels: Implemented · Tested · Deployed · Awaiting
 | Web app (Next.js) | Not implemented |
 | Mobile app (Expo) | Not implemented |
 | Admin portal | Not implemented |
-| Cloudflare deployment | Not implemented — owner chose Cloudflare; needs Account ID + API token |
+| Cloudflare: static preview via Workers + GitHub auto-deploy (wrangler.jsonc, site/) | Configured · awaiting owner to connect repo in dashboard |
 | Editorial redesign (reference: portfolio site) | Design preview awaiting owner approval |
 | Supabase project, deployment | Awaiting credentials |
 | Logo: dark PNG supplied; white variant derived | Awaiting owner confirmation of white variant |

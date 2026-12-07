@@ -1,0 +1,7 @@
+// Cloudflare Workers (static assets). Serves ./site until the Next.js app replaces it.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wahaj",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site", "not_found_handling": "404-page" }
+}
