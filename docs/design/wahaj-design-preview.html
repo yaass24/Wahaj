@@ -50,22 +50,24 @@ footer img{height:28px}
 .cover .bar{position:absolute;top:16px;inset-inline:16px;display:flex;justify-content:space-between}
 .ic{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.9);display:grid;place-items:center;border:0}
 .ic svg{width:18px;height:18px;fill:none;stroke:#171717;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.sheet{margin-top:-28px;background:#fff;border-radius:28px 28px 0 0;position:relative;flex:1;overflow:visible;padding:0 20px 90px}
-.idrow{display:flex;gap:14px;align-items:flex-end;margin-top:-34px}
-.av{width:76px;height:76px;border-radius:22px;border:4px solid #fff;background:var(--b);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:700;flex:none}
-.idrow h2{font-size:22px;font-weight:700;display:flex;align-items:center;gap:6px}.idrow small{display:block;font-size:13px;color:var(--m);margin-top:2px}
+.sheet{margin-top:-24px;background:#fff;border-radius:24px 24px 0 0;position:relative;flex:1;overflow:visible;padding:0 20px 96px}
+.idrow{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.av{width:84px;height:84px;border-radius:24px;border:4px solid #fff;background:var(--b);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:700;margin-top:-42px}
+.idrow h2{font-size:22px;font-weight:700;display:flex;align-items:center;gap:6px;line-height:1.3}.idrow small{display:block;font-size:14px;color:var(--m);margin-top:2px}
 .vb{width:18px;height:18px;fill:none;stroke:var(--b);stroke-width:2}
-.skills{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
-.skills span{font-size:12px;font-weight:500;padding:6px 10px;border-radius:999px;background:var(--g)}
+.skills{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 20px}
+.skills span{font-size:12px;font-weight:500;padding:6px 10px;border-radius:999px;background:var(--g);display:inline-flex;align-items:center;gap:4px}
 .skills span.v{background:rgba(107,15,43,.08);color:var(--b)}
-.stats{display:flex;justify-content:space-between;padding:4px 4px 0}
-.stats div{text-align:center;flex:1}.stats b{display:block;font-size:22px;font-weight:600}.stats span{font-size:12px;color:var(--m)}
-.stats div:not(.on) b{color:var(--m)}
-.tabline{height:2px;background:var(--l);margin:12px 0 16px;position:relative}.tabline:after{content:"";position:absolute;inset-inline-start:0;width:33%;height:2px;background:var(--b)}
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pgrid .tile:nth-child(3n+1){grid-row:span 2}
-.pgrid .tile{min-height:120px}
-.msg{position:absolute;bottom:14px;inset-inline:14px;background:#171717;color:#fff;border-radius:18px;padding:12px 12px 12px 16px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.skills svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--l);border-bottom:1px solid var(--l);padding:14px 0}
+.stats div{text-align:center}.stats div+div{border-inline-start:1px solid var(--l)}
+.stats b{display:block;font-size:20px;font-weight:600}.stats span{font-size:12px;color:var(--m)}
+.ptabs{display:flex;gap:22px;margin:16px 0 14px;font-size:14px;font-weight:500;color:var(--m)}
+.ptabs span.on{color:var(--b);box-shadow:inset 0 -2px 0 var(--b);padding-bottom:6px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:110px;gap:10px}
+.pgrid .tile{border-radius:14px;border:1px solid var(--l)}
+.pgrid .tile:nth-child(1),.pgrid .tile:nth-child(4){grid-row:span 2}
+.msg{position:absolute;bottom:16px;inset-inline:20px;background:#171717;color:#fff;border-radius:16px;padding:10px 10px 10px 16px;padding-inline-start:16px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
 .msg .send{width:36px;height:36px;background:#fff;border-radius:10px;display:grid;place-items:center}
 .msg .send svg{width:18px;height:18px;fill:none;stroke:#171717;stroke-width:1.8}
 .cap2{font-size:12px;color:var(--m);text-align:center;margin-top:10px}
@@ -96,10 +98,10 @@ footer img{height:28px}
 
 <section class="view" id="profile"><div class="stage">
  <div><div class="phone"><div class="cover" id="cover"></div><div class="sheet">
-  <div class="idrow"><div class="av">ر</div><div><h2><span data-t="pname"></span><svg class="vb" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></h2><small data-t="prole"></small></div></div>
+  <div class="idrow"><div class="av" id="avl">ر</div><div><h2><span data-t="pname"></span><svg class="vb" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></h2><small data-t="prole"></small></div></div>
   <div class="skills" id="skills"></div>
   <div class="stats"><div class="on"><b>48</b><span data-t="st1"></span></div><div><b>2.4k</b><span data-t="st2"></span></div><div><b>12</b><span data-t="st3"></span></div></div>
-  <div class="tabline"></div><div class="pgrid" id="pgrid"></div>
+  <div class="ptabs" id="ptabs"></div><div class="pgrid" id="pgrid"></div>
  </div><div class="msg"><span data-t="msg"></span><span class="send"><svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></span></div></div><p class="cap2" data-t="c1"></p></div>
 </div></section>
 
@@ -114,8 +116,8 @@ footer img{height:28px}
 </div></div><p class="cap2" data-t="c2"></p></div></div></section>
 
 <script>
-const T={ar:{n1:'اكتشف',n2:'المواهب',n3:'الفرص',n4:'عن وهج',login:'تسجيل الدخول',join:'انضم إلى المجتمع',explore:'استكشف الأعمال',kick:'مجتمع إبداعي ومهني',hero:'لكل موهبة<br><em>وهج</em>',heroP:'وهج مساحة تعرض فيها ما تتقنه فعلًا: أعمال أصلية، ومهارات موثّقة، وفرص تأتي إليك — بغض النظر عن شهادتك أو خبرتك السابقة.',s1k:'كيف يعمل',s1h:'من المهارة إلى الفرصة، عبر عمل حقيقي.',s1p:'أضف مهاراتك، انشر أعمالك الأصلية، واطلب توثيق المهارة من فريق وهج. الشركات الموثقة تكتشفك من خلال ما تنجزه.',f1h:'ملف يشبهك',f1p:'صمّم صفحتك بالكتل والقوالب: معرض، مشاريع، مهارات، توصيات.',f2h:'مهارات موثّقة',f2p:'شارة التوثيق تُمنح لكل مهارة على حدة بعد مراجعة دليل أصلي.',f3h:'فرص من شركات موثّقة',f3p:'وظائف، عمل حر، تعاون، تطوع، ومسابقات من جهات معتمدة.',joinH:'ابدأ،<br>واجعل <em>موهبتك</em> تُرى.',foot:'© 2026 وهج · الشروط · الخصوصية · إرشادات المجتمع',pname:'ريم العتيبي',prole:'مصممة ورسامة · الرياض',st1:'عمل',st2:'متابع',st3:'تقييم',msg:'أرسل رسالة',c1:'يُخفى زر الرسالة إذا كانت إعدادات الخصوصية لا تسمح.',lh:'أهلًا بك في وهج',lp:'سجّل دخولك أو أنشئ حسابًا في ثوانٍ',google:'المتابعة مع Google',or:'أو',email:'البريد الإلكتروني',pass:'كلمة المرور',noacc:'ليس لديك حساب؟',c2:'عند أول دخول بـ Google يُطلب تأكيد العمر 18+ ونوع الحساب.',sk:['رسم رقمي ✓','تصميم هوية ✓','خط عربي','طباعة'],cap:['ريم · خط عربي','سلمان · برمجة','نورة · تصوير','د. هيا · بحث علمي','فهد · موسيقى','عمر · شعر','لمى · رسم','بدر · تصميم ثلاثي الأبعاد'],poem:'«ما الضوءُ إلا يدٌ تعلّمت الصبرَ على العتمة»',poemBy:'عمر · كتابة'},
-en:{n1:'Discover',n2:'Talent',n3:'Opportunities',n4:'About',login:'Log in',join:'Join the community',explore:'Explore work',kick:'A creative & professional community',hero:'Every Talent<br>Has a <em>Spark</em>',heroP:'WAHAJ is where you show what you can actually do: original work, verified skills, and opportunities that find you — whatever your degree or background.',s1k:'How it works',s1h:'From skill to opportunity, through real work.',s1p:'Add your skills, publish original work, and request skill verification from the WAHAJ team. Verified companies discover you by what you make.',f1h:'A profile that is yours',f1p:'Build your page from blocks and templates: gallery, projects, skills, recommendations.',f2h:'Verified skills',f2p:'Badges are granted per skill, after review of original evidence.',f3h:'Opportunities from verified companies',f3p:'Jobs, freelance, collaborations, volunteering and competitions.',joinH:'Start, and let<br>your <em>talent</em> be seen.',foot:'© 2026 WAHAJ · Terms · Privacy · Community guidelines',pname:'Reem Alotaibi',prole:'Designer & illustrator · Riyadh',st1:'Works',st2:'Followers',st3:'Reviews',msg:'Send a message',c1:'The message button is hidden when privacy settings do not allow it.',lh:'Welcome to WAHAJ',lp:'Log in or create an account in seconds',google:'Continue with Google',or:'or',email:'Email',pass:'Password',noacc:'No account?',c2:'On first Google sign-in we ask for 18+ confirmation and account type.',sk:['Digital painting ✓','Brand identity ✓','Calligraphy','Printmaking'],cap:['Reem · Calligraphy','Salman · Code','Noura · Photography','Dr. Haya · Research','Fahad · Music','Omar · Poetry','Lama · Illustration','Bader · 3D design'],poem:'“Light is only a hand that learned patience with the dark.”',poemBy:'Omar · Writing'}};
+const T={ar:{n1:'اكتشف',n2:'المواهب',n3:'الفرص',n4:'عن وهج',login:'تسجيل الدخول',join:'انضم إلى المجتمع',explore:'استكشف الأعمال',kick:'مجتمع إبداعي ومهني',hero:'لكل موهبة<br><em>وهج</em>',heroP:'وهج مساحة تعرض فيها ما تتقنه فعلًا: أعمال أصلية، ومهارات موثّقة، وفرص تأتي إليك — بغض النظر عن شهادتك أو خبرتك السابقة.',s1k:'كيف يعمل',s1h:'من المهارة إلى الفرصة، عبر عمل حقيقي.',s1p:'أضف مهاراتك، انشر أعمالك الأصلية، واطلب توثيق المهارة من فريق وهج. الشركات الموثقة تكتشفك من خلال ما تنجزه.',f1h:'ملف يشبهك',f1p:'صمّم صفحتك بالكتل والقوالب: معرض، مشاريع، مهارات، توصيات.',f2h:'مهارات موثّقة',f2p:'شارة التوثيق تُمنح لكل مهارة على حدة بعد مراجعة دليل أصلي.',f3h:'فرص من شركات موثّقة',f3p:'وظائف، عمل حر، تعاون، تطوع، ومسابقات من جهات معتمدة.',joinH:'ابدأ،<br>واجعل <em>موهبتك</em> تُرى.',foot:'© 2026 وهج · الشروط · الخصوصية · إرشادات المجتمع',pname:'ريم العتيبي',prole:'مصممة ورسامة · الرياض',st1:'عمل',st2:'متابع',st3:'تقييم',pt:['الأعمال','البوردات','عن ريم','التوصيات'],msg:'أرسل رسالة',c1:'يُخفى زر الرسالة إذا كانت إعدادات الخصوصية لا تسمح.',lh:'أهلًا بك',lp:'سجّل دخولك أو أنشئ حسابًا في ثوانٍ',google:'المتابعة مع Google',or:'أو',email:'البريد الإلكتروني',pass:'كلمة المرور',noacc:'ليس لديك حساب؟',c2:'عند أول دخول بـ Google يُطلب تأكيد العمر 18+ ونوع الحساب.',sk:['+رسم رقمي','+تصميم هوية','خط عربي','طباعة'],cap:['ريم · خط عربي','سلمان · برمجة','نورة · تصوير','د. هيا · بحث علمي','فهد · موسيقى','عمر · شعر','لمى · رسم','بدر · تصميم ثلاثي الأبعاد'],poem:'«ما الضوءُ إلا يدٌ تعلّمت الصبرَ على العتمة»',poemBy:'عمر · كتابة'},
+en:{n1:'Discover',n2:'Talent',n3:'Opportunities',n4:'About',login:'Log in',join:'Join the community',explore:'Explore work',kick:'A creative & professional community',hero:'Every Talent<br>Has a <em>Spark</em>',heroP:'WAHAJ is where you show what you can actually do: original work, verified skills, and opportunities that find you — whatever your degree or background.',s1k:'How it works',s1h:'From skill to opportunity, through real work.',s1p:'Add your skills, publish original work, and request skill verification from the WAHAJ team. Verified companies discover you by what you make.',f1h:'A profile that is yours',f1p:'Build your page from blocks and templates: gallery, projects, skills, recommendations.',f2h:'Verified skills',f2p:'Badges are granted per skill, after review of original evidence.',f3h:'Opportunities from verified companies',f3p:'Jobs, freelance, collaborations, volunteering and competitions.',joinH:'Start, and let<br>your <em>talent</em> be seen.',foot:'© 2026 WAHAJ · Terms · Privacy · Community guidelines',pname:'Reem Alotaibi',prole:'Designer & illustrator · Riyadh',st1:'Works',st2:'Followers',st3:'Reviews',pt:['Works','Boards','About','Recommendations'],msg:'Send a message',c1:'The message button is hidden when privacy settings do not allow it.',lh:'Welcome',lp:'Log in or create an account in seconds',google:'Continue with Google',or:'or',email:'Email',pass:'Password',noacc:'No account?',c2:'On first Google sign-in we ask for 18+ confirmation and account type.',sk:['+Digital painting','+Brand identity','Calligraphy','Printmaking'],cap:['Reem · Calligraphy','Salman · Code','Noura · Photography','Dr. Haya · Research','Fahad · Music','Omar · Poetry','Lama · Illustration','Bader · 3D design'],poem:'“Light is only a hand that learned patience with the dark.”',poemBy:'Omar · Writing'}};
 // Original generative artworks (no third-party media)
 function rnd(s){return()=>(s=Math.sin(s)*10000,s-Math.floor(s))}
 const art={
@@ -138,8 +140,8 @@ function render(){const t=T[L];document.documentElement.lang=L;document.document
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=t[e.dataset.h]);
  document.getElementById('wall').innerHTML=wall();
  document.getElementById('cover').innerHTML=svg('orbs',11,390,330)+'<div class="bar"><button class="ic" aria-label="back"><svg viewBox="0 0 24 24"><path d="'+(L=='ar'?'m9 18 6-6-6-6':'m15 18-6-6 6-6')+'"/></svg></button><button class="ic" aria-label="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div>';
- document.getElementById('skills').innerHTML=t.sk.map(s=>`<span class="${s.includes('✓')?'v':''}">${s}</span>`).join('');
- document.getElementById('pgrid').innerHTML=['cal','grid','dune','orbs','lines','wave'].map((k,i)=>`<div class="tile">${svg(k,i+20)}</div>`).join('');
+ document.getElementById('skills').innerHTML=t.sk.map(s=>s[0]=='+'?`<span class="v"><svg viewBox="0 0 24 24" aria-label="verified"><path d="m5 12 5 5L20 7"/></svg>${s.slice(1)}</span>`:`<span>${s}</span>`).join('');
+ document.getElementById('ptabs').innerHTML=t.pt.map((x,i)=>`<span class="${i?'':'on'}">${x}</span>`).join('');document.getElementById('avl').textContent=t.pname[0];document.getElementById('pgrid').innerHTML=['cal','grid','wave','dune','lines','orbs'].map((k,i)=>`<div class="tile">${svg(k,i+20)}</div>`).join('');
  document.getElementById('lang').textContent=L=='ar'?'English':'العربية';}
 document.querySelector('.switch').onclick=e=>{const v=e.target.dataset.v;if(!v)return;document.querySelectorAll('.switch [data-v]').forEach(b=>b.classList.toggle('on',b==e.target));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==v))};
 document.getElementById('lang').onclick=()=>{L=L=='ar'?'en':'ar';render()};render();
