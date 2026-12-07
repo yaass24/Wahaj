@@ -13,3 +13,4 @@
 | — | Next.js on Cloudflare via OpenNext (`@opennextjs/cloudflare`); to be verified against current Cloudflare docs at install time. | Planned |
 | 2026-12-08 | Google sign-in via Supabase Auth (owner request). OAuth signups are created unconfirmed and gated until 18+ confirmation in onboarding (migration 0004). Needs Google OAuth client ID/secret in Supabase. | Implemented in DB · Tested |
 | 2026-12-08 | Art direction: editorial portfolio style (laptop) + cover-photo profile (mobile), white theme. Preview: docs/design/wahaj-design-preview.html. | Awaiting owner approval |
+| 2026-12-08 | Owner's HCI framework adopted as standing guideline (docs/HCI_GUIDELINES.md). Expert review of preview fixed: 36px icon buttons → 44px (Fitts), hover-only creator captions now always visible on touch devices (visibility/universal usability). | Done |

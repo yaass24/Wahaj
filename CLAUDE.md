@@ -15,6 +15,7 @@ Clean, minimal, content-first. Palette: burgundy #6B0F2B (sidebar, primary, acti
 pnpm monorepo: `apps/web` (Next.js + TS + Tailwind, Cloudflare Workers via OpenNext), `apps/mobile` (Expo + Expo Router; not a WebView), `packages/*` (tokens, shared rules, types, validation, localization, api-client), `supabase/` (Postgres, Auth, Realtime, RLS), Cloudflare R2 for media (private originals, signed URLs).
 
 ## Rules
+- Apply `docs/HCI_GUIDELINES.md` (owner's standing HCI/UX framework) to every screen: Nielsen, Shneiderman, Fitts/Hick, WCAG 2.2 AA, 44px targets, labels not placeholders, clear states, no fabricated test results.
 - Authorization in DB (RLS + security-definer RPCs) and server; never trust client roles. Never ship the service-role key to clients.
 - No hardcoded UI strings; ar (RTL) + en (LTR) resources.
 - No secrets in git. `.env.example` holds placeholders only.
