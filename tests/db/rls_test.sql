@@ -21,12 +21,13 @@ insert into categories (id, slug, name_ar, name_en) values ('aaaaaaaa-0000-0000-
 insert into skills (id, category_id, slug, name_ar, name_en) values ('bbbbbbbb-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 'portrait', 'تصوير بورتريه', 'Portrait photography');
 insert into profile_locations (user_id, country_code, city, is_public) values ('11111111-1111-1111-1111-111111111111', 'SA', 'Riyadh', false);
 
-select pg_temp.expect_fail($$insert into auth.users (email, raw_user_meta_data) values ('minor@test.local', '{}')$$, 'signup without 18+ confirmation');
+insert into auth.users (id, email, raw_user_meta_data) values ('55555555-5555-5555-5555-555555555555', 'g@test.local', '{"full_name":"Google User","username":"g.user"}');
+select pg_temp.check((select age_confirmed_at is null from profiles where id = '55555555-5555-5555-5555-555555555555'), 'Google signup creates unconfirmed profile');
 select pg_temp.check((select account_type::text from profiles where username = 'khalid') = 'individual', 'client cannot self-assign admin/unknown account type');
 
 -- Anonymous visitor
 select pg_temp.as_user(null);
-select pg_temp.check((select count(*) from profiles) = 4, 'profiles are public (BR-03)');
+select pg_temp.check((select count(*) from profiles) = 5, 'profiles are public (BR-03)');
 select pg_temp.check((select count(*) from profile_locations) = 0, 'hidden location not exposed (BR-04)');
 select pg_temp.expect_fail($$select count(*) from profile_settings$$, 'anon cannot read settings');
 select pg_temp.expect_fail($$select count(*) from admin_members$$, 'anon cannot read admin tables');
@@ -46,6 +47,15 @@ select pg_temp.expect_fail($$insert into skills (category_id, slug, name_ar, nam
 select pg_temp.expect_fail($$select admin_grant_role(auth.uid(), 'super_admin')$$, 'cannot self-grant admin');
 insert into user_follows values (auth.uid(), '22222222-2222-2222-2222-222222222222');
 select pg_temp.check((select count(*) from user_follows) = 1, 'can follow (BR-07)');
+reset role;
+
+-- Google user before/after age confirmation
+select pg_temp.as_user('55555555-5555-5555-5555-555555555555');
+select pg_temp.expect_fail($$insert into user_skills (user_id, skill_id) values (auth.uid(),'bbbbbbbb-0000-0000-0000-000000000001')$$, 'unconfirmed OAuth user cannot act');
+select pg_temp.expect_fail($$select confirm_age_and_account_type(false)$$, 'under-18 refused');
+select confirm_age_and_account_type(true);
+insert into user_skills (user_id, skill_id) values (auth.uid(),'bbbbbbbb-0000-0000-0000-000000000001');
+select pg_temp.check(true, 'confirmed OAuth user can act');
 reset role;
 
 -- Company cannot add individual skills
