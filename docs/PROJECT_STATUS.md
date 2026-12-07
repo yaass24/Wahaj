@@ -17,7 +17,9 @@ Updated 2026-12-08. Status labels: Implemented · Tested · Deployed · Awaiting
 | Admin portal | Not implemented |
 | Cloudflare / CI | Not implemented |
 | Supabase project, deployment | Awaiting credentials |
-| Original logo vectors (dark + white) | Awaiting owner |
+| Logo: dark PNG supplied; white variant derived | Awaiting owner confirmation of white variant |
+| Typography tokens, self-hosted font setup, script detection | Implemented · Tested (unit). WOFF2 files not yet copied (needs `pnpm install` + sync script) |
+| Profile builder (Notion-style blocks) | Requested 2026-12-08 · Not implemented |
 
 ## Next steps (in order)
 1. Migrations 0003–0007 (works/boards/social, verification/reviews, companies/opportunities, messaging/notifications/reports/audit, functions) and 0008 RLS, plus SQL RLS tests in `tests/db/`.

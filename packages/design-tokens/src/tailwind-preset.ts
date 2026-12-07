@@ -11,6 +11,7 @@ export default {
       danger: semantic.danger, warning: semantic.warning, success: semantic.success,
     },
     borderRadius: { none: '0', ...px(radius) },
-    fontFamily: { sans: ['IBM Plex Sans Arabic', 'IBM Plex Sans', 'system-ui', 'sans-serif'] },
+    fontFamily: { sans: ['Wahaj Sans', 'IBM Plex Sans Arabic', 'IBM Plex Sans', 'system-ui', 'sans-serif'] },
+    fontWeight: { normal: '400', medium: '500', semibold: '600', bold: '700' },
   },
 };

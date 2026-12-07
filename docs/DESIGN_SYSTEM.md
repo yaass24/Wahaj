@@ -35,13 +35,30 @@ Semantic status colours (danger, warning, success) are kept for states only, nev
 - **Categories:** neutral components (Lucide icon + label on white/gray). No colour per category.
 - **Icons:** Lucide outline only.
 - **Radius:** sm 6, md 10, lg 16. **Shadows:** none / sm / overlay only.
-- **Type:** IBM Plex Sans Arabic (ar), IBM Plex Sans (en). Scale: display 40, h1 28, h2 22, h3 18, body 16, label 14, caption 13, meta 12.
+
+## Typography (approved 2026-12-08)
+
+Source: `packages/design-tokens/src/typography.ts`. Only two UI families are allowed: **IBM Plex Sans Arabic** (Arabic) and **IBM Plex Sans** (English).
+
+| Role | Weight | Size / line height |
+|---|---|---|
+| Main headings (display, h1) | 700 | 36/48, 28/40 |
+| Section headings (h2, h3) | 600 | 22/32, 18/28 |
+| Navigation, buttons, labels | 500 | 15/22, 15/20, 14/20 |
+| Regular text | 400 | body 16/26, small 14/22, caption 13/20, meta 12/18 (minimum) |
+
+- **Web, self-hosted WOFF2:** `fonts.css` defines one family, `Wahaj Sans`, with `unicode-range`. Arabic characters load IBM Plex Sans Arabic and Latin characters load IBM Plex Sans, so mixed text such as "مصممة UI/UX" renders correctly with no markup. Files come from the `@fontsource` packages (SIL OFL); run `node scripts/sync-fonts.mjs` after install. No Google Fonts CDN is used at runtime.
+- **Native (iOS/Android):** load `@expo-google-fonts/ibm-plex-sans-arabic` and `@expo-google-fonts/ibm-plex-sans` with `expo-font`. Use `nativeFontFor(text, weight)` for single-script strings and `segmentByScript(text)` to render mixed text as nested `<Text>` runs.
+- **Direction:** set `dir` from the UI locale. For user-generated content use `dir="auto"`, because `detectScript` follows the same first-strong-character rule.
+- **Applies everywhere:** customer, company and admin interfaces, and the profile builder. Users cannot pick fonts in the profile builder.
+- **Logo:** an image asset (`assets/branding/wahaj-logo-dark.png`, `wahaj-logo-white.png`). It is never re-typeset in the UI font.
 
 ## Logo
 
 - Use the approved handwritten wordmark only. The crayon texture stays inside the logo; the gold sparkle is preserved.
 - Use the white variant on the burgundy sidebar and the dark variant on white.
-- `assets/branding/logo-reference-crop.png` is a **reference crop** from the palette sheet, not a production asset. The **owner must supply original vector files** for the dark and white variants. Until then, the UI shows a plain text wordmark marked as temporary.
+- `assets/branding/wahaj-logo-dark.png` is the owner-supplied logo (transparent PNG, 2172×724).
+- `wahaj-logo-white.png` is derived from it by turning the navy strokes white while keeping the gold sparkle and orange mark untouched. **The owner should confirm this white variant.** An SVG master is still recommended for crisp scaling.
 
 ## Forbidden
 

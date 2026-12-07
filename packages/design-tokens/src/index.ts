@@ -26,16 +26,7 @@ export const color = {
   focusRing: palette.burgundy, accent: palette.gold, ...semantic,
 } as const;
 
-export const font = {
-  ar: "'IBM Plex Sans Arabic', system-ui, sans-serif",
-  en: "'IBM Plex Sans', system-ui, sans-serif",
-} as const;
-
-/** [size px, line-height px, weight] */
-export const type = {
-  display: [40, 48, 600], h1: [28, 36, 600], h2: [22, 30, 600], h3: [18, 26, 600],
-  body: [16, 24, 400], label: [14, 20, 500], caption: [13, 18, 400], meta: [12, 16, 400], button: [15, 20, 600],
-} as const;
+export * from './typography';
 
 export const space = { 0: 0, 1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 8: 32, 10: 40, 12: 48, 16: 64 } as const;
 export const radius = { sm: 6, md: 10, lg: 16, full: 9999 } as const; // restrained: no oversized pills on containers
