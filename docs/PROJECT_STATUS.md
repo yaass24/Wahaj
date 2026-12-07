@@ -14,7 +14,8 @@ Updated 2026-12-08. Status labels: Implemented · Tested · Deployed · Awaiting
 | RLS for accounts/taxonomy/follows/blocks (migration 0003) | Implemented · Tested (23 checks) |
 | RLS for content, trust, companies, messaging | Not implemented |
 | CI (unit, migrations+RLS, secret scan) | Implemented · not yet run on GitHub |
-| Web app (Next.js) | Not implemented |
+| Working web client `site/app.html` (auth email+Google, reset, 18+ onboarding, profile edit, skills, public profile) | Implemented · Tested with mocked Supabase (11 checks) · awaiting Supabase project |
+| Full web app (Next.js) | Not implemented |
 | Mobile app (Expo) | Not implemented |
 | Admin portal | Not implemented |
 | Cloudflare: static preview via Workers + GitHub auto-deploy (wrangler.jsonc, site/) | Configured · awaiting owner to connect repo in dashboard |

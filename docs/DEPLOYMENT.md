@@ -14,3 +14,15 @@ Rollback: Workers & Pages → wahaj → Deployments → pick a previous version 
 
 ## Later: full app
 When `apps/web` (Next.js) exists, switch to the OpenNext Cloudflare adapter (`@opennextjs/cloudflare`), add R2 bindings and secrets (`wrangler secret put`), and keep `site/` only as a fallback.
+
+## Working app (site/app.html) — Supabase from the browser
+`site/app.html` is a real, working client: email sign-up/login, Google sign-in, password reset, 18+ onboarding, profile editing, skills, public profile links (`/app.html?u=username`). It talks to Supabase directly with the public anon key; every rule is enforced by RLS (tested in `tests/db/rls_test.sql`). Smoke test with mocked Supabase: `node tests/e2e/app.mock.cjs`.
+
+Owner setup:
+1. Create a free project at supabase.com.
+2. SQL Editor → paste `supabase/setup.sql` → Run.
+3. Project Settings → API: copy **Project URL** and **anon / publishable key** into `site/config.js` (both are public by design; never the service_role key).
+4. Authentication → URL Configuration: Site URL = your workers.dev URL; add `https://<your-url>/app.html` to Redirect URLs.
+5. Google: Google Cloud Console → OAuth client (Web) with redirect `https://<project>.supabase.co/auth/v1/callback`; paste Client ID/Secret in Supabase → Authentication → Providers → Google.
+6. First admin: in SQL Editor run
+   `insert into admin_members (user_id, role_id) select id, (select id from admin_roles where name='super_admin') from auth.users where email='YOU@example.com';`
