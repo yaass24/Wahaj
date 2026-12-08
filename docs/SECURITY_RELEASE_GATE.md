@@ -62,3 +62,13 @@ Not done in this pass: OWASP ASVS traceability matrix (official data download bl
 ## 2026-12-09 — Notifications (0012)
 - `notifications` written only by SECURITY DEFINER trigger on `user_follows` (insert → notify, delete → remove; skipped when blocked). Clients: SELECT own rows, UPDATE `read_at` only. Forged inserts and reassignment rejected (tests).
 - `my_notifications` / `unread_notification_count` SECURITY DEFINER filtered by `auth.uid()` and block state. Realtime filtered by `user_id`. RLS tests: 132 PASS.
+
+## 2026-12-09 — Blueprint batches (0013–0020), branch product-completion (not deployed)
+- All new tables: RLS on, explicit column grants, guard triggers SECURITY DEFINER with pinned search_path; client cannot set owner/status/moderation fields.
+- Interactions (likes/comments/bookmarks/boards): visibility + block checks in DB; comment quotas 10/min, 300/day; comments not editable; owner can delete comments on own work.
+- Verification (skills, companies): private buckets `evidence`, `company-docs` (owner + reviewer read only); one open request; decisions only via admin RPCs with reason for reject/more-info; reviewers cannot review themselves; audited.
+- Opportunities: publish only when company verified (DB trigger); applications unique per opportunity, deadline + block checks; applicant may only withdraw; company may only set review statuses; applicant content immutable.
+- Reviews: prior dealings required (conversation with messages or application), subject consent, single use, immutable after posting.
+- Admin: `admin_set_role` (no self-change, audited, least privilege), `admin_search_users`/`admin_audit_log` return nothing without permission; suspended admins lose all permissions (tested).
+- Internal state changes use transaction-local `wahaj.trusted` flag set only inside SECURITY DEFINER functions (not reachable from PostgREST).
+- Evidence: tests/db/rls_test.sql 204 PASS; tests/e2e/app.mock.cjs 64 PASS (+CAPTCHA run); qa.crawl clean.

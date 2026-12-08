@@ -505,6 +505,19 @@ select pg_temp.as_user('d3000000-0000-0000-0000-000000000003');
 select pg_temp.check((select count(*) from profile_feedback('d2000000-0000-0000-0000-000000000002')) = 0, 'talent can hide a review from profile');
 reset role;
 
+
+-- ===== Notification preferences + templates (0020) =====
+select pg_temp.as_user('d1000000-0000-0000-0000-000000000001');
+update profile_settings set notify_likes = false where user_id = auth.uid();
+update profiles set profile_template = 'minimal' where id = auth.uid();
+select pg_temp.expect_fail($$update profiles set profile_template = 'hacked' where id = auth.uid()$$, 'template must be a known value');
+reset role;
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+insert into work_likes (work_id, user_id) values ('b0000000-0000-0000-0000-000000000001', auth.uid());
+reset role;
+select pg_temp.check((select count(*) from notifications where user_id = 'd1000000-0000-0000-0000-000000000001' and kind = 'like') = 0, 'opted-out like notifications suppressed');
+select pg_temp.check((select profile_template from profiles where id = 'd1000000-0000-0000-0000-000000000001') = 'minimal', 'template saved');
+
 -- ===== Terms, blocked list, account deletion (0008) =====
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');
