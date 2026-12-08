@@ -143,6 +143,59 @@ select pg_temp.check(public.is_admin(), 'moderator is an admin');
 select pg_temp.expect_fail($$select admin_grant_role(auth.uid(), 'super_admin')$$, 'admin without admins.manage cannot escalate');
 select pg_temp.expect_fail($$insert into skills (category_id, slug, name_ar, name_en) values ('aaaaaaaa-0000-0000-0000-000000000001','m-skill','م','M')$$, 'moderator lacks taxonomy permission');
 reset role;
+
+-- ===== Works, reports, storage (0007) =====
+update profiles set status = 'active' where id = '44444444-4444-4444-4444-444444444444';
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+insert into works (id, owner_id, title, visibility, image_path) values
+ ('a0000000-0000-0000-0000-000000000001', auth.uid(), 'عمل عام', 'public', '11111111-1111-1111-1111-111111111111/a0000000-0000-0000-0000-000000000001.webp'),
+ ('a0000000-0000-0000-0000-000000000002', auth.uid(), 'عمل خاص', 'private', '11111111-1111-1111-1111-111111111111/a0000000-0000-0000-0000-000000000002.webp');
+insert into work_skills values ('a0000000-0000-0000-0000-000000000001', 'bbbbbbbb-0000-0000-0000-000000000001');
+select pg_temp.expect_fail($$insert into works (owner_id, title) values ('22222222-2222-2222-2222-222222222222', 'impersonation')$$, 'cannot publish as another user');
+select pg_temp.expect_fail($$insert into works (owner_id, title, image_path) values (auth.uid(), 'x', '22222222-2222-2222-2222-222222222222/a0000000-0000-0000-0000-000000000009.webp')$$, 'cannot point work at another users image');
+select pg_temp.expect_fail($$insert into works (owner_id, title, image_path) values (auth.uid(), 'x', '../../etc/passwd')$$, 'image path traversal rejected');
+select pg_temp.expect_fail($$update works set moderation = 'removed' where id = 'a0000000-0000-0000-0000-000000000001'$$, 'owner cannot change moderation state');
+insert into storage.objects (bucket_id, name) values ('works', auth.uid()::text || '/a0000000-0000-0000-0000-000000000001.webp'), ('works', auth.uid()::text || '/a0000000-0000-0000-0000-000000000002.webp');
+select pg_temp.expect_fail($$insert into storage.objects (bucket_id, name) values ('works', '22222222-2222-2222-2222-222222222222/evil.webp')$$, 'cannot upload into another users folder');
+reset role;
+select pg_temp.as_user(null);
+select pg_temp.check((select count(*) from works) = 1, 'anon sees only public works');
+select pg_temp.check((select count(*) from storage.objects) = 1, 'anon can read only public work image');
+select pg_temp.expect_fail($$insert into works (owner_id, title) values ('11111111-1111-1111-1111-111111111111','x')$$, 'anon cannot publish');
+select pg_temp.expect_fail($$insert into reports (reporter_id, work_id, reason) values ('11111111-1111-1111-1111-111111111111','a0000000-0000-0000-0000-000000000001','spam')$$, 'anon cannot report');
+reset role;
+select pg_temp.as_user('77777777-7777-7777-7777-777777777777');
+select pg_temp.check((select count(*) from works where visibility='private') = 0, 'other user cannot see private work');
+update works set title = 'hacked' where id = 'a0000000-0000-0000-0000-000000000001';
+delete from works where id = 'a0000000-0000-0000-0000-000000000001';
+delete from storage.objects where name like '11111111%';
+reset role;
+select pg_temp.check((select title from works where id='a0000000-0000-0000-0000-000000000001') = 'عمل عام' and (select count(*) from storage.objects) = 2, 'other user cannot edit/delete work or image');
+select pg_temp.as_user('77777777-7777-7777-7777-777777777777');
+insert into reports (reporter_id, work_id, reason, details) values (auth.uid(), 'a0000000-0000-0000-0000-000000000001', 'spam', 'test');
+select pg_temp.expect_fail($$insert into reports (reporter_id, work_id, reason) values (auth.uid(), 'a0000000-0000-0000-0000-000000000001', 'spam')$$, 'duplicate open report prevented');
+select pg_temp.expect_fail($$insert into reports (reporter_id, profile_id, reason) values ('11111111-1111-1111-1111-111111111111', '22222222-2222-2222-2222-222222222222', 'spam')$$, 'cannot report as someone else');
+update reports set status = 'dismissed';
+select pg_temp.check((select status::text from reports limit 1) = 'open', 'reporter cannot change report status (0 rows affected)');
+select pg_temp.check((select count(*) from reports) = 1, 'reporter sees own report');
+reset role;
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select pg_temp.check((select count(*) from reports) = 0, 'reported user cannot see who reported them');
+reset role;
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select pg_temp.check((select count(*) from reports) = 1, 'moderator sees report queue');
+update works set moderation = 'removed' where id = 'a0000000-0000-0000-0000-000000000001';
+reset role;
+select pg_temp.as_user(null);
+select pg_temp.check((select count(*) from works) = 0 and (select count(*) from storage.objects) = 0, 'removed work and its image hidden from public');
+reset role;
+-- blocking hides works too
+update works set moderation = 'active' where id = 'a0000000-0000-0000-0000-000000000001';
+insert into blocks values ('11111111-1111-1111-1111-111111111111', '77777777-7777-7777-7777-777777777777');
+select pg_temp.as_user('77777777-7777-7777-7777-777777777777');
+select pg_temp.check((select count(*) from works) = 0, 'blocked user cannot see blockers works');
+reset role;
+
 -- Default privileges: future objects are closed to clients
 create table public.zz_future_table (id int);
 create function public.zz_future_fn() returns int language sql as 'select 1';

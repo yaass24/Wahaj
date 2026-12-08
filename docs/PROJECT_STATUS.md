@@ -37,3 +37,6 @@ Updated 2026-12-08. Status labels: Implemented · Tested · Deployed · Awaiting
 
 ## Security audit 2026-12-08
 See docs/SECURITY.md. Migration 0005 must be applied to the live project via supabase/patches/2026-12-08-security-hardening.sql.
+
+## Branch security-hardening (2026-12-08)
+Works (image + text, public/private), home feed, work page, delete, reporting (works/profiles), blocking UI, live landing showcase, migrations 0006–0007, private Supabase Storage bucket with signed URLs. Gate: docs/SECURITY_RELEASE_GATE.md. Live DB update: supabase/patches/2026-12-08-ALL-PENDING.sql (run after merge approval).

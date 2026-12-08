@@ -23,3 +23,29 @@ function render(){const t=T[L];document.documentElement.lang=L;document.document
  document.getElementById('discover').innerHTML=wall();
  document.getElementById('lang').textContent=L=='ar'?'English':'العربية';}
 document.getElementById('lang').onclick=()=>{L=L=='ar'?'en':'ar';render()};render();
+
+// ---- Live showcase: real public works from WAHAJ creators (falls back to the generated art) ----
+let live = null;
+const escH = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const spans = [[5,5],[4,3],[3,6],[4,3],[3,3],[4,3],[5,4],[3,4]];
+function liveWall(){
+  return live.map((w, i) => { const [c, r] = spans[i % spans.length]; const o = w.profiles || {};
+    return `<a class="tile" href="/app.html?w=${encodeURIComponent(w.id)}" style="grid-column:span ${c};grid-row:span ${r}">`
+      + `<img src="${escH(w.url)}" alt="${escH(w.title)}" loading="lazy" draggable="false">`
+      + `<span class="cap"><span class="mono">${escH((o.display_name || '?')[0])}</span>${escH(o.display_name || '')} · ${escH(w.title)}</span></a>`; }).join('');
+}
+const baseRender = render;
+render = function(){ baseRender(); if (live) document.getElementById('discover').innerHTML = liveWall(); };
+(async () => {
+  try {
+    const cfg = window.WAHAJ_CONFIG || {};
+    if (!window.supabase || !cfg.supabaseUrl || cfg.supabaseUrl.includes('YOUR-PROJECT')) return;
+    const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { auth: { persistSession: false } });
+    const { data } = await sb.from('works').select('id,title,image_path,profiles(display_name)').eq('visibility', 'public').not('image_path', 'is', null).order('created_at', { ascending: false }).limit(8);
+    if (!data || data.length < 4) return; // not enough real works yet: keep the generated showcase
+    const { data: signed } = await sb.storage.from('works').createSignedUrls(data.map(w => w.image_path), 3600);
+    const map = Object.fromEntries((signed || []).filter(x => x.signedUrl).map(x => [x.path, x.signedUrl]));
+    live = data.filter(w => map[w.image_path]).map(w => ({ ...w, url: map[w.image_path] }));
+    if (live.length >= 4) render(); else live = null;
+  } catch { live = null; }
+})();

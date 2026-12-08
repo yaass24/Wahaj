@@ -14,7 +14,12 @@ const I18N = {
     openOpp:'متاح للفرص', companyNote:'حسابات الشركات تحتاج توثيقًا من الإدارة قبل نشر الفرص.',
     setup:'الموقع غير مربوط بقاعدة البيانات بعد. أضف رابط Supabase والمفتاح العام في config.js.',
     e_invalid_login:'البريد أو كلمة المرور غير صحيحة.', e_email_unconfirmed:'أكّد بريدك أولًا من الرسالة التي وصلتك.', e_username:'اسم المستخدم غير صالح.', e_taken:'اسم المستخدم مستخدم، جرّب غيره.',
-    e_required:'هذا الحقل مطلوب.', e_email:'أدخل بريدًا صحيحًا.', e_pw:'كلمة المرور قصيرة.', e_dup_skill:'هذه المهارة مضافة مسبقًا.', e_network:'تعذّر الاتصال. تحقّق من الإنترنت وحاول مجددًا.', e_generic:'حدث خطأ غير متوقع. حاول مجددًا.', e_rate:'محاولات كثيرة. انتظر قليلًا ثم حاول.', e_google_off:'الدخول بـ Google غير مفعّل بعد. استخدم البريد الإلكتروني حاليًا.', e_captcha:'أكمل التحقق الأمني ثم حاول مجددًا.', captchaLabel:'تحقق أمني'},
+    e_required:'هذا الحقل مطلوب.', e_email:'أدخل بريدًا صحيحًا.', e_pw:'كلمة المرور قصيرة.', e_dup_skill:'هذه المهارة مضافة مسبقًا.', e_network:'تعذّر الاتصال. تحقّق من الإنترنت وحاول مجددًا.', e_generic:'حدث خطأ غير متوقع. حاول مجددًا.', e_rate:'محاولات كثيرة. انتظر قليلًا ثم حاول.', e_google_off:'الدخول بـ Google غير مفعّل بعد. استخدم البريد الإلكتروني حاليًا.', e_captcha:'أكمل التحقق الأمني ثم حاول مجددًا.', captchaLabel:'تحقق أمني', home:'الرئيسية', newWork:'أضف عملًا', works:'الأعمال', myWorks:'أعمالي', noWorks:'لا توجد أعمال بعد.', feedEmpty:'لا توجد أعمال منشورة بعد. كن أول من ينشر!', more:'عرض المزيد',
+    wTitle:'عنوان العمل', wDesc:'وصف العمل', wImage:'صورة العمل', wImageHint:'JPG أو PNG أو WebP، تُصغَّر تلقائيًا وتُحذف منها بيانات الموقع والكاميرا', category:'التصنيف', visibility:'الظهور', vPublic:'عام', vPrivate:'خاص (لي فقط)',
+    own:'أقر بأن هذا العمل من إنتاجي الأصلي أو أملك حق نشره', ownReq:'يجب الإقرار بملكية العمل', publish:'نشر', published:'تم النشر', uploading:'جارٍ رفع الصورة…', imgReq:'اختر صورة للعمل', imgBad:'تعذّر قراءة الصورة. جرّب صورة أخرى.',
+    del:'حذف', delConfirm:'حذف هذا العمل نهائيًا؟ لا يمكن التراجع.', deleted:'تم الحذف', by:'بواسطة', privateBadge:'خاص', report:'إبلاغ', block:'حظر', unblock:'إلغاء الحظر',
+    blockConfirm:'حظر هذا المستخدم؟ لن يرى أحدكما ملف الآخر أو أعماله.', blocked:'تم الحظر', reportTitle:'الإبلاغ عن محتوى', reason:'السبب', details:'تفاصيل', send2:'إرسال البلاغ', reported:'وصلنا بلاغك وسيراجعه فريق الإشراف.', e_dup_report:'سبق أن أبلغت عن هذا، والبلاغ قيد المراجعة.', e_quota:'وصلت للحد اليومي. حاول غدًا.',
+    r_sexual_content:'محتوى جنسي', r_harassment:'تحرش أو إساءة', r_threats:'تهديد', r_impersonation:'انتحال شخصية', r_spam:'إزعاج أو سبام', r_fraud:'احتيال', r_copyright:'انتهاك حقوق ملكية', r_illegal_content:'محتوى غير قانوني', r_privacy_violation:'انتهاك خصوصية', r_exploitative_content:'استغلال', r_other:'أخرى', protectNote:'لا يتوفر تنزيل للأعمال الأصلية.'},
   en: {lang:'العربية', logout:'Log out', loading:'Loading…',
     welcome:'Welcome!', welcomeSub:'Log in or create an account', email:'Email', password:'Password', login:'Log in',
     google:'Continue with Google', or:'or', noAccount:'No account?', createAccount:'Create account', haveAccount:'Have an account?', forgot:'Forgot password?',
@@ -30,7 +35,12 @@ const I18N = {
     openOpp:'Open to opportunities', companyNote:'Company accounts need admin verification before publishing opportunities.',
     setup:'The site is not connected to the database yet. Add the Supabase URL and public key in config.js.',
     e_invalid_login:'Incorrect email or password.', e_email_unconfirmed:'Please confirm your email first.', e_username:'Invalid username.', e_taken:'That username is taken, try another.',
-    e_required:'This field is required.', e_email:'Enter a valid email.', e_pw:'Password is too short.', e_dup_skill:'You already added this skill.', e_network:'Could not connect. Check your internet and try again.', e_generic:'Something went wrong. Please try again.', e_rate:'Too many attempts. Wait a moment and try again.', e_google_off:'Google sign-in is not enabled yet. Please use email for now.', e_captcha:'Please complete the security check and try again.', captchaLabel:'Security check'}
+    e_required:'This field is required.', e_email:'Enter a valid email.', e_pw:'Password is too short.', e_dup_skill:'You already added this skill.', e_network:'Could not connect. Check your internet and try again.', e_generic:'Something went wrong. Please try again.', e_rate:'Too many attempts. Wait a moment and try again.', e_google_off:'Google sign-in is not enabled yet. Please use email for now.', e_captcha:'Please complete the security check and try again.', captchaLabel:'Security check', home:'Home', newWork:'Add work', works:'Works', myWorks:'My works', noWorks:'No works yet.', feedEmpty:'No published works yet. Be the first!', more:'Load more',
+    wTitle:'Title', wDesc:'Description', wImage:'Image', wImageHint:'JPG, PNG or WebP. Resized automatically; location and camera data removed', category:'Category', visibility:'Visibility', vPublic:'Public', vPrivate:'Private (only me)',
+    own:'I confirm this is my original work or I have the right to publish it', ownReq:'Ownership confirmation is required', publish:'Publish', published:'Published', uploading:'Uploading image…', imgReq:'Choose an image', imgBad:'Could not read the image. Try another one.',
+    del:'Delete', delConfirm:'Delete this work permanently? This cannot be undone.', deleted:'Deleted', by:'by', privateBadge:'Private', report:'Report', block:'Block', unblock:'Unblock',
+    blockConfirm:'Block this user? Neither of you will see the other\'s profile or works.', blocked:'Blocked', reportTitle:'Report content', reason:'Reason', details:'Details', send2:'Send report', reported:'Report received. Our moderation team will review it.', e_dup_report:'You already reported this; it is under review.', e_quota:'Daily limit reached. Try again tomorrow.',
+    r_sexual_content:'Sexual content', r_harassment:'Harassment or abuse', r_threats:'Threats', r_impersonation:'Impersonation', r_spam:'Spam', r_fraud:'Fraud', r_copyright:'Copyright infringement', r_illegal_content:'Illegal content', r_privacy_violation:'Privacy violation', r_exploitative_content:'Exploitation', r_other:'Other', protectNote:'Original works cannot be downloaded.'}
 };
 let L = localStorage.getItem('wj_lang') || 'ar';
 const t = k => I18N[L][k] ?? k;
@@ -49,6 +59,8 @@ function errMsg(e){
   if (m.includes('profiles_username_key') || (e && e.code === '23505' && m.includes('username'))) return t('e_taken');
   if (m.includes('user_skills_active_uniq')) return t('e_dup_skill');
   if (m.includes('captcha')) return t('e_captcha');
+  if (m.includes('reports_once_per_target')) return t('e_dup_report');
+  if (m.includes('limit reached')) return t('e_quota');
   if (m.includes('provider is not enabled') || m.includes('unsupported provider')) return t('e_google_off');
   if (m.includes('rate limit') || m.includes('too many')) return t('e_rate');
   return t('e_generic');
@@ -208,7 +220,7 @@ function vOnboarding(){
       if (upd.error) return toast(errMsg(upd.error), true);
       const { error } = await sb.rpc('confirm_age_and_account_type', { is_adult: true, acct: document.querySelector('[name=acct]:checked').value });
       if (error) return toast(errMsg(error), true);
-      await loadMe(); vMe();
+      await loadMe(); history.replaceState(null, '', '/app.html'); vHome();
     });
   };
 }
@@ -224,7 +236,7 @@ async function vMe(){
   let skills = [];
   try { skills = me.account_type === 'individual' ? await loadSkills(me.id) : []; } catch (e) { toast(errMsg(e), true); }
   const link = location.origin + '/app.html?u=' + encodeURIComponent(me.username);
-  view.innerHTML = `
+  view.innerHTML = navBar('me') + `
     <div class="profile-head"><div class="av" aria-hidden="true">${esc((me.display_name || '?')[0])}</div>
       <div><h1 style="margin:0">${esc(me.display_name)}</h1><div class="muted" dir="ltr" style="text-align:start">@${esc(me.username)}</div></div></div>
     ${me.headline ? `<p>${esc(me.headline)}</p>` : ''}${me.bio ? `<p class="muted" style="margin-top:6px" dir="auto">${esc(me.bio)}</p>` : ''}
@@ -237,9 +249,11 @@ async function vMe(){
       <form class="card" id="addf"><label class="f">${t('skill')}<select id="sk" required><option value="">…</option></select></label>
         <label class="f">${t('level')}<select id="lv">${['beginner','intermediate','advanced','professional'].map(l => `<option value="${l}">${t(l)}</option>`).join('')}</select></label>
         <button class="btn p" id="addb">${t('add')}</button></form>` : ''}
+    ${me.account_type === 'individual' ? `<h2>${t('myWorks')}</h2><div id="mw"><div class="spinner" role="status"></div></div>` : ''}
     <h2>${t('shareLink')}</h2><div class="card" style="margin-top:0"><div dir="ltr" style="font-size:13px;word-break:break-all">${esc(link)}</div><button class="btn" id="copy" style="margin-top:10px">${t('copy')}</button></div>`;
   $('#edit').onclick = vEdit;
   $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(link); toast(t('copied')); } catch { toast(link); } };
+  if ($('#mw')) renderWorks($('#mw'), sb.from('works').select('id,title,image_path,visibility,owner_id,created_at').eq('owner_id', me.id).order('created_at', { ascending: false }).limit(60), 'noWorks');
   if (me.account_type !== 'individual') return;
   if (!skillCatalog){ const { data, error } = await sb.from('skills').select('id,name_ar,name_en').eq('is_active', true).order('name_en'); if (!error) skillCatalog = data; }
   $('#sk').innerHTML = '<option value="">…</option>' + (skillCatalog || []).slice().sort((a, b) => skillName(a).localeCompare(skillName(b), L)).map(s => `<option value="${s.id}">${esc(skillName(s))}</option>`).join('');
@@ -279,29 +293,190 @@ async function vPublic(username){
   if (error) { view.innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`; return; }
   if (!p) { view.innerHTML = `<p class="banner">${t('notFound')}</p><a class="btn" href="/app.html" style="margin-top:12px;text-decoration:none">${t('home')}</a>`; return; }
   let skills = []; try { skills = await loadSkills(p.id); } catch {}
-  view.innerHTML = `<p class="muted" style="margin-bottom:12px">${t('publicProfile')}</p>
+  const self = session && session.user.id === p.id;
+  view.innerHTML = navBar('') + `<p class="muted" style="margin-bottom:12px">${t('publicProfile')}</p>
     <div class="profile-head"><div class="av" aria-hidden="true">${esc((p.display_name || '?')[0])}</div><div><h1 style="margin:0">${esc(p.display_name)}</h1><div class="muted" dir="ltr" style="text-align:start">@${esc(p.username)}</div></div></div>
     ${p.headline ? `<p dir="auto">${esc(p.headline)}</p>` : ''}${p.bio ? `<p class="muted" style="margin-top:6px" dir="auto">${esc(p.bio)}</p>` : ''}
     ${p.open_to_opportunities ? `<p class="chip v" style="margin-top:10px">${t('openOpp')}</p>` : ''}
-    ${skills.length ? `<h2>${t('skills')}</h2><div class="chips">${skills.map(s => `<span class="chip ${s.verification_status === 'verified' ? 'v' : ''}" style="padding:6px 12px">${s.verification_status === 'verified' ? '✓ ' : ''}${esc(skillName(s.skills))} <small>· ${t(s.level)}</small></span>`).join('')}</div><p class="muted" style="font-size:12px;margin-top:8px">${t('selfReported')}</p>` : ''}`;
+    ${skills.length ? `<h2>${t('skills')}</h2><div class="chips">${skills.map(s => `<span class="chip ${s.verification_status === 'verified' ? 'v' : ''}" style="padding:6px 12px">${s.verification_status === 'verified' ? '✓ ' : ''}${esc(skillName(s.skills))} <small>· ${t(s.level)}</small></span>`).join('')}</div><p class="muted" style="font-size:12px;margin-top:8px">${t('selfReported')}</p>` : ''}
+    <h2>${t('works')}</h2><div id="pw"><div class="spinner" role="status"></div></div>
+    ${!self && isLoggedIn() ? `<div class="row" style="margin-top:20px"><button class="btn" id="repp">${t('report')}</button><button class="btn" id="blkp">${t('block')}</button></div><div id="repbox"></div>` : ''}`;
+  renderWorks($('#pw'), sb.from('works').select('id,title,image_path,visibility,owner_id,created_at').eq('owner_id', p.id).eq('visibility', 'public').order('created_at', { ascending: false }).limit(60), 'noWorks');
+  if (!self && isLoggedIn()) { $('#repp').onclick = () => reportForm({ profile_id: p.id }); $('#blkp').onclick = () => blockUser(p.id); }
 }
 
 function googleSvg(){ return '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>'; }
+
+
+// ---------- Works, feed, reporting, blocking ----------
+const PAGE = 24;
+const isLoggedIn = () => !!(session && me && me.age_confirmed_at);
+function navBar(active){
+  if (!isLoggedIn()) return '';
+  const item = (k, href, label) => `<a class="navi ${active === k ? 'on' : ''}" href="${href}" ${active === k ? 'aria-current="page"' : ''}>${label}</a>`;
+  return `<nav class="navbar" aria-label="app">${item('home', '/app.html', t('home'))}${me.account_type === 'individual' ? item('new', '/app.html?new=1', t('newWork')) : ''}${item('me', '/app.html?me=1', t('myProfile'))}</nav>`;
+}
+async function signedUrls(paths){
+  const list = paths.filter(Boolean); if (!list.length) return {};
+  const { data, error } = await sb.storage.from('works').createSignedUrls(list, 3600); // short-lived, RLS-checked
+  if (error || !data) return {};
+  return Object.fromEntries(data.filter(d => d.signedUrl).map(d => [d.path, d.signedUrl]));
+}
+function protectImages(root){
+  root.querySelectorAll('img.work-img').forEach(img => { img.draggable = false; img.addEventListener('contextmenu', e => e.preventDefault()); });
+}
+function workCard(w, urls){
+  const owner = w.profiles || {};
+  return `<a class="wcard" href="/app.html?w=${encodeURIComponent(w.id)}">
+    ${w.image_path && urls[w.image_path] ? `<img class="work-img" src="${esc(urls[w.image_path])}" alt="${esc(w.title)}" loading="lazy">` : `<div class="wph" aria-hidden="true">${esc((w.title || '?')[0])}</div>`}
+    <span class="wmeta"><b dir="auto">${esc(w.title)}</b>${w.visibility === 'private' ? ` <small class="badge">${t('privateBadge')}</small>` : ''}${owner.display_name ? `<small dir="auto">${esc(owner.display_name)}</small>` : ''}</span></a>`;
+}
+async function renderWorks(container, query, emptyKey){
+  const { data, error } = await query;
+  if (error) { container.innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`; return []; }
+  if (!data.length) { container.innerHTML = `<p class="muted">${t(emptyKey)}</p>`; return data; }
+  const urls = await signedUrls(data.map(w => w.image_path));
+  container.innerHTML = `<div class="wgrid">${data.map(w => workCard(w, urls)).join('')}</div>`;
+  protectImages(container);
+  return data;
+}
+async function vHome(){
+  view.innerHTML = navBar('home') + `<h1>${t('works')}</h1><div id="feed"><div class="spinner" role="status"></div></div><button class="btn" id="moreb" hidden>${t('more')}</button>`;
+  let page = 0; const all = [];
+  const load = async () => {
+    const q = sb.from('works').select('id,title,image_path,visibility,owner_id,created_at,profiles(username,display_name)')
+      .eq('visibility', 'public').order('created_at', { ascending: false }).range(page * PAGE, page * PAGE + PAGE - 1);
+    const { data, error } = await q;
+    if (error) { $('#feed').innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`; return; }
+    all.push(...data);
+    if (!all.length) { $('#feed').innerHTML = `<p class="muted">${t('feedEmpty')}</p>`; return; }
+    const urls = await signedUrls(all.map(w => w.image_path));
+    $('#feed').innerHTML = `<div class="wgrid">${all.map(w => workCard(w, urls)).join('')}</div>`; protectImages($('#feed'));
+    $('#moreb').hidden = data.length < PAGE;
+  };
+  $('#moreb').onclick = () => busy($('#moreb'), async () => { page++; await load(); });
+  await load();
+}
+// Resize + re-encode in the browser: strips EXIF/GPS metadata and bounds size.
+function processImage(file){
+  return new Promise((res, rej) => {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 20 * 1024 * 1024) return rej(new Error('bad image'));
+    const url = URL.createObjectURL(file); const img = new Image();
+    img.onload = () => {
+      const max = 1600, k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob(b => {
+        if (b && b.type === 'image/webp') return res({ blob: b, ext: 'webp', type: 'image/webp' });
+        c.toBlob(j => j ? res({ blob: j, ext: 'jpg', type: 'image/jpeg' }) : rej(new Error('bad image')), 'image/jpeg', 0.85);
+      }, 'image/webp', 0.85);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('bad image')); };
+    img.src = url;
+  });
+}
+async function vNew(){
+  if (me.account_type !== 'individual') return vHome();
+  const { data: cats } = await sb.from('categories').select('id,name_ar,name_en').is('parent_id', null).eq('is_active', true).order('position');
+  view.innerHTML = navBar('new') + `<h1>${t('newWork')}</h1><form id="f" novalidate style="margin-top:16px">
+    <label class="f">${t('wImage')}<input id="img" type="file" accept="image/jpeg,image/png,image/webp"><span class="hint">${t('wImageHint')}</span></label>
+    <img id="prev" class="work-img" alt="" hidden style="width:100%;border-radius:14px;margin:-4px 0 14px">
+    <label class="f">${t('wTitle')}<input id="ti" maxlength="120" dir="auto" required></label>
+    <label class="f">${t('wDesc')}<textarea id="de" rows="4" maxlength="2000" dir="auto"></textarea></label>
+    <label class="f">${t('category')}<select id="ca"><option value="">—</option>${(cats || []).map(c => `<option value="${esc(c.id)}">${esc(L === 'ar' ? c.name_ar : c.name_en)}</option>`).join('')}</select></label>
+    <label class="f">${t('visibility')}<select id="vi"><option value="public">${t('vPublic')}</option><option value="private">${t('vPrivate')}</option></select></label>
+    <label class="check"><input type="checkbox" id="own"><span>${t('own')}</span></label>
+    <button class="btn p" id="go">${t('publish')}</button></form>`;
+  let processed = null;
+  $('#img').onchange = async e => { const f = e.target.files[0]; processed = null; $('#prev').hidden = true; if (!f) return;
+    try { processed = await processImage(f); $('#prev').src = URL.createObjectURL(processed.blob); $('#prev').hidden = false; fieldError($('#img'), ''); }
+    catch { fieldError($('#img'), t('imgBad')); } };
+  $('#f').onsubmit = e => { e.preventDefault(); const ti = $('#ti');
+    let ok = fieldError(ti, ti.value.trim() ? '' : t('e_required')); ok = fieldError($('#img'), processed ? '' : t('imgReq')) && ok;
+    if (!$('#own').checked) { toast(t('ownReq'), true); ok = false; }
+    if (!ok) return;
+    busy($('#go'), async () => {
+      const id = crypto.randomUUID(); const path = `${me.id}/${id}.${processed.ext}`;
+      toast(t('uploading'));
+      const up = await sb.storage.from('works').upload(path, processed.blob, { contentType: processed.type, upsert: false });
+      if (up.error) return toast(errMsg(up.error), true);
+      const { error } = await sb.from('works').insert({ id, owner_id: me.id, title: ti.value.trim(), description: $('#de').value.trim() || null, category_id: $('#ca').value || null, visibility: $('#vi').value, image_path: path });
+      if (error) { await sb.storage.from('works').remove([path]); return toast(errMsg(error), true); } // no orphaned files
+      toast(t('published')); history.pushState(null, '', '/app.html?w=' + id); vWork(id);
+    });
+  };
+}
+async function vWork(id){
+  view.innerHTML = navBar('') + '<div class="spinner" role="status"></div>';
+  if (!/^[0-9a-f-]{36}$/.test(id)) return void (view.innerHTML = navBar('') + `<p class="banner">${t('notFound')}</p>`);
+  const { data: w, error } = await sb.from('works').select('id,title,description,image_path,visibility,owner_id,created_at,profiles(username,display_name)').eq('id', id).maybeSingle();
+  if (error) return void (view.innerHTML = navBar('') + `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`);
+  if (!w) return void (view.innerHTML = navBar('') + `<p class="banner">${t('notFound')}</p><a class="btn" href="/app.html" style="margin-top:12px;text-decoration:none">${t('home')}</a>`);
+  const urls = await signedUrls([w.image_path]); const owner = w.profiles || {}; const mine = session && w.owner_id === session.user.id;
+  const date = new Intl.DateTimeFormat(L === 'ar' ? 'ar-SA' : 'en-GB', { dateStyle: 'medium' }).format(new Date(w.created_at));
+  view.innerHTML = navBar('') + `
+    ${urls[w.image_path] ? `<img class="work-img" src="${esc(urls[w.image_path])}" alt="${esc(w.title)}" style="width:100%;border-radius:16px">` : ''}
+    <h1 style="margin-top:16px" dir="auto">${esc(w.title)} ${w.visibility === 'private' ? `<small class="badge">${t('privateBadge')}</small>` : ''}</h1>
+    <p class="muted">${t('by')} <a href="/app.html?u=${encodeURIComponent(owner.username || '')}">${esc(owner.display_name || '')}</a> · ${esc(date)}</p>
+    ${w.description ? `<p style="margin-top:12px;white-space:pre-wrap" dir="auto">${esc(w.description)}</p>` : ''}
+    <p class="muted" style="font-size:12px;margin-top:12px">${t('protectNote')}</p>
+    <div class="row" style="margin-top:16px">${mine ? `<button class="btn" id="delw">${t('del')}</button>` : (isLoggedIn() ? `<button class="btn" id="repw">${t('report')}</button><button class="btn" id="blku">${t('block')}</button>` : '')}</div>
+    <div id="repbox"></div>`;
+  protectImages(view);
+  if (mine) $('#delw').onclick = () => { if (!confirm(t('delConfirm'))) return; busy($('#delw'), async () => {
+    const { error } = await sb.from('works').delete().eq('id', w.id); if (error) return toast(errMsg(error), true);
+    if (w.image_path) await sb.storage.from('works').remove([w.image_path]);
+    toast(t('deleted')); history.pushState(null, '', '/app.html?me=1'); vMe(); }); };
+  if (!mine && isLoggedIn()) { $('#repw').onclick = () => reportForm({ work_id: w.id }); $('#blku').onclick = () => blockUser(w.owner_id); }
+}
+function reportForm(target){
+  const reasons = ['sexual_content','harassment','threats','impersonation','spam','fraud','copyright','illegal_content','privacy_violation','exploitative_content','other'];
+  $('#repbox').innerHTML = `<form class="card" id="rf" novalidate><h2 style="margin-top:0">${t('reportTitle')}</h2>
+    <label class="f">${t('reason')}<select id="rr">${reasons.map(r => `<option value="${r}">${t('r_' + r)}</option>`).join('')}</select></label>
+    <label class="f">${t('details')} <span class="opt"></span><textarea id="rd" rows="3" maxlength="1000" dir="auto"></textarea></label>
+    <button class="btn p" id="rs">${t('send2')}</button><button class="btn" type="button" id="rc">${t('cancel')}</button></form>`;
+  $('#rr').focus();
+  $('#rc').onclick = () => { $('#repbox').innerHTML = ''; };
+  $('#rf').onsubmit = e => { e.preventDefault(); busy($('#rs'), async () => {
+    const { error } = await sb.from('reports').insert({ reporter_id: session.user.id, reason: $('#rr').value, details: $('#rd').value.trim() || null, ...target });
+    if (error) return toast(errMsg(error), true);
+    $('#repbox').innerHTML = `<div class="banner" role="status">${t('reported')}</div>`; }); };
+}
+async function blockUser(userId){
+  if (!confirm(t('blockConfirm'))) return;
+  const { error } = await sb.from('blocks').insert({ blocker_id: session.user.id, blocked_id: userId });
+  if (error && error.code !== '23505') return toast(errMsg(error), true);
+  toast(t('blocked')); history.pushState(null, '', '/app.html'); vHome();
+}
 
 // ---------- Router ----------
 let recovering = false;
 async function route(){
   applyLang();
   if (!configured) return vSetup();
-  const u = new URLSearchParams(location.search).get('u');
+  const qs = new URLSearchParams(location.search);
+  const u = qs.get('u');
+  if (session && !me) { try { await loadMe(); } catch {} }
   if (u) return vPublic(u);
+  if (qs.get('w')) return vWork(qs.get('w'));
   $('#outBtn').hidden = !session;
   if (recovering) return vNewPassword();
   if (!session) return vLogin();
   try { await loadMe(); } catch (e) { view.innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(e))}</div>`; return; }
   if (!me.age_confirmed_at) return vOnboarding();
-  vMe();
+  if (qs.get('new')) return vNew();
+  if (qs.get('me')) return vMe();
+  vHome();
 }
+window.addEventListener('popstate', () => route());
+// In-app navigation without full reloads (keeps state, faster on mobile)
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="/app.html"]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+  e.preventDefault();
+  if (a.getAttribute('href') !== location.pathname + location.search) history.pushState(null, '', a.getAttribute('href'));
+  window.scrollTo(0, 0); route();
+});
 $('#langBtn').onclick = () => { L = L === 'ar' ? 'en' : 'ar'; localStorage.setItem('wj_lang', L); route(); };
 $('#outBtn').onclick = async () => { await sb.auth.signOut(); };
 (async () => {
