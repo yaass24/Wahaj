@@ -15,6 +15,7 @@
 <style>
 :root{--b:#6B0F2B;--g:#F7F7F7;--l:#E5E5E5;--t:#171717;--m:#737373;--tint:rgba(107,15,43,.08);--danger:#B42318;--success:#067647}
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 body{font-family:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif;color:var(--t);background:var(--g);min-height:100vh;line-height:1.6}
 html[lang=en] body{font-family:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -85,7 +86,7 @@ html[dir=rtl] .chip{padding:6px 12px 6px 6px}
 <body>
 <div class="shell">
   <header>
-    <a href="/app.html" aria-label="WAHAJ"><img src="/logo-dark.png" alt="وهج | WAHAJ"></a>
+    <a href="/" aria-label="WAHAJ — الصفحة الرئيسية / Home"><img src="/logo-dark.png" alt="وهج | WAHAJ"></a>
     <div style="display:flex;gap:8px"><button class="tbtn" id="langBtn" type="button"></button><button class="tbtn" id="outBtn" type="button" hidden></button></div>
   </header>
   <main id="view" aria-live="polite"><div class="spinner" role="status"><span class="sr">…</span></div></main>

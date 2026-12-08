@@ -26,3 +26,9 @@ Owner setup:
 5. Google: Google Cloud Console → OAuth client (Web) with redirect `https://<project>.supabase.co/auth/v1/callback`; paste Client ID/Secret in Supabase → Authentication → Providers → Google.
 6. First admin: in SQL Editor run
    `insert into admin_members (user_id, role_id) select id, (select id from admin_roles where name='super_admin') from auth.users where email='YOU@example.com';`
+
+## Edge Function: username login (`supabase/functions/login-username`)
+Lets users log in with username + password without exposing emails to the browser.
+Deploy (owner, once): Supabase → Edge Functions → Deploy a new function → Via Editor → name `login-username` → paste `index.ts` → **turn OFF "Verify JWT"** (public login endpoint) → Deploy.
+It uses SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY / SUPABASE_ANON_KEY injected by Supabase (never in the repo). CORS allows only https://wahaj.platformy.workers.dev.
+Note: Auth rate limits see the function's IP for these logins; keep CAPTCHA enabled (token is forwarded).

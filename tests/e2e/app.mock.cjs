@@ -8,11 +8,11 @@ function q(table){const st={table};const api={select(){return api},eq(){return a
  update(p){__calls.push(['update',table,p]);if(table==='profiles')Object.assign(db.profiles,p);return {eq:()=>Promise.resolve({error:null})}},
  insert(p){__calls.push(['insert',table,p]);return Promise.resolve({error:null})},
  then(r){return Promise.resolve({data:table==='skills'?[{id:'s1',name_ar:'خط عربي',name_en:'Calligraphy'}]:[],error:null}).then(r)}};return api}
-let cb=null,sess=null;const storage={from(){return{createSignedUrls(p){return Promise.resolve({data:p.map(x=>({path:x,signedUrl:'data:image/gif;base64,R0lGODlhAQABAAAAACw='})),error:null})},upload(p){__calls.push(['upload',p]);return Promise.resolve({error:null})},remove(){return Promise.resolve({error:null})}}}};window.supabase={createClient(){return{from:q,storage,rpc(n,a){__calls.push(['rpc',n,a]);if(n==='confirm_age_and_account_type')db.profiles.age_confirmed_at='now';if(n==='get_my_account')return Promise.resolve({data:[{status:'active',age_confirmed_at:db.profiles.age_confirmed_at}],error:null});return Promise.resolve({error:null})},
+let cb=null,sess=null;const storage={from(){return{createSignedUrls(p){return Promise.resolve({data:p.map(x=>({path:x,signedUrl:'data:image/gif;base64,R0lGODlhAQABAAAAACw='})),error:null})},upload(p){__calls.push(['upload',p]);return Promise.resolve({error:null})},remove(){return Promise.resolve({error:null})}}}};const functions={invoke(n,o){__calls.push(['fn',n,o.body]);if(o.body.password==='right'){return Promise.resolve({data:{access_token:'a',refresh_token:'r'},error:null})}return Promise.resolve({data:null,error:{message:'Edge Function returned a non-2xx status code',context:{json:()=>Promise.resolve({error:'Invalid login credentials'})}}})}};window.supabase={createClient(){return{from:q,storage,functions,rpc(n,a){__calls.push(['rpc',n,a]);if(n==='confirm_age_and_account_type')db.profiles.age_confirmed_at='now';if(n==='get_my_account')return Promise.resolve({data:[{status:'active',age_confirmed_at:db.profiles.age_confirmed_at}],error:null});return Promise.resolve({error:null})},
  auth:{onAuthStateChange(f){cb=f},getSession(){return Promise.resolve({data:{session:sess}})},
  signInWithPassword(c){__calls.push(['login',c.email,c.options&&c.options.captchaToken]);sess={user:{id:'u1'}};setTimeout(()=>cb('SIGNED_IN',sess));return Promise.resolve({error:null})},
  signInWithOAuth(o){__calls.push(['oauth',o.provider]);return Promise.resolve({error:null})},signUp(o){__calls.push(['signup',o.options.data,o.options.captchaToken]);return Promise.resolve({error:null})},
- signOut(){sess=null;cb('SIGNED_OUT',null);return Promise.resolve({})},resetPasswordForEmail(){return Promise.resolve({})},updateUser(){return Promise.resolve({})}}}}};`;
+ setSession(t){__calls.push(['setSession']);sess={user:{id:'u1'}};setTimeout(()=>cb('SIGNED_IN',sess));return Promise.resolve({error:null})},signOut(){sess=null;cb('SIGNED_OUT',null);return Promise.resolve({})},resetPasswordForEmail(){return Promise.resolve({})},updateUser(){return Promise.resolve({})}}}}};`;
 const srv = http.createServer((req, res) => {
   const u = req.url.split('?')[0];
   if (u === '/config.js') return res.end("window.WAHAJ_CONFIG={supabaseUrl:'https://test.supabase.co',supabaseAnonKey:'anon',googleClientId:'test.apps.googleusercontent.com'" + (process.env.CAPTCHA ? ",turnstileSiteKey:'1x00000000000000000000AA'" : '') + "}");
@@ -38,7 +38,13 @@ const srv = http.createServer((req, res) => {
   ok(await p.isVisible('text=أهلًا بك!'), 'login view renders in Arabic RTL');
   await p.waitForFunction(() => window.__gisRendered === 1 || !window.WAHAJ_CONFIG.googleClientId);
   ok(await p.evaluate(() => !!(window.__gis && window.__gis.nonce && window.__gis.nonce.length === 64)), 'Google button rendered with hashed nonce');
-  await p.click('#go'); ok(await p.isVisible('text=أدخل بريدًا صحيحًا.'), 'inline validation on empty email');
+  await p.click('#go'); ok(await p.isVisible('text=أدخل بريدًا صحيحًا أو اسم مستخدم.'), 'inline validation on empty email/username');
+  await p.fill('#email', 'reem'); await p.fill('#pw', 'wrong'); if (process.env.CAPTCHA) await p.evaluate(() => { window.__tok = 't-u'; }); await p.click('#go');
+  await p.waitForSelector('text=البريد أو كلمة المرور غير صحيحة.');
+  const fc = (await p.evaluate(() => __calls)).find(c => c[0] === 'fn');
+  ok(fc && fc[1] === 'login-username' && fc[2].username === 'reem' && !('email' in fc[2]), 'username login goes through edge function (no email in browser)');
+  ok(true, 'wrong username/password shows generic error');
+  await p.fill('#email', ''); await p.fill('#pw', '');
   await p.click('#toSignup'); await p.fill('#dn', 'ريم'); await p.fill('#un', 'Reem!'); await p.fill('#email', 'r@test.com'); await p.fill('#pw', 'longpassword');
   await p.click('#go'); ok(await p.isVisible('text=اسم المستخدم غير صالح.'), 'username validation');
   await p.fill('#un', 'reem'); await p.click('#go'); ok(await p.isVisible('text=يجب تأكيد العمر للمتابعة'), 'age confirmation required');

@@ -1,6 +1,6 @@
 const I18N = {
   ar: {lang:'English', logout:'خروج', loading:'جارٍ التحميل…',
-    welcome:'أهلًا بك!', welcomeSub:'سجّل دخولك أو أنشئ حسابًا', email:'البريد الإلكتروني', password:'كلمة المرور', login:'تسجيل الدخول',
+    welcome:'أهلًا بك!', welcomeSub:'سجّل دخولك أو أنشئ حسابًا', emailOrUser:'البريد الإلكتروني أو اسم المستخدم', e_ident:'أدخل بريدًا صحيحًا أو اسم مستخدم.', email:'البريد الإلكتروني', password:'كلمة المرور', login:'تسجيل الدخول',
     google:'المتابعة مع Google', or:'أو', noAccount:'ليس لديك حساب؟', createAccount:'إنشاء حساب', haveAccount:'لديك حساب؟', forgot:'نسيت كلمة المرور؟',
     signupTitle:'انضم إلى وهج', signupSub:'اعرض مهاراتك وأعمالك الأصلية', displayName:'الاسم', username:'اسم المستخدم', usernameHint:'أحرف إنجليزية صغيرة وأرقام و _ (3–30)',
     pwHint:'8 أحرف على الأقل', accountType:'نوع الحساب', individual:'فرد', company:'شركة', age:'أؤكد أن عمري 18 سنة أو أكثر', ageReq:'يجب تأكيد العمر للمتابعة',
@@ -14,14 +14,14 @@ const I18N = {
     openOpp:'متاح للفرص', companyNote:'حسابات الشركات تحتاج توثيقًا من الإدارة قبل نشر الفرص.',
     setup:'الموقع غير مربوط بقاعدة البيانات بعد. أضف رابط Supabase والمفتاح العام في config.js.',
     e_invalid_login:'البريد أو كلمة المرور غير صحيحة.', e_email_unconfirmed:'أكّد بريدك أولًا من الرسالة التي وصلتك.', e_username:'اسم المستخدم غير صالح.', e_taken:'اسم المستخدم مستخدم، جرّب غيره.',
-    e_required:'هذا الحقل مطلوب.', e_email:'أدخل بريدًا صحيحًا.', e_pw:'كلمة المرور قصيرة.', e_dup_skill:'هذه المهارة مضافة مسبقًا.', e_network:'تعذّر الاتصال. تحقّق من الإنترنت وحاول مجددًا.', e_generic:'حدث خطأ غير متوقع. حاول مجددًا.', e_rate:'محاولات كثيرة. انتظر قليلًا ثم حاول.', e_google_off:'الدخول بـ Google غير مفعّل بعد. استخدم البريد الإلكتروني حاليًا.', e_captcha:'أكمل التحقق الأمني ثم حاول مجددًا.', captchaLabel:'تحقق أمني', home:'الرئيسية', newWork:'أضف عملًا', works:'الأعمال', myWorks:'أعمالي', noWorks:'لا توجد أعمال بعد.', feedEmpty:'لا توجد أعمال منشورة بعد. كن أول من ينشر!', more:'عرض المزيد',
+    e_required:'هذا الحقل مطلوب.', e_email:'أدخل بريدًا صحيحًا.', e_pw:'كلمة المرور قصيرة.', e_dup_skill:'هذه المهارة مضافة مسبقًا.', e_network:'تعذّر الاتصال. تحقّق من الإنترنت وحاول مجددًا.', e_generic:'حدث خطأ غير متوقع. حاول مجددًا.', e_rate:'محاولات كثيرة. انتظر قليلًا ثم حاول.', e_google_off:'الدخول بـ Google غير مفعّل بعد. استخدم البريد الإلكتروني حاليًا.', e_captcha:'أكمل التحقق الأمني ثم حاول مجددًا.', captchaLabel:'تحقق أمني', explore:'استكشف', home:'الرئيسية', newWork:'أضف عملًا', works:'الأعمال', myWorks:'أعمالي', noWorks:'لا توجد أعمال بعد.', feedEmpty:'لا توجد أعمال منشورة بعد. كن أول من ينشر!', more:'عرض المزيد',
     wTitle:'عنوان العمل', wDesc:'وصف العمل', wImage:'صورة العمل', wImageHint:'JPG أو PNG أو WebP، تُصغَّر تلقائيًا وتُحذف منها بيانات الموقع والكاميرا', category:'التصنيف', visibility:'الظهور', vPublic:'عام', vPrivate:'خاص (لي فقط)',
     own:'أقر بأن هذا العمل من إنتاجي الأصلي أو أملك حق نشره', ownReq:'يجب الإقرار بملكية العمل', publish:'نشر', published:'تم النشر', uploading:'جارٍ رفع الصورة…', imgReq:'اختر صورة للعمل', imgBad:'تعذّر قراءة الصورة. جرّب صورة أخرى.',
     del:'حذف', delConfirm:'حذف هذا العمل نهائيًا؟ لا يمكن التراجع.', deleted:'تم الحذف', by:'بواسطة', privateBadge:'خاص', report:'إبلاغ', block:'حظر', unblock:'إلغاء الحظر',
     blockConfirm:'حظر هذا المستخدم؟ لن يرى أحدكما ملف الآخر أو أعماله.', blocked:'تم الحظر', reportTitle:'الإبلاغ عن محتوى', reason:'السبب', details:'تفاصيل', send2:'إرسال البلاغ', reported:'وصلنا بلاغك وسيراجعه فريق الإشراف.', e_dup_report:'سبق أن أبلغت عن هذا، والبلاغ قيد المراجعة.', e_quota:'وصلت للحد اليومي. حاول غدًا.',
     r_sexual_content:'محتوى جنسي', r_harassment:'تحرش أو إساءة', r_threats:'تهديد', r_impersonation:'انتحال شخصية', r_spam:'إزعاج أو سبام', r_fraud:'احتيال', r_copyright:'انتهاك حقوق ملكية', r_illegal_content:'محتوى غير قانوني', r_privacy_violation:'انتهاك خصوصية', r_exploitative_content:'استغلال', r_other:'أخرى', protectNote:'لا يتوفر تنزيل للأعمال الأصلية.'},
   en: {lang:'العربية', logout:'Log out', loading:'Loading…',
-    welcome:'Welcome!', welcomeSub:'Log in or create an account', email:'Email', password:'Password', login:'Log in',
+    welcome:'Welcome!', welcomeSub:'Log in or create an account', emailOrUser:'Email or username', e_ident:'Enter a valid email or username.', email:'Email', password:'Password', login:'Log in',
     google:'Continue with Google', or:'or', noAccount:'No account?', createAccount:'Create account', haveAccount:'Have an account?', forgot:'Forgot password?',
     signupTitle:'Join WAHAJ', signupSub:'Show your skills and original work', displayName:'Name', username:'Username', usernameHint:'Lowercase letters, numbers and _ (3–30)',
     pwHint:'At least 8 characters', accountType:'Account type', individual:'Individual', company:'Company', age:'I confirm I am 18 or older', ageReq:'Age confirmation is required',
@@ -35,7 +35,7 @@ const I18N = {
     openOpp:'Open to opportunities', companyNote:'Company accounts need admin verification before publishing opportunities.',
     setup:'The site is not connected to the database yet. Add the Supabase URL and public key in config.js.',
     e_invalid_login:'Incorrect email or password.', e_email_unconfirmed:'Please confirm your email first.', e_username:'Invalid username.', e_taken:'That username is taken, try another.',
-    e_required:'This field is required.', e_email:'Enter a valid email.', e_pw:'Password is too short.', e_dup_skill:'You already added this skill.', e_network:'Could not connect. Check your internet and try again.', e_generic:'Something went wrong. Please try again.', e_rate:'Too many attempts. Wait a moment and try again.', e_google_off:'Google sign-in is not enabled yet. Please use email for now.', e_captcha:'Please complete the security check and try again.', captchaLabel:'Security check', home:'Home', newWork:'Add work', works:'Works', myWorks:'My works', noWorks:'No works yet.', feedEmpty:'No published works yet. Be the first!', more:'Load more',
+    e_required:'This field is required.', e_email:'Enter a valid email.', e_pw:'Password is too short.', e_dup_skill:'You already added this skill.', e_network:'Could not connect. Check your internet and try again.', e_generic:'Something went wrong. Please try again.', e_rate:'Too many attempts. Wait a moment and try again.', e_google_off:'Google sign-in is not enabled yet. Please use email for now.', e_captcha:'Please complete the security check and try again.', captchaLabel:'Security check', explore:'Explore', home:'Home', newWork:'Add work', works:'Works', myWorks:'My works', noWorks:'No works yet.', feedEmpty:'No published works yet. Be the first!', more:'Load more',
     wTitle:'Title', wDesc:'Description', wImage:'Image', wImageHint:'JPG, PNG or WebP. Resized automatically; location and camera data removed', category:'Category', visibility:'Visibility', vPublic:'Public', vPrivate:'Private (only me)',
     own:'I confirm this is my original work or I have the right to publish it', ownReq:'Ownership confirmation is required', publish:'Publish', published:'Published', uploading:'Uploading image…', imgReq:'Choose an image', imgBad:'Could not read the image. Try another one.',
     del:'Delete', delConfirm:'Delete this work permanently? This cannot be undone.', deleted:'Deleted', by:'by', privateBadge:'Private', report:'Report', block:'Block', unblock:'Unblock',
@@ -152,7 +152,7 @@ function vSetup(){ view.innerHTML = `<div class="banner bad" role="alert">${esc(
 function vLogin(note){
   view.innerHTML = `<h1>${t('welcome')}</h1><p class="sub">${t('welcomeSub')}</p>${note ? `<div class="banner" role="status">${esc(note)}</div>` : ''}
   <form id="f" novalidate>
-    <label class="f">${t('email')}<input id="email" type="email" autocomplete="email" dir="ltr" required></label>
+    <label class="f">${t('emailOrUser')}<input id="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr" required></label>
     <label class="f">${t('password')}<input id="pw" type="password" autocomplete="current-password" dir="ltr" required></label>
     <button class="btn p" id="go">${t('login')}</button>
   </form>
@@ -164,10 +164,23 @@ function vLogin(note){
   $('#forgot').onclick = () => vReset();
   setupGoogle();
   $('#f').onsubmit = e => { e.preventDefault(); const em = $('#email'), pw = $('#pw');
-    const ok = fieldError(em, /\S+@\S+\.\S+/.test(em.value) ? '' : t('e_email')) & fieldError(pw, pw.value ? '' : t('e_required'));
+    const ident = em.value.trim(); const isEmail = ident.includes('@');
+    const valid = isEmail ? /\S+@\S+\.\S+/.test(ident) : USERNAME_RE.test(ident.toLowerCase());
+    const ok = fieldError(em, valid ? '' : t('e_ident')) & fieldError(pw, pw.value ? '' : t('e_required'));
     if (!ok) return;
     const captcha = captchaToken(); if (captcha === null) return;
-    busy($('#go'), async () => { const { error } = await sb.auth.signInWithPassword({ email: em.value.trim(), password: pw.value, options: { captchaToken: captcha } }); if (error) { resetCaptcha(); toast(errMsg(error), true); } });
+    busy($('#go'), async () => {
+      let error;
+      if (isEmail) ({ error } = await sb.auth.signInWithPassword({ email: ident, password: pw.value, options: { captchaToken: captcha } }));
+      else {
+        // username login runs server-side (Edge Function) so the email is never exposed to the browser
+        const r = await sb.functions.invoke('login-username', { body: { username: ident.toLowerCase(), password: pw.value, captchaToken: captcha } });
+        const body = r.data || (r.error && r.error.context && typeof r.error.context.json === 'function' ? await r.error.context.json().catch(() => null) : null);
+        if (body && body.access_token) ({ error } = await sb.auth.setSession({ access_token: body.access_token, refresh_token: body.refresh_token }));
+        else error = { message: (body && body.error) || (r.error && r.error.message) || 'Invalid login credentials' };
+      }
+      if (error) { resetCaptcha(); toast(errMsg(error), true); }
+    });
   };
   mountCaptcha($('#f'));
 }
@@ -340,7 +353,7 @@ const isLoggedIn = () => !!(session && me && me.age_confirmed_at);
 function navBar(active){
   if (!isLoggedIn()) return '';
   const item = (k, href, label) => `<a class="navi ${active === k ? 'on' : ''}" href="${href}" ${active === k ? 'aria-current="page"' : ''}>${label}</a>`;
-  return `<nav class="navbar" aria-label="app">${item('home', '/app.html', t('home'))}${me.account_type === 'individual' ? item('new', '/app.html?new=1', t('newWork')) : ''}${item('me', '/app.html?me=1', t('myProfile'))}</nav>`;
+  return `<nav class="navbar" aria-label="app"><a class="navi" href="/">${t('explore')}</a>${item('home', '/app.html', t('home'))}${me.account_type === 'individual' ? item('new', '/app.html?new=1', t('newWork')) : ''}${item('me', '/app.html?me=1', t('myProfile'))}</nav>`;
 }
 async function signedUrls(paths){
   const list = paths.filter(Boolean); if (!list.length) return {};
