@@ -120,6 +120,32 @@ async function loadMe(){
   me = { ...data, ...((priv.data && priv.data[0]) || {}) };
 }
 
+
+// ---------- Google Identity Services button (consent shows the app name, not the Supabase domain) ----------
+const gClientId = (cfg.googleClientId || '').trim();
+let gisLib = null;
+function loadGis(){
+  if (gisLib) return gisLib;
+  gisLib = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+    s.onload = () => window.google && google.accounts ? res(google.accounts.id) : rej(new Error('gis')); s.onerror = () => { gisLib = null; rej(new Error('failed to fetch')); }; document.head.appendChild(s); });
+  return gisLib;
+}
+async function sha256Hex(str){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+function oauthFallback(btn){ btn.onclick = () => busy(btn, async () => { const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/app.html' } }); if (error) toast(errMsg(error), true); }); }
+async function setupGoogle(){
+  const btn = $('#google'); if (!btn) return;
+  oauthFallback(btn);                       // works immediately; replaced below when GIS loads
+  if (!gClientId) return;
+  try {
+    const gid = await loadGis(); if (!document.body.contains(btn)) return;
+    const raw = crypto.randomUUID() + crypto.randomUUID(); const hashed = await sha256Hex(raw); // nonce binds the ID token to this page
+    gid.initialize({ client_id: gClientId, nonce: hashed, ux_mode: 'popup', context: 'signin', itp_support: true,
+      callback: async resp => { const { error } = await sb.auth.signInWithIdToken({ provider: 'google', token: resp.credential, nonce: raw }); if (error) toast(errMsg(error), true); } });
+    const box = document.createElement('div'); box.className = 'gbox'; btn.replaceWith(box);
+    gid.renderButton(box, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', shape: 'rectangular', logo_alignment: 'center', locale: L, width: Math.min(400, box.clientWidth || 360) });
+  } catch { /* keep redirect-based fallback button */ }
+}
+
 // ---------- Views ----------
 function vSetup(){ view.innerHTML = `<div class="banner bad" role="alert">${esc(t('setup'))}</div>`; }
 
@@ -136,7 +162,7 @@ function vLogin(note){
   <p class="center">${t('noAccount')} <button class="link" id="toSignup" type="button">${t('createAccount')}</button></p>`;
   $('#toSignup').onclick = () => vSignup();
   $('#forgot').onclick = () => vReset();
-  $('#google').onclick = () => busy($('#google'), async () => { const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/app.html' } }); if (error) toast(errMsg(error), true); });
+  setupGoogle();
   $('#f').onsubmit = e => { e.preventDefault(); const em = $('#email'), pw = $('#pw');
     const ok = fieldError(em, /\S+@\S+\.\S+/.test(em.value) ? '' : t('e_email')) & fieldError(pw, pw.value ? '' : t('e_required'));
     if (!ok) return;
@@ -162,7 +188,7 @@ function vSignup(){
   </form>
   <p class="center">${t('haveAccount')} <button class="link" id="toLogin" type="button">${t('login')}</button></p>`;
   $('#toLogin').onclick = () => vLogin();
-  $('#google').onclick = () => busy($('#google'), async () => { const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/app.html' } }); if (error) toast(errMsg(error), true); });
+  setupGoogle();
   $('#un').oninput = e => { e.target.value = e.target.value.toLowerCase(); };
   $('#f').onsubmit = e => { e.preventDefault();
     const dn = $('#dn'), un = $('#un'), em = $('#email'), pw = $('#pw'), age = $('#age');

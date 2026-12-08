@@ -15,7 +15,7 @@ let cb=null,sess=null;const storage={from(){return{createSignedUrls(p){return Pr
  signOut(){sess=null;cb('SIGNED_OUT',null);return Promise.resolve({})},resetPasswordForEmail(){return Promise.resolve({})},updateUser(){return Promise.resolve({})}}}}};`;
 const srv = http.createServer((req, res) => {
   const u = req.url.split('?')[0];
-  if (u === '/config.js') return res.end("window.WAHAJ_CONFIG={supabaseUrl:'https://test.supabase.co',supabaseAnonKey:'anon'" + (process.env.CAPTCHA ? ",turnstileSiteKey:'1x00000000000000000000AA'" : '') + "}");
+  if (u === '/config.js') return res.end("window.WAHAJ_CONFIG={supabaseUrl:'https://test.supabase.co',supabaseAnonKey:'anon',googleClientId:'test.apps.googleusercontent.com'" + (process.env.CAPTCHA ? ",turnstileSiteKey:'1x00000000000000000000AA'" : '') + "}");
   const f = path.join(root, u === '/' ? 'index.html' : u);
   if (fs.existsSync(f)) { res.setHeader('content-type', f.endsWith('.html') ? 'text/html' : f.endsWith('.png') ? 'image/png' : 'text/javascript'); return res.end(fs.readFileSync(f)); }
   res.statusCode = 404; res.end();
@@ -25,6 +25,7 @@ const srv = http.createServer((req, res) => {
   await p.route(/cdn\.jsdelivr\.net\/npm\/@supabase/, r => r.fulfill({ contentType: 'text/javascript', body: mock }));
   await p.route(/cdn\.jsdelivr\.net\/npm\/@fontsource/, r => r.fulfill({ contentType: 'text/css', body: '' }));
   await p.route(/challenges\.cloudflare\.com/, r => r.fulfill({ contentType: 'text/javascript', body: "window.turnstile={render(el){el.textContent='[turnstile]';return 'w1'},getResponse(){return window.__tok||''},reset(){window.__resets=(window.__resets||0)+1;window.__tok=''}}" }));
+  await p.route(/accounts\.google\.com\/gsi\/client/, r => r.fulfill({ contentType: 'text/javascript', body: "window.google={accounts:{id:{initialize(o){window.__gis=o},renderButton(el){el.innerHTML='<div role=button>Google</div>';window.__gisRendered=1}}}}" }));
   const ok = (c, m) => { if (!c) { console.log('FAIL', m); process.exitCode = 1; } else console.log('PASS', m); };
   await p.goto('http://localhost:8787/app.html'); await p.waitForSelector('#go');
   if (process.env.CAPTCHA) {
@@ -35,6 +36,8 @@ const srv = http.createServer((req, res) => {
     await p.fill('#email', ''); await p.fill('#pw', '');
   }
   ok(await p.isVisible('text=أهلًا بك!'), 'login view renders in Arabic RTL');
+  await p.waitForFunction(() => window.__gisRendered === 1 || !window.WAHAJ_CONFIG.googleClientId);
+  ok(await p.evaluate(() => !!(window.__gis && window.__gis.nonce && window.__gis.nonce.length === 64)), 'Google button rendered with hashed nonce');
   await p.click('#go'); ok(await p.isVisible('text=أدخل بريدًا صحيحًا.'), 'inline validation on empty email');
   await p.click('#toSignup'); await p.fill('#dn', 'ريم'); await p.fill('#un', 'Reem!'); await p.fill('#email', 'r@test.com'); await p.fill('#pw', 'longpassword');
   await p.click('#go'); ok(await p.isVisible('text=اسم المستخدم غير صالح.'), 'username validation');

@@ -6,5 +6,7 @@ window.WAHAJ_CONFIG = {
   supabaseAnonKey: 'sb_publishable_1-mm0S2rj3NPT9-H3cyYRw_VOL66RVb',
   // Cloudflare Turnstile SITE key (public). Leave empty to disable the widget.
   // Enable CAPTCHA in Supabase only AFTER this is set and deployed.
-  turnstileSiteKey: ''
+  turnstileSiteKey: '',
+  // Google OAuth Web client ID (public). Enables Google's own button so the consent screen shows "Wahaj".
+  googleClientId: '372507261435-dhuup87tpqtm8vtlgn7jlchnpltvrmha.apps.googleusercontent.com'
 };
