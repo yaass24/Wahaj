@@ -61,7 +61,9 @@ function applyViewer(){
     + `<a class="btn p" href="/app.html?new=1">${u.addWork}</a>`
     + `<a class="btn me" href="/app.html?me=1" aria-label="${u.myProfile}: ${name}"><span class="mono" aria-hidden="true">${escH((viewer.display_name || '?')[0])}</span><span class="nm">${name}</span></a>`;
   document.getElementById('lang').onclick = () => { L = L == 'ar' ? 'en' : 'ar'; render(); };
-  document.querySelectorAll('a[href="/app.html"][data-t="join"]').forEach(a => { a.href = '/app.html?new=1'; a.textContent = u.addWork; });
+  // signed-in: every 'Join' call-to-action becomes 'Add work' (drop data-t so re-renders never restore 'Join')
+  document.querySelectorAll('[data-t="join"], [data-v="join"]').forEach(a => { a.removeAttribute('data-t'); a.setAttribute('data-v', 'join'); a.href = '/app.html?new=1'; a.textContent = u.addWork; });
+  document.querySelectorAll('[data-t="login"]').forEach(a => { a.hidden = true; });
   document.querySelectorAll('.top nav a[data-t="n3"]').forEach(a => { a.href = '/app.html'; });
 }
 const renderLive = render;
