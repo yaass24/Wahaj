@@ -26,3 +26,5 @@ jobs:
         run: bash tests/db/run.sh | tee rls.log && grep -q "ALL RLS TESTS PASSED" rls.log
       - name: Secret scan
         run: bash scripts/check-secrets.sh
+      - name: No inline scripts in site
+        run: "! grep -nE '<script>| on(click|load|error)=' site/*.html"

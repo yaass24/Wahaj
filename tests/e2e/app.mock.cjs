@@ -53,6 +53,17 @@ const srv = http.createServer((req, res) => {
   const small = await p.evaluate(() => [...document.querySelectorAll('button,a.btn,input,select')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 44 && e.type !== 'checkbox' && e.type !== 'radio').map(e => e.outerHTML.slice(0, 60)));
   ok(small.length === 0, 'touch targets >= 44px ' + JSON.stringify(small));
   await p.screenshot({ path: '/tmp/app-profile.png' });
+  // XSS regression: malicious profile content must render as text
+  const p2 = await b.newPage(); p2.on('pageerror', e => errs.push(e.message));
+  await p2.route(/cdn\.jsdelivr\.net\/npm\/@supabase/, r => r.fulfill({ contentType: 'text/javascript', body: mock.replace("display_name:'ريم',bio:null", "display_name:'<img src=x onerror=window.__xss=1>',bio:'<script>window.__xss=2</script>'") }));
+  await p2.route(/@fontsource|challenges\.cloudflare\.com/, r => r.fulfill({ contentType: 'text/css', body: '' }));
+  await p2.goto('http://localhost:8787/app.html?u=reem'); await p2.waitForSelector('h1');
+  ok(!(await p2.evaluate(() => window.__xss)) && (await p2.textContent('h1')).includes('<img'), 'stored XSS in profile renders as text');
+  ok(await p2.evaluate(() => document.querySelectorAll('#view img, #view script').length) === 0, 'no markup injected into profile view');
+  await p2.goto('http://localhost:8787/app.html?u=%3Cscript%3Ealert(1)%3C/script%3E'); await p2.waitForTimeout(400);
+  ok(await p2.isVisible('text=لم يُعثر على هذا الملف.'), 'invalid username parameter rejected before any query');
+  await p2.goto('http://localhost:8787/app.html?code=abc123&u=reem'); await p2.waitForTimeout(500);
+  ok(!(await p2.evaluate(() => location.search)).includes('code='), 'auth callback code removed from URL');
   ok(errs.length === 0, 'no JS errors ' + JSON.stringify(errs));
   await b.close(); srv.close();
 });

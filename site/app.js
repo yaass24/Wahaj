@@ -232,7 +232,7 @@ async function vMe(){
     ${me.account_type === 'company' ? `<div class="banner" style="margin-top:14px">${t('companyNote')}</div>` : ''}
     <button class="btn" id="edit" style="margin-top:16px">${t('edit')}</button>
     ${me.account_type === 'individual' ? `<h2>${t('skills')}</h2>
-      <div class="chips" id="skills">${skills.length ? skills.map(s => `<span class="chip ${s.verification_status === 'verified' ? 'v' : ''}">${s.verification_status === 'verified' ? '✓ ' : ''}${esc(skillName(s.skills))} <small>· ${t(s.level)}</small><button type="button" data-rm="${s.id}" aria-label="${t('remove')} ${esc(skillName(s.skills))}">×</button></span>`).join('') : `<p class="muted">${t('noSkills')}</p>`}</div>
+      <div class="chips" id="skills">${skills.length ? skills.map(s => `<span class="chip ${s.verification_status === 'verified' ? 'v' : ''}">${s.verification_status === 'verified' ? '✓ ' : ''}${esc(skillName(s.skills))} <small>· ${t(s.level)}</small><button type="button" data-rm="${esc(s.id)}" aria-label="${t('remove')} ${esc(skillName(s.skills))}">×</button></span>`).join('') : `<p class="muted">${t('noSkills')}</p>`}</div>
       <p class="muted" style="font-size:12px;margin-top:8px">${t('selfReported')}</p>
       <form class="card" id="addf"><label class="f">${t('skill')}<select id="sk" required><option value="">…</option></select></label>
         <label class="f">${t('level')}<select id="lv">${['beginner','intermediate','advanced','professional'].map(l => `<option value="${l}">${t(l)}</option>`).join('')}</select></label>
@@ -273,7 +273,9 @@ function vEdit(){
 
 async function vPublic(username){
   view.innerHTML = '<div class="spinner" role="status"></div>';
-  const { data: p, error } = await sb.from('profiles').select('id,username,display_name,bio,headline,open_to_opportunities,account_type').eq('username', username.toLowerCase()).maybeSingle();
+  username = String(username || '').toLowerCase();
+  if (!USERNAME_RE.test(username)) { view.innerHTML = `<p class="banner">${t('notFound')}</p><a class="btn" href="/app.html" style="margin-top:12px;text-decoration:none">${t('home')}</a>`; return; }
+  const { data: p, error } = await sb.from('profiles').select('id,username,display_name,bio,headline,open_to_opportunities,account_type').eq('username', username).maybeSingle();
   if (error) { view.innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`; return; }
   if (!p) { view.innerHTML = `<p class="banner">${t('notFound')}</p><a class="btn" href="/app.html" style="margin-top:12px;text-decoration:none">${t('home')}</a>`; return; }
   let skills = []; try { skills = await loadSkills(p.id); } catch {}
@@ -307,5 +309,11 @@ $('#outBtn').onclick = async () => { await sb.auth.signOut(); };
   if (!configured) return vSetup();
   if (!libLoaded) { view.innerHTML = `<div class="banner bad" role="alert">${esc(t('e_network'))}</div><a class="btn p" href="/app.html" style="text-decoration:none">↻</a>`; return; }
   sb.auth.onAuthStateChange((evt, s) => { session = s; if (evt === 'PASSWORD_RECOVERY') recovering = true; if (evt === 'SIGNED_OUT') { me = null; recovering = false; } if (evt !== 'TOKEN_REFRESHED' && evt !== 'INITIAL_SESSION') route(); });
-  const { data } = await sb.auth.getSession(); session = data.session; route();
+  const { data } = await sb.auth.getSession(); session = data.session;
+  // remove auth callback parameters (code, tokens, errors) from the visible URL after processing
+  const q = new URLSearchParams(location.search);
+  if (['code','error','error_description','error_code'].some(k => q.has(k)) || /access_token|refresh_token|error=/.test(location.hash)) {
+    const keep = q.get('u'); history.replaceState(null, '', '/app.html' + (keep ? '?u=' + encodeURIComponent(keep) : ''));
+  }
+  route();
 })();

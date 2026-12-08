@@ -10,6 +10,9 @@ end $$;
 create or replace function pg_temp.check(ok boolean, label text) returns void language plpgsql as $$
 begin if not coalesce(ok, false) then raise exception 'FAIL: %', label; end if; raise notice 'PASS: %', label; end $$;
 
+-- test helpers are new functions, so secure defaults (0006) apply: grant them explicitly
+grant execute on function pg_temp.as_user(uuid), pg_temp.expect_fail(text, text), pg_temp.check(boolean, text) to public;
+
 -- Fixtures (superuser)
 insert into auth.users (id, email, raw_user_meta_data) values
  ('11111111-1111-1111-1111-111111111111', 'a@test.local', '{"age_confirmed":true,"username":"noura","display_name":"نورة"}'),
@@ -92,4 +95,62 @@ update profiles set status = 'suspended' where id = '44444444-4444-4444-4444-444
 select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
 select pg_temp.check(not public.is_admin(), 'suspended admin loses admin rights');
 reset role;
+
+-- ===== Audit 2026-12-08 additions =====
+-- Metadata changed AFTER registration must not elevate privileges (trigger runs only on insert)
+update auth.users set raw_user_meta_data = '{"account_type":"admin","is_admin":true,"role":"superuser"}' where id = '11111111-1111-1111-1111-111111111111';
+select pg_temp.check((select account_type::text from profiles where id='11111111-1111-1111-1111-111111111111') = 'individual', 'post-signup metadata change does not alter account type');
+select pg_temp.check(not exists (select 1 from admin_members where user_id='11111111-1111-1111-1111-111111111111'), 'metadata cannot create admin membership');
+-- Unknown account_type value at signup falls back to individual
+insert into auth.users (id, email, raw_user_meta_data) values ('66666666-6666-6666-6666-666666666666','x@test.local','{"age_confirmed":true,"username":"x_user","account_type":"superuser"}');
+select pg_temp.check((select account_type::text from profiles where id='66666666-6666-6666-6666-666666666666') = 'individual', 'invalid account_type rejected (falls back to individual)');
+-- Malicious username in metadata is sanitised, never breaks signup
+insert into auth.users (id, email, raw_user_meta_data) values ('77777777-7777-7777-7777-777777777777','y@test.local','{"age_confirmed":true,"username":"<script>alert(1)</script>"}');
+select pg_temp.check((select username::text from profiles where id='77777777-7777-7777-7777-777777777777') ~ '^[a-z0-9_]{3,30}$', 'metadata username sanitised to allowed charset');
+insert into profile_links (user_id, label, url, is_public) values ('22222222-2222-2222-2222-222222222222','private','https://example.com/b',false);
+
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+-- Ownership reassignment
+select pg_temp.expect_fail($$update user_skills set user_id = '22222222-2222-2222-2222-222222222222' where user_id = auth.uid()$$, 'cannot reassign skill ownership');
+insert into profile_links (user_id, label, url) values (auth.uid(), 'site', 'https://example.com');
+select pg_temp.expect_fail($$update profile_links set user_id = '22222222-2222-2222-2222-222222222222' where user_id = auth.uid()$$, 'cannot reassign link ownership');
+-- Unsafe URL schemes rejected by the database
+select pg_temp.expect_fail($$insert into profile_links (user_id, label, url) values (auth.uid(), 'x', 'javascript:alert(1)')$$, 'javascript: URL rejected');
+select pg_temp.expect_fail($$insert into profile_links (user_id, label, url) values (auth.uid(), 'x', 'http://insecure.example')$$, 'non-https URL rejected');
+-- Upsert / ON CONFLICT on another user's row
+select pg_temp.expect_fail($$insert into profile_settings (user_id, message_permission) values ('22222222-2222-2222-2222-222222222222','nobody') on conflict (user_id) do update set message_permission = 'nobody'$$, 'upsert into another user settings denied');
+-- Bulk update touches only own rows
+update profile_links set label = 'hacked';
+reset role;
+select pg_temp.check((select label from profile_links where user_id='22222222-2222-2222-2222-222222222222') = 'private', 'bulk update cannot touch other users rows');
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select pg_temp.check((select count(*) from profile_links where user_id='22222222-2222-2222-2222-222222222222') = 0, 'other user private link hidden');
+-- Delete another user's records: zero rows affected
+delete from profile_links where user_id = '22222222-2222-2222-2222-222222222222';
+delete from user_follows where follower_id <> auth.uid();
+reset role;
+select pg_temp.check((select count(*) from profile_links where user_id='22222222-2222-2222-2222-222222222222') = 1, 'cannot delete other users records');
+-- Embedded relationship (join) cannot expose hidden rows or private columns
+select pg_temp.as_user(null);
+select pg_temp.check((select count(*) from profiles p join profile_locations l on l.user_id = p.id) = 0, 'join does not expose hidden locations');
+select pg_temp.expect_fail($$select p.status from user_skills s join profiles p on p.id = s.user_id$$, 'join cannot read private profile columns');
+select pg_temp.expect_fail($$select count(*) from profiles where status = 'suspended'$$, 'cannot filter on private column (existence disclosure)');
+reset role;
+-- Admin without admins.manage cannot grant roles
+insert into admin_members (user_id, role_id) select '66666666-6666-6666-6666-666666666666', id from admin_roles where name = 'moderator';
+select pg_temp.as_user('66666666-6666-6666-6666-666666666666');
+select pg_temp.check(public.is_admin(), 'moderator is an admin');
+select pg_temp.expect_fail($$select admin_grant_role(auth.uid(), 'super_admin')$$, 'admin without admins.manage cannot escalate');
+select pg_temp.expect_fail($$insert into skills (category_id, slug, name_ar, name_en) values ('aaaaaaaa-0000-0000-0000-000000000001','m-skill','م','M')$$, 'moderator lacks taxonomy permission');
+reset role;
+-- Default privileges: future objects are closed to clients
+create table public.zz_future_table (id int);
+create function public.zz_future_fn() returns int language sql as 'select 1';
+select pg_temp.check(not has_table_privilege('anon','public.zz_future_table','SELECT') and not has_table_privilege('authenticated','public.zz_future_table','SELECT'), 'new tables get no client privileges by default');
+select pg_temp.check(not has_function_privilege('anon','public.zz_future_fn()','EXECUTE'), 'new functions not executable by anon by default');
+drop table public.zz_future_table; drop function public.zz_future_fn();
+-- Every security definer function pins search_path
+select pg_temp.check(not exists (select 1 from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.prosecdef and not exists (select 1 from unnest(coalesce(p.proconfig,'{}')) c where c like 'search_path=%')), 'all SECURITY DEFINER functions pin search_path');
+select pg_temp.check(not exists (select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity), 'RLS enabled on every public table');
+
 \echo ALL RLS TESTS PASSED
