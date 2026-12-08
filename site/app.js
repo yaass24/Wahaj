@@ -150,7 +150,8 @@ async function setupGoogle(){
     const gid = await loadGis(); if (!document.body.contains(btn)) return;
     const raw = crypto.randomUUID() + crypto.randomUUID(); const hashed = await sha256Hex(raw); // nonce binds the ID token to this page
     gid.initialize({ client_id: gClientId, nonce: hashed, ux_mode: 'popup', context: 'signin', itp_support: true,
-      callback: async resp => { const { error } = await sb.auth.signInWithIdToken({ provider: 'google', token: resp.credential, nonce: raw }); if (error) toast(errMsg(error), true); } });
+      callback: async resp => { const captcha = captchaToken(); if (captcha === null) return; // Supabase CAPTCHA also covers ID-token sign-in
+        const { error } = await sb.auth.signInWithIdToken({ provider: 'google', token: resp.credential, nonce: raw, options: captcha ? { captchaToken: captcha } : undefined }); if (error) { resetCaptcha(); toast(errMsg(error), true); } } });
     const box = document.createElement('div'); box.className = 'gbox'; btn.replaceWith(box);
     gid.renderButton(box, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', shape: 'rectangular', logo_alignment: 'center', locale: L, width: Math.min(400, box.clientWidth || 360) });
   } catch { /* keep redirect-based fallback button */ }
