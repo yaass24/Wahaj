@@ -14,7 +14,7 @@ const I18N = {
     openOpp:'متاح للفرص', companyNote:'حسابات الشركات تحتاج توثيقًا من الإدارة قبل نشر الفرص.',
     setup:'الموقع غير مربوط بقاعدة البيانات بعد. أضف رابط Supabase والمفتاح العام في config.js.',
     e_invalid_login:'البريد أو كلمة المرور غير صحيحة.', e_email_unconfirmed:'أكّد بريدك أولًا من الرسالة التي وصلتك.', e_username:'اسم المستخدم غير صالح.', e_taken:'اسم المستخدم مستخدم، جرّب غيره.',
-    e_required:'هذا الحقل مطلوب.', e_email:'أدخل بريدًا صحيحًا.', e_pw:'كلمة المرور قصيرة.', e_dup_skill:'هذه المهارة مضافة مسبقًا.', e_network:'تعذّر الاتصال. تحقّق من الإنترنت وحاول مجددًا.', e_generic:'حدث خطأ غير متوقع. حاول مجددًا.', e_rate:'محاولات كثيرة. انتظر قليلًا ثم حاول.', e_google_off:'الدخول بـ Google غير مفعّل بعد. استخدم البريد الإلكتروني حاليًا.'},
+    e_required:'هذا الحقل مطلوب.', e_email:'أدخل بريدًا صحيحًا.', e_pw:'كلمة المرور قصيرة.', e_dup_skill:'هذه المهارة مضافة مسبقًا.', e_network:'تعذّر الاتصال. تحقّق من الإنترنت وحاول مجددًا.', e_generic:'حدث خطأ غير متوقع. حاول مجددًا.', e_rate:'محاولات كثيرة. انتظر قليلًا ثم حاول.', e_google_off:'الدخول بـ Google غير مفعّل بعد. استخدم البريد الإلكتروني حاليًا.', e_captcha:'أكمل التحقق الأمني ثم حاول مجددًا.', captchaLabel:'تحقق أمني'},
   en: {lang:'العربية', logout:'Log out', loading:'Loading…',
     welcome:'Welcome!', welcomeSub:'Log in or create an account', email:'Email', password:'Password', login:'Log in',
     google:'Continue with Google', or:'or', noAccount:'No account?', createAccount:'Create account', haveAccount:'Have an account?', forgot:'Forgot password?',
@@ -30,7 +30,7 @@ const I18N = {
     openOpp:'Open to opportunities', companyNote:'Company accounts need admin verification before publishing opportunities.',
     setup:'The site is not connected to the database yet. Add the Supabase URL and public key in config.js.',
     e_invalid_login:'Incorrect email or password.', e_email_unconfirmed:'Please confirm your email first.', e_username:'Invalid username.', e_taken:'That username is taken, try another.',
-    e_required:'This field is required.', e_email:'Enter a valid email.', e_pw:'Password is too short.', e_dup_skill:'You already added this skill.', e_network:'Could not connect. Check your internet and try again.', e_generic:'Something went wrong. Please try again.', e_rate:'Too many attempts. Wait a moment and try again.', e_google_off:'Google sign-in is not enabled yet. Please use email for now.'}
+    e_required:'This field is required.', e_email:'Enter a valid email.', e_pw:'Password is too short.', e_dup_skill:'You already added this skill.', e_network:'Could not connect. Check your internet and try again.', e_generic:'Something went wrong. Please try again.', e_rate:'Too many attempts. Wait a moment and try again.', e_google_off:'Google sign-in is not enabled yet. Please use email for now.', e_captcha:'Please complete the security check and try again.', captchaLabel:'Security check'}
 };
 let L = localStorage.getItem('wj_lang') || 'ar';
 const t = k => I18N[L][k] ?? k;
@@ -48,6 +48,7 @@ function errMsg(e){
   if (m.includes('email not confirmed')) return t('e_email_unconfirmed');
   if (m.includes('profiles_username_key') || (e && e.code === '23505' && m.includes('username'))) return t('e_taken');
   if (m.includes('user_skills_active_uniq')) return t('e_dup_skill');
+  if (m.includes('captcha')) return t('e_captcha');
   if (m.includes('provider is not enabled') || m.includes('unsupported provider')) return t('e_google_off');
   if (m.includes('rate limit') || m.includes('too many')) return t('e_rate');
   return t('e_generic');
@@ -61,6 +62,38 @@ const libLoaded = typeof window.supabase !== 'undefined';
 const configured = cfg.supabaseUrl && cfg.supabaseAnonKey && !cfg.supabaseUrl.includes('YOUR-PROJECT');
 const sb = configured && libLoaded ? supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce' } }) : null;
 let session = null, me = null, skillCatalog = null;
+
+// ---------- Bot protection: Cloudflare Turnstile (verified server-side by Supabase Auth) ----------
+const captchaKey = (cfg.turnstileSiteKey || '').trim();
+let captchaLib = null, captchaId = null;
+function loadCaptchaLib(){
+  if (!captchaKey) return Promise.resolve(null);
+  if (captchaLib) return captchaLib;
+  captchaLib = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true; s.onload = () => res(window.turnstile); s.onerror = () => { captchaLib = null; rej(new Error('failed to fetch')); };
+    document.head.appendChild(s);
+  });
+  return captchaLib;
+}
+async function mountCaptcha(form){
+  captchaId = null;
+  if (!captchaKey) return;
+  const box = document.createElement('div');
+  box.className = 'captcha'; box.setAttribute('aria-label', t('captchaLabel'));
+  form.insertBefore(box, form.querySelector('.btn.p'));
+  try { const ts = await loadCaptchaLib(); if (document.body.contains(box)) captchaId = ts.render(box, { sitekey: captchaKey, language: L, theme: 'light', size: 'flexible' }); }
+  catch (e) { toast(t('e_network'), true); }
+}
+// Returns a single-use token, or null if the check is not complete. When no site key is configured, returns undefined (no captcha).
+function captchaToken(){
+  if (!captchaKey) return undefined;
+  const tk = captchaId !== null && window.turnstile ? window.turnstile.getResponse(captchaId) : '';
+  if (!tk) { toast(t('e_captcha'), true); return null; }
+  return tk;
+}
+function resetCaptcha(){ if (captchaKey && captchaId !== null && window.turnstile) window.turnstile.reset(captchaId); }
 
 async function loadMe(){
   const { data, error } = await sb.from('profiles').select('id,username,display_name,bio,headline,open_to_opportunities,account_type').eq('id', session.user.id).single();
@@ -95,8 +128,10 @@ function vLogin(note){
   $('#f').onsubmit = e => { e.preventDefault(); const em = $('#email'), pw = $('#pw');
     const ok = fieldError(em, /\S+@\S+\.\S+/.test(em.value) ? '' : t('e_email')) & fieldError(pw, pw.value ? '' : t('e_required'));
     if (!ok) return;
-    busy($('#go'), async () => { const { error } = await sb.auth.signInWithPassword({ email: em.value.trim(), password: pw.value }); if (error) toast(errMsg(error), true); });
+    const captcha = captchaToken(); if (captcha === null) return;
+    busy($('#go'), async () => { const { error } = await sb.auth.signInWithPassword({ email: em.value.trim(), password: pw.value, options: { captchaToken: captcha } }); if (error) { resetCaptcha(); toast(errMsg(error), true); } });
   };
+  mountCaptcha($('#f'));
 }
 
 function vSignup(){
@@ -125,20 +160,27 @@ function vSignup(){
     ok = fieldError(pw, pw.value.length >= 8 ? '' : t('e_pw')) && ok;
     if (!age.checked){ toast(t('ageReq'), true); age.focus(); ok = false; }
     if (!ok) return;
+    const captcha = captchaToken(); if (captcha === null) return;
     busy($('#go'), async () => {
-      const { error } = await sb.auth.signUp({ email: em.value.trim(), password: pw.value, options: { emailRedirectTo: location.origin + '/app.html',
+      const { error } = await sb.auth.signUp({ email: em.value.trim(), password: pw.value, options: { captchaToken: captcha, emailRedirectTo: location.origin + '/app.html',
         data: { age_confirmed: true, account_type: document.querySelector('[name=acct]:checked').value, username: un.value, display_name: dn.value.trim(), locale: L } } });
-      if (error) return toast(errMsg(error), true);
+      if (error) { resetCaptcha(); return toast(errMsg(error), true); }
       vLogin(t('checkEmail'));
     });
   };
+  mountCaptcha($('#f'));
 }
 
 function vReset(){
   view.innerHTML = `<h1>${t('resetTitle')}</h1><p class="sub"></p><form id="f" novalidate><label class="f">${t('email')}<input id="email" type="email" dir="ltr" autocomplete="email" required></label><button class="btn p" id="go">${t('send')}</button></form><div class="center"><button class="link" id="back" type="button">${t('back')}</button></div>`;
   $('#back').onclick = () => vLogin();
   $('#f').onsubmit = e => { e.preventDefault(); const em = $('#email'); if (!fieldError(em, /\S+@\S+\.\S+/.test(em.value) ? '' : t('e_email'))) return;
-    busy($('#go'), async () => { await sb.auth.resetPasswordForEmail(em.value.trim(), { redirectTo: location.origin + '/app.html' }); vLogin(t('resetSent')); }); }; // same message either way: no account enumeration
+    const captcha = captchaToken(); if (captcha === null) return;
+    busy($('#go'), async () => {
+      const { error } = await sb.auth.resetPasswordForEmail(em.value.trim(), { redirectTo: location.origin + '/app.html', captchaToken: captcha });
+      if (error && /captcha/i.test(error.message || '')) { resetCaptcha(); return toast(t('e_captcha'), true); }
+      vLogin(t('resetSent')); }); }; // same message either way: no account enumeration
+  mountCaptcha($('#f'));
 }
 
 function vNewPassword(){

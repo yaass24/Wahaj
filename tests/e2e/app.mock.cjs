@@ -1,4 +1,4 @@
-// Smoke test of site/app.html with a mocked Supabase client (no network). Run: node tests/e2e/app.mock.cjs
+// Smoke test of site/app.html (set CAPTCHA=1 to test the Turnstile path) with a mocked Supabase client (no network). Run: node tests/e2e/app.mock.cjs
 const { chromium } = require('/opt/npm-tools/node_modules/playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '../../site');
@@ -10,12 +10,12 @@ function q(table){const st={table};const api={select(){return api},eq(){return a
  then(r){return Promise.resolve({data:table==='skills'?[{id:'s1',name_ar:'خط عربي',name_en:'Calligraphy'}]:[],error:null}).then(r)}};return api}
 let cb=null,sess=null;window.supabase={createClient(){return{from:q,rpc(n,a){__calls.push(['rpc',n,a]);if(n==='confirm_age_and_account_type')db.profiles.age_confirmed_at='now';if(n==='get_my_account')return Promise.resolve({data:[{status:'active',age_confirmed_at:db.profiles.age_confirmed_at}],error:null});return Promise.resolve({error:null})},
  auth:{onAuthStateChange(f){cb=f},getSession(){return Promise.resolve({data:{session:sess}})},
- signInWithPassword(c){__calls.push(['login',c.email]);sess={user:{id:'u1'}};setTimeout(()=>cb('SIGNED_IN',sess));return Promise.resolve({error:null})},
- signInWithOAuth(o){__calls.push(['oauth',o.provider]);return Promise.resolve({error:null})},signUp(o){__calls.push(['signup',o.options.data]);return Promise.resolve({error:null})},
+ signInWithPassword(c){__calls.push(['login',c.email,c.options&&c.options.captchaToken]);sess={user:{id:'u1'}};setTimeout(()=>cb('SIGNED_IN',sess));return Promise.resolve({error:null})},
+ signInWithOAuth(o){__calls.push(['oauth',o.provider]);return Promise.resolve({error:null})},signUp(o){__calls.push(['signup',o.options.data,o.options.captchaToken]);return Promise.resolve({error:null})},
  signOut(){sess=null;cb('SIGNED_OUT',null);return Promise.resolve({})},resetPasswordForEmail(){return Promise.resolve({})},updateUser(){return Promise.resolve({})}}}}};`;
 const srv = http.createServer((req, res) => {
   const u = req.url.split('?')[0];
-  if (u === '/config.js') return res.end("window.WAHAJ_CONFIG={supabaseUrl:'https://test.supabase.co',supabaseAnonKey:'anon'}");
+  if (u === '/config.js') return res.end("window.WAHAJ_CONFIG={supabaseUrl:'https://test.supabase.co',supabaseAnonKey:'anon'" + (process.env.CAPTCHA ? ",turnstileSiteKey:'1x00000000000000000000AA'" : '') + "}");
   const f = path.join(root, u === '/' ? 'index.html' : u);
   if (fs.existsSync(f)) { res.setHeader('content-type', f.endsWith('.html') ? 'text/html' : f.endsWith('.png') ? 'image/png' : 'text/javascript'); return res.end(fs.readFileSync(f)); }
   res.statusCode = 404; res.end();
@@ -24,17 +24,27 @@ const srv = http.createServer((req, res) => {
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.route(/cdn\.jsdelivr\.net\/npm\/@supabase/, r => r.fulfill({ contentType: 'text/javascript', body: mock }));
   await p.route(/cdn\.jsdelivr\.net\/npm\/@fontsource/, r => r.fulfill({ contentType: 'text/css', body: '' }));
+  await p.route(/challenges\.cloudflare\.com/, r => r.fulfill({ contentType: 'text/javascript', body: "window.turnstile={render(el){el.textContent='[turnstile]';return 'w1'},getResponse(){return window.__tok||''},reset(){window.__resets=(window.__resets||0)+1;window.__tok=''}}" }));
   const ok = (c, m) => { if (!c) { console.log('FAIL', m); process.exitCode = 1; } else console.log('PASS', m); };
   await p.goto('http://localhost:8787/app.html'); await p.waitForSelector('#go');
+  if (process.env.CAPTCHA) {
+    await p.waitForSelector('.captcha:has-text("[turnstile]")'); ok(true, 'captcha widget mounted on login');
+    await p.fill('#email', 'r@test.com'); await p.fill('#pw', 'x'); await p.click('#go');
+    ok(await p.isVisible('text=أكمل التحقق الأمني'), 'login blocked without captcha token');
+    ok(!(await p.evaluate(() => __calls)).some(c => c[0] === 'login'), 'no auth request sent without token');
+    await p.fill('#email', ''); await p.fill('#pw', '');
+  }
   ok(await p.isVisible('text=أهلًا بك!'), 'login view renders in Arabic RTL');
   await p.click('#go'); ok(await p.isVisible('text=أدخل بريدًا صحيحًا.'), 'inline validation on empty email');
   await p.click('#toSignup'); await p.fill('#dn', 'ريم'); await p.fill('#un', 'Reem!'); await p.fill('#email', 'r@test.com'); await p.fill('#pw', 'longpassword');
   await p.click('#go'); ok(await p.isVisible('text=اسم المستخدم غير صالح.'), 'username validation');
   await p.fill('#un', 'reem'); await p.click('#go'); ok(await p.isVisible('text=يجب تأكيد العمر للمتابعة'), 'age confirmation required');
-  await p.check('#age'); await p.click('#go'); await p.waitForSelector('text=أرسلنا رابط تأكيد');
+  await p.check('#age'); if (process.env.CAPTCHA) { await p.evaluate(() => { window.__tok = 'tok-signup'; }); } await p.click('#go'); await p.waitForSelector('text=أرسلنا رابط تأكيد');
+  if (process.env.CAPTCHA) ok((await p.evaluate(() => __calls)).find(c => c[0] === 'signup')[2] === 'tok-signup', 'signup sends captcha token to Supabase');
   const su = (await p.evaluate(() => __calls)).find(c => c[0] === 'signup'); ok(su && su[1].age_confirmed === true && su[1].username === 'reem', 'signup sends age_confirmed + username');
-  await p.fill('#email', 'r@test.com'); await p.fill('#pw', 'x'); await p.click('#go');
-  await p.waitForSelector('text=خطوة أخيرة'); ok(true, 'unconfirmed account routed to onboarding');
+  await p.fill('#email', 'r@test.com'); await p.fill('#pw', 'x'); if (process.env.CAPTCHA) { await p.waitForSelector('.captcha:has-text("[turnstile]")'); await p.evaluate(() => { window.__tok = 'tok-login'; }); } await p.click('#go');
+  await p.waitForSelector('text=خطوة أخيرة');
+  if (process.env.CAPTCHA) ok((await p.evaluate(() => __calls)).find(c => c[0] === 'login')[2] === 'tok-login', 'login sends captcha token to Supabase'); ok(true, 'unconfirmed account routed to onboarding');
   await p.check('#age'); await p.click('#go'); await p.waitForSelector('#edit');
   ok((await p.evaluate(() => __calls)).some(c => c[0] === 'rpc' && c[1] === 'confirm_age_and_account_type'), 'onboarding calls confirm_age RPC');
   await p.selectOption('#sk', 's1'); await p.click('#addb');
