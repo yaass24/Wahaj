@@ -533,8 +533,8 @@ async function vWork(id){
     ${w.description ? `<p style="margin-top:12px;white-space:pre-wrap${w.kind === 'text' ? ';font-size:17px;line-height:1.9' : ''}" dir="auto">${esc(w.description)}</p>` : ''}
     ${w.kind === 'link' && w.link_url ? `<a class="btn" href="${esc(w.link_url)}" target="_blank" rel="noopener noreferrer nofollow ugc" style="margin-top:12px">🔗 ${t('openLink')} <small dir="ltr" style="opacity:.7;overflow:hidden;text-overflow:ellipsis">${esc(new URL(w.link_url).hostname)}</small></a>` : ''}
     <p class="muted" style="font-size:12px;margin-top:12px">${t('protectNote')}</p>
-    <div class="row" style="margin-top:16px">${mine ? `<a class="btn" href="/app.html?edit=${esc(w.id)}" style="text-decoration:none">${t('edit2')}</a><button class="btn danger" id="delw">${t('del')}</button>` : (isLoggedIn() ? `<button class="btn" id="repw">${t('report')}</button><button class="btn" id="blku">${t('block')}</button>` : '')}</div>
     <div class="wacts" id="wacts" role="group" aria-label="${t('actions')}"></div>
+    <div class="row" style="margin-top:16px">${mine ? `<a class="btn" href="/app.html?edit=${esc(w.id)}" style="text-decoration:none">${t('edit2')}</a><button class="btn danger" id="delw">${t('del')}</button>` : (isLoggedIn() ? `<button class="btn" id="repw">${t('report')}</button><button class="btn" id="blku">${t('block')}</button>` : '')}</div>
     <div id="savebox"></div><div id="repbox"></div>
     <section class="comments" aria-labelledby="ch"><h2 id="ch">${t('comments')} <span class="muted" id="ccount"></span></h2>
       <div id="clist"><div class="spinner" role="status"></div></div>
