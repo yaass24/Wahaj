@@ -1,17 +1,31 @@
 # Security
 
-## Implemented and tested (`tests/db/rls_test.sql`, 23 checks, run in CI)
-- RLS enabled on every table created so far. The baseline revokes all client grants, then grants the minimum back.
-- Column-level grants mean clients can't change `account_type`, `status`, `age_confirmed_at` or skill verification fields.
-- Admin rights come only from `admin_members` and are checked server-side by `has_admin_permission()`. Suspended admins lose them. Self-granting is blocked.
-- Signup requires 18+ confirmation. Only `individual` or `company` account types are accepted, never admin.
-- Blocking hides profiles both ways, removes follows and prevents re-following. Block lists are private.
-- Hidden optional details (location, links, achievements) are visible only to the owner.
-- Taxonomy writes are limited to `taxonomy.manage`. Duplicate skill names are rejected.
-- CI includes a secret scan (`scripts/check-secrets.sh`). `.env` files are gitignored.
+## Audit — 2026-12-08 (expert review + automated tests; not a third-party penetration test)
 
-## Not yet implemented (tracked in PROJECT_STATUS.md)
-Content, verification evidence, company, messaging and moderation tables, with their RLS; audit log immutability; rate limiting and Turnstile; CSP and secure headers at the Cloudflare edge; R2 signed URLs; upload validation.
+| # | Area | Finding | Severity | Status |
+|---|---|---|---|---|
+| 1 | Database | RLS enabled on every public table | — | Verified (query) |
+| 2 | Database | Public could read private profile fields (status, age-confirmation time, onboarding, locale) | Medium | **Fixed** (0005: column grants + owner-only `get_my_account()`) |
+| 3 | Database | Anyone could probe whether two users blocked each other via `is_blocked_between()` | Medium | **Fixed** (0005: execute revoked) |
+| 4 | Database | Trigger functions executable by clients (harmless, hygiene) | Low | **Fixed** |
+| 5 | Database | All security-definer functions pin `search_path` | — | Verified |
+| 6 | Web | XSS: all user content escaped before rendering | — | Verified (code review) |
+| 7 | Web | App page allowed inline scripts in CSP | Medium | **Fixed**: app script externalized, strict CSP on /app (injected inline handler blocked in test) |
+| 8 | Web | Landing page CSP still allows inline script (static page, no user data) | Low | Open |
+| 9 | Web | Supabase JS loaded from CDN without version pin / SRI (supply chain) | Low–Medium | Open — self-host once the build pipeline exists |
+| 10 | Repo | No secrets in files or git history; only the public publishable key is committed (by design) | — | Verified |
+| 11 | Auth | Password reset and sign-up do not reveal whether an email exists | — | Verified (code) |
+| 12 | Auth | No CAPTCHA on sign-up/login (bot sign-ups) | Medium | Open — enable Turnstile CAPTCHA |
+| 13 | Headers | HSTS, nosniff, X-Frame-Options DENY, frame-ancestors none, Referrer-Policy, Permissions-Policy | — | Configured |
+
+Tests: `tests/db/rls_test.sql` (34 checks, all pass on Postgres 16) · `tests/e2e/app.mock.cjs` (11 checks with mocked Supabase).
+Not tested here: the live Supabase project and live Cloudflare site (no network access from the build environment).
+
+## Owner actions on the live Supabase project
+1. SQL Editor → run `supabase/patches/2026-12-08-security-hardening.sql` once.
+2. Authentication → Providers → Email: keep **Confirm email** ON; set **Minimum password length** to 8.
+3. Advisors → **Security Advisor**: run and review (should report no RLS issues).
+4. Recommended next: Authentication → Attack Protection → CAPTCHA with Cloudflare Turnstile (free).
 
 ## Rules
-Never ship the Supabase service-role key to web or mobile. Never trust client-supplied roles. Report vulnerabilities privately to the owner.
+Never ship the secret/service_role key to web or mobile. Never trust client-supplied roles. Report vulnerabilities privately to the owner.

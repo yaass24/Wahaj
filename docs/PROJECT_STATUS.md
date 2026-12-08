@@ -34,3 +34,6 @@ Updated 2026-12-08. Status labels: Implemented · Tested · Deployed · Awaiting
 3. `apps/web` Next.js + Tailwind using the token preset; OpenNext + Wrangler config.
 4. `apps/mobile` Expo Router app using the same tokens; FLAG_SECURE / iOS capture detection.
 5. GitHub Actions: tests, migration check, builds.
+
+## Security audit 2026-12-08
+See docs/SECURITY.md. Migration 0005 must be applied to the live project via supabase/patches/2026-12-08-security-hardening.sql.

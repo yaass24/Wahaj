@@ -2,13 +2,13 @@
 const { chromium } = require('/opt/npm-tools/node_modules/playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '../../site');
-const mock = `window.__calls=[];const db={profiles:{id:'u1',username:'reem',display_name:'ريم',bio:null,headline:null,open_to_opportunities:false,account_type:'individual',age_confirmed_at:null}};
+const mock = `window.__calls=[];const db={profiles:{id:'u1',username:'reem',display_name:'ريم',bio:null,headline:null,open_to_opportunities:false,account_type:'individual',age_confirmed_at:null}};const pub=()=>{const {age_confirmed_at,...r}=db.profiles;return r};
 function q(table){const st={table};const api={select(){return api},eq(){return api},is(){return api},order(){return api},
- single(){return Promise.resolve({data:db.profiles,error:null})},maybeSingle(){return Promise.resolve({data:db.profiles,error:null})},
+ single(){return Promise.resolve({data:pub(),error:null})},maybeSingle(){return Promise.resolve({data:pub(),error:null})},
  update(p){__calls.push(['update',table,p]);if(table==='profiles')Object.assign(db.profiles,p);return {eq:()=>Promise.resolve({error:null})}},
  insert(p){__calls.push(['insert',table,p]);return Promise.resolve({error:null})},
  then(r){return Promise.resolve({data:table==='skills'?[{id:'s1',name_ar:'خط عربي',name_en:'Calligraphy'}]:[],error:null}).then(r)}};return api}
-let cb=null,sess=null;window.supabase={createClient(){return{from:q,rpc(n,a){__calls.push(['rpc',n,a]);if(n==='confirm_age_and_account_type')db.profiles.age_confirmed_at='now';return Promise.resolve({error:null})},
+let cb=null,sess=null;window.supabase={createClient(){return{from:q,rpc(n,a){__calls.push(['rpc',n,a]);if(n==='confirm_age_and_account_type')db.profiles.age_confirmed_at='now';if(n==='get_my_account')return Promise.resolve({data:[{status:'active',age_confirmed_at:db.profiles.age_confirmed_at}],error:null});return Promise.resolve({error:null})},
  auth:{onAuthStateChange(f){cb=f},getSession(){return Promise.resolve({data:{session:sess}})},
  signInWithPassword(c){__calls.push(['login',c.email]);sess={user:{id:'u1'}};setTimeout(()=>cb('SIGNED_IN',sess));return Promise.resolve({error:null})},
  signInWithOAuth(o){__calls.push(['oauth',o.provider]);return Promise.resolve({error:null})},signUp(o){__calls.push(['signup',o.options.data]);return Promise.resolve({error:null})},

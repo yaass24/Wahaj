@@ -31,12 +31,19 @@ select pg_temp.check((select count(*) from profiles) = 5, 'profiles are public (
 select pg_temp.check((select count(*) from profile_locations) = 0, 'hidden location not exposed (BR-04)');
 select pg_temp.expect_fail($$select count(*) from profile_settings$$, 'anon cannot read settings');
 select pg_temp.expect_fail($$select count(*) from admin_members$$, 'anon cannot read admin tables');
+select pg_temp.expect_fail($$select status from profiles limit 1$$, 'anon cannot read account status');
+select pg_temp.expect_fail($$select age_confirmed_at from profiles limit 1$$, 'anon cannot read age-confirmation time');
+select pg_temp.expect_fail($$select is_blocked_between('11111111-1111-1111-1111-111111111111','22222222-2222-2222-2222-222222222222')$$, 'anon cannot probe block relationships');
+select pg_temp.expect_fail($$select * from get_my_account()$$, 'anon cannot call get_my_account');
 select pg_temp.expect_fail($$insert into user_follows values ('11111111-1111-1111-1111-111111111111','22222222-2222-2222-2222-222222222222')$$, 'anon cannot write');
 reset role;
 
 -- Individual user A
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select count(*) from profile_locations) = 1, 'owner sees own hidden location');
+select pg_temp.check((select age_confirmed_at is not null from get_my_account()), 'owner reads own private account fields');
+select pg_temp.check((select count(*) from get_my_account()) = 1, 'get_my_account returns only own row');
+select pg_temp.expect_fail($$select is_blocked_between(auth.uid(),'22222222-2222-2222-2222-222222222222')$$, 'users cannot probe block relationships');
 select pg_temp.expect_fail($$update profiles set status = 'active', account_type = 'company' where id = auth.uid()$$, 'cannot change account_type/status');
 update profiles set bio = 'مصورة' where id = '22222222-2222-2222-2222-222222222222';
 select pg_temp.check((select bio from profiles where username='khalid') is null, 'cannot edit another profile');
