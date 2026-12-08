@@ -4,7 +4,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '../../site');
 const mock = `window.__calls=[];const db={profiles:{id:'u1',username:'reem',display_name:'ريم',bio:null,headline:null,open_to_opportunities:false,account_type:'individual',age_confirmed_at:null}};const pub=()=>{const {age_confirmed_at,terms_accepted_at,...r}=db.profiles;return r};
 function q(table){const st={table};const api={select(){return api},in(){return api},eq(){return api},is(){return api},order(){return api},range(){return api},limit(){return api},not(){return api},neq(){return api},delete(){__calls.push(['delete',table]);return api},
- single(){return Promise.resolve({data:pub(),error:null})},maybeSingle(){return Promise.resolve({data:['company_profiles','applications','opportunities'].includes(table)?null:table==='works'?{id:'a0000000-0000-0000-0000-000000000009',title:'عمل تجريبي',description:null,image_path:null,visibility:'public',owner_id:'u2',created_at:'2026-12-01T00:00:00Z',profiles:{username:'salman',display_name:'سلمان'}}:pub(),error:null})},
+ single(){return Promise.resolve({data:pub(),error:null})},maybeSingle(){return Promise.resolve({data:['company_profiles','applications','opportunities','profile_locations'].includes(table)?null:table==='works'?{id:'a0000000-0000-0000-0000-000000000009',title:'عمل تجريبي',description:null,image_path:null,visibility:'public',owner_id:'u2',created_at:'2026-12-01T00:00:00Z',profiles:{username:'salman',display_name:'سلمان'}}:pub(),error:null})},
  update(p){__calls.push(['update',table,p]);if(table==='profiles')Object.assign(db.profiles,p);return {eq:()=>Promise.resolve({error:null})}},
  insert(p){__calls.push(['insert',table,p]);return Promise.resolve({error:null})},
  then(r){return Promise.resolve({data:table==='skills'?[{id:'s1',name_ar:'خط عربي',name_en:'Calligraphy'}]:[],error:null}).then(r)}};return api}
@@ -87,6 +87,15 @@ const srv = http.createServer((req, res) => {
   await p.click('a[href="/app.html?verify=1"]'); await p.waitForSelector('text=أضف مهاراتك أولًا'); ok(true, 'verification page reachable with empty state');
   await p.click('.backb'); await p.waitForSelector('#edit');
   await p.click('a.statlink[href^="/app.html?followers="]'); await p.waitForSelector('text=لا يوجد أحد هنا بعد.'); ok(true, 'followers list reachable from profile stats');
+  await p.click('.backb'); await p.waitForSelector('#edit');
+  await p.click('a[href="/app.html?details=1"]'); await p.waitForSelector('#lkf');
+  await p.fill('#lkl', 'Behance'); await p.fill('#lku', 'http://x'); await p.click('#lka'); ok(await p.isVisible('text=أدخل رابطًا يبدأ بـ https://'), 'profile link must be https');
+  await p.fill('#lku', 'https://behance.net/reem'); await p.click('#lka'); await p.waitForFunction(() => __calls.some(c => c[0] === 'insert' && c[1] === 'profile_links' && c[2].url === 'https://behance.net/reem')); ok(true, 'profile link added');
+  await p.fill('#act', 'جائزة التصوير 2025'); await p.click('#aca'); await p.waitForFunction(() => __calls.some(c => c[0] === 'insert' && c[1] === 'profile_achievements')); ok(true, 'achievement added');
+  await p.click('.backb'); await p.waitForSelector('#edit');
+  await p.click('a[href="/app.html?settings=1"]'); await p.waitForSelector('#pwf');
+  await p.fill('#npw', 'newpassword1'); await p.fill('#npw2', 'different'); await p.click('#pws'); ok(await p.isVisible('text=كلمتا المرور غير متطابقتين.'), 'password change validates confirmation');
+  await p.fill('#npw2', 'newpassword1'); await p.click('#pws'); await p.waitForSelector('text=تم تغيير كلمة المرور.'); ok(true, 'password changed via auth.updateUser');
   await p.click('.backb'); await p.waitForSelector('#edit');
   await p.click('a[href="/app.html?apps=1"]'); await p.waitForSelector('text=لم تقدّم على أي فرصة بعد.'); ok(true, 'my applications empty state');
   await p.click('text=تصفّح الفرص'); await p.waitForSelector('.chips >> text=تطوع'); ok(await p.isVisible('text=لا توجد فرص بعد.'), 'opportunities list with type filters and empty state');

@@ -442,6 +442,21 @@ select pg_temp.check(not has_admin_permission('moderation.manage'), 'suspended a
 reset role;
 update profiles set status = 'active' where id = 'd3000000-0000-0000-0000-000000000003';
 
+
+-- ===== Drafts (0017) =====
+reset role;
+insert into works (id, owner_id, title, status) values ('b0000000-0000-0000-0000-000000000009', 'd1000000-0000-0000-0000-000000000001', 'my draft', 'draft');
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+select pg_temp.check((select count(*) from works where id = 'b0000000-0000-0000-0000-000000000009') = 0, 'drafts hidden from others');
+reset role;
+select pg_temp.as_user('d1000000-0000-0000-0000-000000000001');
+select pg_temp.check((select count(*) from works where id = 'b0000000-0000-0000-0000-000000000009') = 1, 'owner sees own draft');
+update works set status = 'published' where id = 'b0000000-0000-0000-0000-000000000009';
+reset role;
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+select pg_temp.check((select count(*) from works where id = 'b0000000-0000-0000-0000-000000000009') = 1, 'published draft becomes visible');
+reset role;
+
 -- ===== Terms, blocked list, account deletion (0008) =====
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');
