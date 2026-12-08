@@ -19,3 +19,8 @@
 - Added community guidelines, child-safety (CSAE) and support pages (drafts, need legal review).
 - Moderation panel at `/app.html?admin=1` + migration 0011. Language toggle is a globe icon at the end of the header (owner feedback).
 - Google Play via PWABuilder TWA (`docs/compliance/GOOGLE_PLAY_GUIDE.md`). `assetlinks.json` deliberately not published until the real signing SHA-256 exists (a placeholder would be invalid).
+
+## 2026-12-08 — Home page is a Pinterest-style feed
+- Owner request: first page shows posts, not a marketing/login page. `/` is now a masonry feed of real public works (images + text works), infinite scroll (24 per page), loading/empty/error states, ar/en.
+- Removed generated sample artworks with invented creator names (store rule: no fake content). Empty feed invites the first post.
+- Header: logo, Log in (visible on mobile), Join, language icon at the end; signed-in users see ＋ Add work and their avatar.
