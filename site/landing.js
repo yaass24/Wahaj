@@ -49,3 +49,31 @@ render = function(){ baseRender(); if (live) document.getElementById('discover')
     if (live.length >= 4) render(); else live = null;
   } catch { live = null; }
 })();
+
+// ---- Signed-in state: show the user's identity and quick actions instead of Log in / Join ----
+let viewer = null;
+const UI = { ar: { addWork: 'أضف عملًا', myProfile: 'ملفي الشخصي', openApp: 'الرئيسية' }, en: { addWork: 'Add work', myProfile: 'My profile', openApp: 'Home' } };
+function applyViewer(){
+  if (!viewer) return;
+  const u = UI[L], acts = document.querySelector('.top .acts'); if (!acts) return;
+  const name = escH(viewer.display_name || viewer.username || '');
+  acts.innerHTML = `<button class="btn" id="lang" type="button">${L === 'ar' ? 'English' : 'العربية'}</button>`
+    + `<a class="btn p" href="/app.html?new=1">${u.addWork}</a>`
+    + `<a class="btn me" href="/app.html?me=1" aria-label="${u.myProfile}: ${name}"><span class="mono" aria-hidden="true">${escH((viewer.display_name || '?')[0])}</span><span class="nm">${name}</span></a>`;
+  document.getElementById('lang').onclick = () => { L = L == 'ar' ? 'en' : 'ar'; render(); };
+  document.querySelectorAll('a[href="/app.html"][data-t="join"]').forEach(a => { a.href = '/app.html?new=1'; a.textContent = u.addWork; });
+  document.querySelectorAll('.top nav a[data-t="n3"]').forEach(a => { a.href = '/app.html'; });
+}
+const renderLive = render;
+render = function(){ renderLive(); applyViewer(); };
+(async () => {
+  try {
+    const cfg = window.WAHAJ_CONFIG || {};
+    if (!window.supabase || !cfg.supabaseUrl || cfg.supabaseUrl.includes('YOUR-PROJECT')) return;
+    const sbAuth = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
+    const { data } = await sbAuth.auth.getSession();
+    if (!data.session) return;
+    const { data: p } = await sbAuth.from('profiles').select('username,display_name').eq('id', data.session.user.id).maybeSingle();
+    if (p) { viewer = p; render(); }
+  } catch { /* stay in signed-out mode */ }
+})();
