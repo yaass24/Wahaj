@@ -34,3 +34,4 @@
 - Refinement (owner-approved 2026-12-09): Bold theme lightened — form fields 1.5px light border, no shadow until focus; app frame and header thinner, no frame shadow; hard shadow kept for buttons, cards and works.
 - Back button on every screen: login, signup, reset, onboarding, terms, public profile/work (signed out → home), error states, and all static pages (returns to the previous WAHAJ page, otherwise home).
 - Mobile home (≤860px) opens straight on the works feed (hero hidden); signed-in users see the feed only at every width, with a 'Show more' button (owner 2026-12-09).
+- Work images: kept at up to 2560px (was 1600) with high-quality WebP/JPEG, stepping down only to fit the 5 MB bucket limit; phone feeds show one column so images keep their real size (owner 2026-12-09).

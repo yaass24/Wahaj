@@ -434,14 +434,23 @@ function processImage(file){
   return new Promise((res, rej) => {
     if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 20 * 1024 * 1024) return rej(new Error('bad image'));
     const url = URL.createObjectURL(file); const img = new Image();
-    img.onload = () => {
-      const max = 1600, k = Math.min(1, max / Math.max(img.width, img.height));
-      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-      c.toBlob(b => {
-        if (b && b.type === 'image/webp') return res({ blob: b, ext: 'webp', type: 'image/webp' });
-        c.toBlob(j => j ? res({ blob: j, ext: 'jpg', type: 'image/jpeg' }) : rej(new Error('bad image')), 'image/jpeg', 0.85);
-      }, 'image/webp', 0.85);
+    img.onload = async () => {
+      // High quality: keep up to 2560px on the long side; step quality/size down only if needed to fit the 5 MB bucket limit.
+      const LIMIT = 4.8 * 1024 * 1024;
+      const enc = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
+      const draw = max => { const k = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height); return c; };
+      try {
+        for (const max of [2560, 2048, 1600]) {
+          const c = draw(max);
+          for (const q of [0.92, 0.85, 0.78]) {
+            const w = await enc(c, 'image/webp', q);
+            if (w && w.type === 'image/webp' && w.size <= LIMIT) { URL.revokeObjectURL(url); return res({ blob: w, ext: 'webp', type: 'image/webp' }); }
+            const j = await enc(c, 'image/jpeg', q);
+            if (j && j.size <= LIMIT) { URL.revokeObjectURL(url); return res({ blob: j, ext: 'jpg', type: 'image/jpeg' }); }
+          }
+        }
+        URL.revokeObjectURL(url); rej(new Error('bad image'));
+      } catch (e) { URL.revokeObjectURL(url); rej(e); }
     };
     img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('bad image')); };
     img.src = url;
