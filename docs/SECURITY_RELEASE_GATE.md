@@ -58,3 +58,7 @@ Not done in this pass: OWASP ASVS traceability matrix (official data download bl
 - `admin_moderate` SECURITY DEFINER, pinned search_path; checks `has_admin_permission` per action in the DB (suspend/restore need `accounts.manage`, works/reports need `moderation.manage`); moderators cannot act on themselves.
 - `moderation_log` append-only (trigger blocks UPDATE/DELETE, even for owner); readable only with `audit.read` / `moderation.manage`.
 - Client `?admin=1` view is UI only; all enforcement in DB. RLS tests: 125 PASS.
+
+## 2026-12-09 — Notifications (0012)
+- `notifications` written only by SECURITY DEFINER trigger on `user_follows` (insert → notify, delete → remove; skipped when blocked). Clients: SELECT own rows, UPDATE `read_at` only. Forged inserts and reassignment rejected (tests).
+- `my_notifications` / `unread_notification_count` SECURITY DEFINER filtered by `auth.uid()` and block state. Realtime filtered by `user_id`. RLS tests: 132 PASS.

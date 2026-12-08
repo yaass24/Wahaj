@@ -1,8 +1,8 @@
 // WAHAJ home: a Pinterest-style feed of real public works (no sample/fake content).
 const T={
- ar:{login:'دخول',join:'انضم',introH:'اكتشف أعمال المبدعين',introP:'أعمال أصلية من أصحاب المواهب في وهج. انضم وانشر عملك.',introSigned:'أحدث الأعمال',foot:'© 2026 وهج',
+ ar:{login:'دخول',join:'انضم',join2:'انضم إلى المجتمع',explore:'تصفّح الأعمال',kick:'مجتمع إبداعي ومهني',hero:'لكل موهبة<br><em>وهج</em>',heroP:'وهج مساحة تعرض فيها ما تتقنه فعلًا: أعمالك الأصلية ومهاراتك، ويكتشفك الناس من خلال ما تنجزه — بغض النظر عن شهادتك أو خبرتك.',hc1:'خط عربي',hc2:'تصوير',hc3:'برمجة',latest:'أحدث الأعمال',seeAll:'عرض الكل',s1h:'كيف يعمل وهج',f1h:'ملف يشبهك',f1p:'صورتك ونبذتك ومهاراتك ومستواك في كل مهارة، في صفحة واحدة.',f2h:'انشر أعمالك',f2p:'ارفع أعمالك الأصلية بكل أنواعها، وتظهر للناس في الصفحة الرئيسية والاستكشاف.',f3h:'تواصل وتابِع',f3p:'تابع المبدعين، وراسلهم برسائل خاصة، وتحكّم بمن يراسلك.',f4h:'قريبًا: توثيق وفرص',f4p:'توثيق المهارات من فريق وهج، وفرص من شركات موثّقة.',joinH:'ابدأ،<br>واجعل <em>موهبتك</em> تُرى.',introH:'اكتشف أعمال المبدعين',introP:'أعمال أصلية من أصحاب المواهب في وهج. انضم وانشر عملك.',introSigned:'أحدث الأعمال',foot:'© 2026 وهج',
   empty:'لا توجد أعمال منشورة بعد. كن أول من ينشر!',emptyBtn:'انشر أول عمل',err:'تعذّر تحميل الأعمال.',retry:'إعادة المحاولة',end:'وصلت إلى النهاية',addWork:'أضف عملًا',myProfile:'ملفي الشخصي'},
- en:{login:'Log in',join:'Join',introH:'Discover creators’ work',introP:'Original work from talented people on WAHAJ. Join and share yours.',introSigned:'Latest work',foot:'© 2026 WAHAJ',
+ en:{login:'Log in',join:'Join',join2:'Join the community',explore:'Browse work',kick:'A creative & professional community',hero:'Every talent<br>has a <em>spark</em>',heroP:'WAHAJ is where you show what you can actually do: your original work and skills, so people discover you by what you make — whatever your degree or background.',hc1:'Calligraphy',hc2:'Photography',hc3:'Code',latest:'Latest work',seeAll:'See all',s1h:'How WAHAJ works',f1h:'A profile that’s yours',f1p:'Your photo, bio, skills and level for each skill, on one page.',f2h:'Publish your work',f2p:'Upload original work of any kind; it shows on the home page and in Explore.',f3h:'Connect & follow',f3p:'Follow creators, send private messages, and control who can message you.',f4h:'Coming soon: verification & opportunities',f4p:'Skill verification by the WAHAJ team, and opportunities from verified companies.',joinH:'Start, and let<br>your <em>talent</em> be seen.',introH:'Discover creators’ work',introP:'Original work from talented people on WAHAJ. Join and share yours.',introSigned:'Latest work',foot:'© 2026 WAHAJ',
   empty:'No works published yet. Be the first!',emptyBtn:'Publish the first work',err:'Couldn’t load works.',retry:'Try again',end:'You’re all caught up',addWork:'Add work',myProfile:'My profile'}};
 let L=(()=>{try{return localStorage.getItem('wj_lang')||'ar'}catch{return 'ar'}})();
 if(L!=='ar'&&L!=='en')L='ar';
@@ -11,7 +11,7 @@ const cfg=window.WAHAJ_CONFIG||{};
 const ok=window.supabase&&cfg.supabaseUrl&&!cfg.supabaseUrl.includes('YOUR-PROJECT');
 const sb=ok?window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}}):null;
 const avatarUrl=k=>k?`${cfg.supabaseUrl}/storage/v1/object/public/avatars/${k.split('/').map(encodeURIComponent).join('/')}`:'';
-let viewer=null,items=[],page=0,done=false,loading=false,failed=false;const PAGE=24;
+let viewer=null,items=[],page=0,done=false,loading=false,failed=false;const PAGE=12;
 const feed=document.getElementById('feed'),state=document.getElementById('feedState');
 
 function card(w){const o=w.profiles||{};const name=o.display_name||o.username||'';
@@ -24,7 +24,7 @@ function paintState(){const t=T[L];feed.setAttribute('aria-busy',loading?'true':
  if(loading){state.innerHTML='<span class="spin" role="status" aria-label="…"></span>';return}
  if(failed){state.innerHTML=`<p role="alert">${t.err}</p><button class="btn" id="retry" type="button">${t.retry}</button>`;document.getElementById('retry').onclick=load;return}
  if(!items.length){state.innerHTML=`<p>${t.empty}</p><a class="btn p" href="${viewer?'/app.html?new=1':'/app.html?signup=1'}">${t.emptyBtn}</a>`;return}
- state.innerHTML=done?`<p>${t.end}</p>`:''}
+ state.innerHTML=''}
 
 async function load(){if(!sb||loading||done)return;loading=true;failed=false;paintState();
  try{const from=page*PAGE;
@@ -34,26 +34,25 @@ async function load(){if(!sb||loading||done)return;loading=true;failed=false;pai
   if(paths.length){const{data:signed}=await sb.storage.from('works').createSignedUrls(paths,3600);map=Object.fromEntries((signed||[]).filter(x=>x.signedUrl).map(x=>[x.path,x.signedUrl]))}
   const fresh=data.map(w=>({...w,url:w.image_path?map[w.image_path]:null})).filter(w=>!w.image_path||w.url);
   items=items.concat(fresh);feed.insertAdjacentHTML('beforeend',fresh.map(card).join(''));
-  page++;if(data.length<PAGE)done=true}
+  page++;done=true}
  catch{failed=true}
  loading=false;paintState()}
 
 function render(){const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';
- document.querySelectorAll('[data-t]').forEach(e=>{if(t[e.dataset.t])e.textContent=t[e.dataset.t]});
- if(viewer){document.querySelector('#intro h1').textContent=t.introSigned;document.querySelector('#intro p').hidden=true}
+ document.querySelectorAll('[data-t]').forEach(e=>{if(t[e.dataset.t])e.textContent=t[e.dataset.t]});document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=t[e.dataset.h]);
  document.querySelector('#lang .lc').textContent=L=='ar'?'EN':'ع';applyViewer();paintState()}
 
 function applyViewer(){if(!viewer)return;const t=T[L],acts=document.querySelector('.top .acts');if(!acts)return;
  const name=esc(viewer.display_name||viewer.username||''),lb=document.getElementById('lang');
  const av=viewer.avatar_key?`<img class="av2" src="${esc(avatarUrl(viewer.avatar_key))}" alt="">`:`<span class="mono" aria-hidden="true">${esc((viewer.display_name||'?')[0])}</span>`;
  acts.innerHTML=`<a class="btn p" href="/app.html?new=1">＋ ${t.addWork}</a><a class="btn me" href="/app.html?me=1" aria-label="${t.myProfile}: ${name}">${av}<span class="nm">${name}</span></a>`;
- if(lb)acts.appendChild(lb)}
+ if(lb)acts.appendChild(lb);
+ document.querySelectorAll('[data-t="join2"]').forEach(a=>{a.href='/app.html?new=1';a.textContent=t.addWork})}
 
 document.getElementById('lang').onclick=()=>{L=L=='ar'?'en':'ar';try{localStorage.setItem('wj_lang',L)}catch{};render()};
 render();
 if(!sb){loading=false;failed=true;paintState()}
 else{
- new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))load()},{rootMargin:'800px'}).observe(document.getElementById('more'));
  load();
  sb.auth.getSession().then(async({data})=>{if(!data.session)return;
   const{data:p}=await sb.from('profiles').select('username,display_name,avatar_key').eq('id',data.session.user.id).maybeSingle();

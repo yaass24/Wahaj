@@ -31,7 +31,7 @@ export * from './typography';
 export const space = { 0: 0, 1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 8: 32, 10: 40, 12: 48, 16: 64 } as const;
 export const radius = { sm: 6, md: 10, lg: 16, full: 9999 } as const; // restrained: no oversized pills on containers
 export const shadow = { none: 'none', sm: '0 1px 2px rgba(23,23,23,0.06)', overlay: '0 8px 24px rgba(23,23,23,0.12)', hard: '3px 3px 0 #001D3E', hardSm: '2px 2px 0 #001D3E' } as const; // WAHAJ Bold (2026-12-09); mirror x in RTL
-export const navy = '#001D3E'; // logo navy: borders, shadows, text (WAHAJ Bold)
+export const navy = '#001D3E'; // PRIMARY since 2026-12-09 (logo navy): buttons, text, borders, shadows. Burgundy is secondary.
 export const tint = { burgundy: '#F4E7EC', gold: '#FFF1CC', cream: '#FCF8F5' } as const;
 export const border = { bold: '2px solid #001D3E' } as const;
 export const breakpoint = { sm: 390, md: 768, lg: 1024, xl: 1280, '2xl': 1440, '3xl': 1920 } as const;

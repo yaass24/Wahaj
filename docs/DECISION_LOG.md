@@ -30,3 +30,4 @@
 - Structure: 2px #171717 borders, hard offset shadow (3px, mirrored in RTL), pill segmented tabs, bordered stat boxes, press-down button feedback.
 - Palette: burgundy #6B0F2B primary + **navy #001D3E (the logo's navy) for text, borders and shadows** — owner: "وهج عنابي وكحلي". Lifts the earlier no-navy rule; new light tints derived from it — burgundy tint #F4E7EC, gold tint #FFF1CC, page cream #FCF8F5. No cobalt/orange/sage/navy, no gradients.
 - Fixed: toasts were hidden behind the bottom tab bar.
+- Follow-up (owner): **navy #001D3E is now the primary colour** (buttons, primary actions, text, borders) and **burgundy #6B0F2B is secondary** (badges, active tab, avatars, hero accent, join band). Logo unchanged (navy + gold), so the UI now matches it. Recolouring the logo to burgundy was the alternative; not done because the logo is a protected asset.

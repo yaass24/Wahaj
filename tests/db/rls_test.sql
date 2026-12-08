@@ -290,6 +290,25 @@ select pg_temp.expect_fail($$delete from moderation_log$$, 'moderation log canno
 reset role;
 select pg_temp.expect_fail($$update moderation_log set reason = 'x'$$, 'moderation log is append-only even for owner');
 
+
+-- ===== Notifications (0012) =====
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+insert into user_follows values (auth.uid(), '55555555-5555-5555-5555-555555555555');
+select pg_temp.expect_fail($$insert into notifications (user_id, actor_id, kind) values ('55555555-5555-5555-5555-555555555555', auth.uid(), 'follow')$$, 'users cannot forge notifications');
+select pg_temp.check((select count(*) from notifications) = 0, 'actor cannot read the recipient notifications');
+reset role;
+select pg_temp.as_user('55555555-5555-5555-5555-555555555555');
+select pg_temp.check(unread_notification_count() = 1, 'follow creates a notification');
+select pg_temp.check((select actor_username from my_notifications()) is not null, 'my_notifications lists the follower');
+select mark_notifications_read();
+select pg_temp.check(unread_notification_count() = 0, 'mark read clears unread count');
+select pg_temp.expect_fail($$update notifications set kind = 'follow', user_id = '11111111-1111-1111-1111-111111111111'$$, 'cannot reassign notifications');
+reset role;
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+delete from user_follows where followee_id = '55555555-5555-5555-5555-555555555555';
+reset role;
+select pg_temp.check((select count(*) from notifications where user_id = '55555555-5555-5555-5555-555555555555') = 0, 'unfollow removes the notification');
+
 -- ===== Terms, blocked list, account deletion (0008) =====
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');
