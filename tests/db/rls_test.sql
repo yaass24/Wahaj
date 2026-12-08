@@ -345,6 +345,35 @@ reset role;
 select pg_temp.check((select count(*) from notifications where kind = 'like') = 0, 'unlike removes like notification');
 select pg_temp.check((select count(*) from notifications where kind = 'comment') = 0, 'deleted comment removes its notification');
 
+
+-- ===== Skill verification + suggestions (0014) =====
+reset role;
+insert into user_skills (id, user_id, skill_id, level) values ('e0000000-0000-0000-0000-000000000001', 'd2000000-0000-0000-0000-000000000002', 'bbbbbbbb-0000-0000-0000-000000000001', 'advanced');
+insert into works (id, owner_id, title) values ('b0000000-0000-0000-0000-000000000003', 'd2000000-0000-0000-0000-000000000002', 'evidence work');
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+insert into skill_verification_requests (id, user_skill_id, work_id, description, original_date) values ('f0000000-0000-0000-0000-000000000001', 'e0000000-0000-0000-0000-000000000001', 'b0000000-0000-0000-0000-000000000003', 'Portrait series shot in 2025 with my own camera.', '2025-05-01');
+select pg_temp.check((select verification_status::text from user_skills where id = 'e0000000-0000-0000-0000-000000000001') = 'pending_review', 'request sets skill to pending_review');
+select pg_temp.expect_fail($$insert into skill_verification_requests (user_skill_id, description) values ('e0000000-0000-0000-0000-000000000001', 'second open request here')$$, 'only one open request per skill');
+select pg_temp.expect_fail($$update skill_verification_requests set status = 'verified'$$, 'applicant cannot verify own request');
+select pg_temp.expect_fail($$select admin_decide_verification('f0000000-0000-0000-0000-000000000001', 'verified')$$, 'non-admin cannot decide verification');
+insert into skill_suggestions (user_id, name, category_id) values (auth.uid(), 'Drone photography', 'aaaaaaaa-0000-0000-0000-000000000001');
+reset role;
+select pg_temp.as_user('d3000000-0000-0000-0000-000000000003');
+select pg_temp.expect_fail($$insert into skill_verification_requests (user_skill_id, description) values ('e0000000-0000-0000-0000-000000000001', 'not my skill at all here')$$, 'cannot request verification for another user skill');
+select pg_temp.check((select count(*) from skill_verification_requests) = 0, 'requests are private to applicant');
+reset role;
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select pg_temp.expect_fail($$select admin_decide_verification('f0000000-0000-0000-0000-000000000001', 'rejected')$$, 'rejection requires a reason');
+select admin_decide_verification('f0000000-0000-0000-0000-000000000001', 'verified', 'Original work confirmed');
+select pg_temp.check((select verification_status::text from user_skills where id = 'e0000000-0000-0000-0000-000000000001') = 'verified', 'admin verifies skill');
+select pg_temp.expect_fail($$select admin_decide_verification('f0000000-0000-0000-0000-000000000001', 'rejected', 'x')$$, 'decided request cannot be changed');
+select pg_temp.check(admin_decide_suggestion((select id from skill_suggestions where name = 'Drone photography'), 'accepted', null, 'تصوير بالدرون', 'Drone photography') is not null, 'accepting suggestion creates skill');
+select pg_temp.check(exists (select 1 from skills where name_en = 'Drone photography'), 'new skill exists');
+reset role;
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+select pg_temp.check((select count(*) from my_notifications() where kind in ('verification', 'suggestion')) = 2, 'applicant notified of verification and suggestion outcomes');
+reset role;
+
 -- ===== Terms, blocked list, account deletion (0008) =====
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');

@@ -8,8 +8,10 @@ Branch: product-completion. main = production: no merge without owner approval.
 ## Current batch
 - [x] 2.12 like/comment/share/bookmark/report-comment · 2.13 boards + saved · 1.03 guest return-to-destination · 2.19 like/comment notifications · 4.08 comment moderation — PASS: DB 147 (0013 section), E2E 35 (+CAPTCHA run), CRAWL clean. Files: migration 20261209000100, site/app.js (workInteractions, vSaved, vBoard, consumeNext), app.html CSS, tests.
 
+- [x] 2.07 skill suggestion UI · 2.15 per-skill verification (private evidence bucket, one open request, cancel) · 4.05 verification queue · 4.06 suggestion review → creates/merges skill (live counts) · admin tabs gated by server permissions · verification/suggestion notifications — PASS: DB 159, E2E 40. Migration 20261209000200; patch 2026-12-09-verification.sql.
+
 ## Remaining (ordered)
-2.07 skill suggestions UI · 2.15/4.05 skill verification · 4.06 suggestions/taxonomy admin · 2.14 follower lists · 2.19 notification events (like/comment/verification/application) · 1.08/3.01–3.10 companies · 2.20/2.21 opportunities/applications · 4.04/4.09 company/opportunity moderation · 4.02 dashboard · 4.03 users list · 4.11 roles UI · 4.12 audit viewer · 2.04/2.05 cover, 2.08 achievements/links · 2.09 archive · 2.10 more media types · 2.11 drafts · 2.16 reviews · 2.06 templates · 1.07 languages/location/interests · 1.10 system routes
+2.14 follower lists · 2.19 notification events (like/comment/verification/application) · 1.08/3.01–3.10 companies · 2.20/2.21 opportunities/applications · 4.04/4.09 company/opportunity moderation · 4.03 users list · 4.11 roles UI · 4.12 audit viewer · 2.04/2.05 cover, 2.08 achievements/links · 2.09 archive · 2.10 more media types · 2.11 drafts · 2.16 reviews · 2.06 templates · 1.07 languages/location/interests · 1.10 system routes
 
 ## Blockers
 - Native iOS/Android (Expo): environment has no package installs and no macOS/Xcode → needs new environment + owner developer accounts.

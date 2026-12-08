@@ -24,7 +24,7 @@ const I18N = {
     deleteInfo:'يحذف حسابك وملفك ومهاراتك وأعمالك وصورها وبلاغاتك نهائيًا. لا يمكن التراجع.', reauthPw:'أدخل كلمة المرور للتأكيد', reauthGoogle:'تأكيد هويتي عبر Google', typeDelete:'اكتب DELETE للتأكيد', deleteNow:'حذف حسابي نهائيًا', deletingFiles:'جارٍ حذف الملفات…', accountDeleted:'تم حذف حسابك. نتمنى أن نراك مجددًا.', e_reauth:'لأمان حسابك، أكّد هويتك ثم حاول خلال 15 دقيقة.', removeSkillQ:'إزالة هذه المهارة من ملفك؟', unsaved:'لديك تغييرات غير محفوظة. هل تريد المغادرة؟', back:'رجوع', messages:'الرسائل', searchLabel:'بحث', searchPh:'ابحث عن شخص أو @اسم_مستخدم أو عمل', people:'الأشخاص', searchHint:'اكتب اسمًا أو اسم مستخدم للبحث.', noResults:'لا توجد نتائج. جرّب كلمة أخرى.', followers:'متابِع', following:'يتابع', follow:'متابعة', unfollow:'إلغاء المتابعة', message:'رسالة',
     changePhoto:'تغيير الصورة', removePhoto:'إزالة الصورة', removePhotoQ:'إزالة صورتك الشخصية؟', preview:'معاينة', zoom:'تكبير', posX:'الموضع الأفقي', posY:'الموضع العمودي', unreadLbl:'غير مقروءة', searchConv:'ابحث في المحادثات', retry:'إعادة المحاولة',
     blockedConv:'لا يمكن المراسلة في هذه المحادثة.', you:'أنت', noMessagesYet:'لا رسائل بعد', inboxEmpty:'لا توجد محادثات بعد', inboxHint:'افتح ملف أي شخص واضغط «رسالة» لبدء محادثة.', findPeople:'ابحث عن أشخاص', cantMessage:'هذا الحساب لا يستقبل رسائل منك حاليًا.',
-    typeMessage:'اكتب رسالة…', send:'إرسال', sending:'جارٍ الإرسال…', failed:'لم تُرسل', sayHello:'ابدأ المحادثة بتحية 👋', msgPerm:'من يمكنه مراسلتي', msgEveryone:'الجميع', msgFollowing:'من أتابعهم فقط', msgNobody:'لا أحد', forYou:'لك', followingFeed:'المتابَعون', followingEmpty:'لم تتابع أحدًا بعد، أو لم ينشر من تتابعهم أعمالًا.', privacy:'الخصوصية', actions:'إجراءات', loginToFollow:'سجّل الدخول للمتابعة والمراسلة', openWork:'فتح العمل', comments:'التعليقات', addComment:'اكتب تعليقًا…', loginToInteract:'سجّل الدخول للإعجاب والتعليق والحفظ', like:'إعجاب', save2:'حفظ', saved2:'محفوظ', share:'مشاركة', linkCopied:'تم نسخ الرابط', noComments:'لا توجد تعليقات بعد. كن أول من يعلّق.', delCommentQ:'حذف هذا التعليق؟', saveTo:'حفظ في', savedItems:'المحفوظات', publicBadge:'عامة', newBoard:'لوحة جديدة', create:'إنشاء', done:'تم', boards:'اللوحات', noBoards:'لا توجد لوحات بعد. أنشئ لوحة من زر «حفظ» في أي عمل.', savedWorks:'الأعمال المحفوظة', noSaved:'لا توجد أعمال محفوظة بعد.', boardName:'اسم اللوحة', boardPublic:'لوحة عامة (تظهر للآخرين)', delBoardQ:'حذف هذه اللوحة؟ لن تُحذف الأعمال نفسها.', likedYour:'أعجبه عملك', commentedOn:'علّق على', noNotif2:'لا توجد إشعارات بعد. ستظهر هنا المتابعات والإعجابات والتعليقات.', notifications:'الإشعارات', noNotif:'لا توجد إشعارات بعد. عندما يتابعك أحد ستراه هنا.', followedYou:'بدأ بمتابعتك', followBack:'تابِع بالمثل', modPanel:'لوحة الإشراف', forbidden:'ليس لديك صلاحية لهذه الصفحة.', openReports:'بلاغات مفتوحة', modReason:'سبب القرار', removeContent:'حذف المحتوى', suspendAcct:'إيقاف الحساب', dismiss:'رفض البلاغ', modConfirm:'تأكيد هذا الإجراء؟ سيُسجَّل في سجل الإشراف.', noReports:'لا توجد بلاغات مفتوحة.', helpLegal:'المساعدة والسياسات'},
+    typeMessage:'اكتب رسالة…', send:'إرسال', sending:'جارٍ الإرسال…', failed:'لم تُرسل', sayHello:'ابدأ المحادثة بتحية 👋', msgPerm:'من يمكنه مراسلتي', msgEveryone:'الجميع', msgFollowing:'من أتابعهم فقط', msgNobody:'لا أحد', forYou:'لك', followingFeed:'المتابَعون', followingEmpty:'لم تتابع أحدًا بعد، أو لم ينشر من تتابعهم أعمالًا.', privacy:'الخصوصية', verifySkills:'توثيق المهارات', suggestSkill:'اقترح مهارة', skillName:'اسم المهارة', note:'ملاحظة', optional:'(اختياري)', suggestionSent:'وصل اقتراحك. سيراجعه فريق وهج ويصلك إشعار بالنتيجة.', verifyIntro:'التوثيق يُمنح لكل مهارة على حدة بعد مراجعة دليل أصلي من فريق وهج (عادةً خلال 2–5 أيام عمل). الدليل خاص ولا يظهر للآخرين.', noSkillsYet:'لا توجد مهارات في ملفك بعد.', addSkillsFirst:'أضف مهاراتك أولًا', reviewNote:'ملاحظة المراجع', cancelRequest:'إلغاء الطلب', cancelRequestQ:'إلغاء طلب التوثيق؟', requestVerify:'طلب توثيق', evidenceWork:'عمل أصلي كدليل', evidenceDesc:'وصف الدليل', evidenceDescHint:'اشرح كيف يثبت هذا الدليل مهارتك، ومتى وأين أنجزته (10 أحرف على الأقل).', originalDate:'تاريخ الإنجاز الأصلي', evidenceFile:'صورة دليل إضافية', evidenceFileHint:'خاصة: يراها فريق التوثيق فقط.', submitRequest:'إرسال الطلب', e_evidence:'اكتب وصفًا للدليل (10 أحرف على الأقل).', requestSent:'تم إرسال طلب التوثيق.', vs_not_verified:'غير موثّقة', vs_pending_review:'بانتظار المراجعة', vs_under_review:'قيد المراجعة', vs_additional_evidence_required:'مطلوب دليل إضافي', vs_verified:'موثّقة ✓', vs_rejected:'مرفوضة', vs_cancelled:'ملغاة', verifUpdate:'تحديث توثيق مهارة', suggUpdate:'نتيجة اقتراح المهارة', sugAccepted:'تمت إضافتها', sugRejected:'لم تُقبل', view:'عرض', adm_dash:'نظرة عامة', adm_reports:'البلاغات', adm_verify:'توثيق المهارات', adm_suggest:'اقتراحات المهارات', adm_companies:'الشركات', adm_users:'المستخدمون', adm_audit:'السجل', soon:'غير متاح بعد.', dashNote:'أعداد حقيقية من قاعدة البيانات حسب صلاحياتك.', applicant:'مقدّم الطلب', approve:'اعتماد', askMore:'طلب دليل إضافي', reject:'رفض', queueEmpty:'لا توجد طلبات في الانتظار.', reasonRequired:'اكتب سبب القرار.', actions:'إجراءات', loginToFollow:'سجّل الدخول للمتابعة والمراسلة', openWork:'فتح العمل', comments:'التعليقات', addComment:'اكتب تعليقًا…', loginToInteract:'سجّل الدخول للإعجاب والتعليق والحفظ', like:'إعجاب', save2:'حفظ', saved2:'محفوظ', share:'مشاركة', linkCopied:'تم نسخ الرابط', noComments:'لا توجد تعليقات بعد. كن أول من يعلّق.', delCommentQ:'حذف هذا التعليق؟', saveTo:'حفظ في', savedItems:'المحفوظات', publicBadge:'عامة', newBoard:'لوحة جديدة', create:'إنشاء', done:'تم', boards:'اللوحات', noBoards:'لا توجد لوحات بعد. أنشئ لوحة من زر «حفظ» في أي عمل.', savedWorks:'الأعمال المحفوظة', noSaved:'لا توجد أعمال محفوظة بعد.', boardName:'اسم اللوحة', boardPublic:'لوحة عامة (تظهر للآخرين)', delBoardQ:'حذف هذه اللوحة؟ لن تُحذف الأعمال نفسها.', likedYour:'أعجبه عملك', commentedOn:'علّق على', noNotif2:'لا توجد إشعارات بعد. ستظهر هنا المتابعات والإعجابات والتعليقات.', notifications:'الإشعارات', noNotif:'لا توجد إشعارات بعد. عندما يتابعك أحد ستراه هنا.', followedYou:'بدأ بمتابعتك', followBack:'تابِع بالمثل', modPanel:'لوحة الإشراف', forbidden:'ليس لديك صلاحية لهذه الصفحة.', openReports:'بلاغات مفتوحة', modReason:'سبب القرار', removeContent:'حذف المحتوى', suspendAcct:'إيقاف الحساب', dismiss:'رفض البلاغ', modConfirm:'تأكيد هذا الإجراء؟ سيُسجَّل في سجل الإشراف.', noReports:'لا توجد بلاغات مفتوحة.', helpLegal:'المساعدة والسياسات'},
   en: {lang:'العربية', logout:'Log out', loading:'Loading…',
     welcome:'Welcome!', welcomeSub:'Log in or create an account', emailOrUser:'Email or username', e_userlogin_off:'Username login is not available yet. Please use your email.', e_ident:'Enter a valid email or username.', email:'Email', password:'Password', login:'Log in',
     google:'Continue with Google', or:'or', noAccount:'No account?', createAccount:'Create account', haveAccount:'Have an account?', forgot:'Forgot password?',
@@ -50,7 +50,7 @@ const I18N = {
     deleteInfo:'Permanently deletes your account, profile, skills, works and their images, and your reports. This cannot be undone.', reauthPw:'Enter your password to confirm', reauthGoogle:'Confirm my identity with Google', typeDelete:'Type DELETE to confirm', deleteNow:'Permanently delete my account', deletingFiles:'Deleting files…', accountDeleted:'Your account has been deleted.', e_reauth:'For your security, confirm your identity and try again within 15 minutes.', removeSkillQ:'Remove this skill from your profile?', unsaved:'You have unsaved changes. Leave anyway?', back:'Back', messages:'Messages', searchLabel:'Search', searchPh:'Search people, @username or works', people:'People', searchHint:'Type a name or username to search.', noResults:'No results. Try another word.', followers:'Followers', following:'Following', follow:'Follow', unfollow:'Unfollow', message:'Message',
     changePhoto:'Change photo', removePhoto:'Remove photo', removePhotoQ:'Remove your profile photo?', preview:'Preview', zoom:'Zoom', posX:'Horizontal position', posY:'Vertical position', unreadLbl:'unread', searchConv:'Search conversations', retry:'Retry',
     blockedConv:'Messaging is not available in this conversation.', you:'You', noMessagesYet:'No messages yet', inboxEmpty:'No conversations yet', inboxHint:'Open anyone\'s profile and tap “Message” to start.', findPeople:'Find people', cantMessage:'This account is not accepting messages from you right now.',
-    typeMessage:'Write a message…', send:'Send', sending:'Sending…', failed:'Not sent', sayHello:'Say hello 👋', msgPerm:'Who can message me', msgEveryone:'Everyone', msgFollowing:'Only people I follow', msgNobody:'Nobody', forYou:'For you', followingFeed:'Following', followingEmpty:'You are not following anyone yet, or they have not published works.', privacy:'Privacy', actions:'Actions', loginToFollow:'Log in to follow and message', openWork:'Open work', comments:'Comments', addComment:'Write a comment…', loginToInteract:'Log in to like, comment and save', like:'Like', save2:'Save', saved2:'Saved', share:'Share', linkCopied:'Link copied', noComments:'No comments yet. Be the first.', delCommentQ:'Delete this comment?', saveTo:'Save to', savedItems:'Saved', publicBadge:'Public', newBoard:'New board', create:'Create', done:'Done', boards:'Boards', noBoards:'No boards yet. Create one from “Save” on any work.', savedWorks:'Saved works', noSaved:'No saved works yet.', boardName:'Board name', boardPublic:'Public board (visible to others)', delBoardQ:'Delete this board? The works themselves are not deleted.', likedYour:'liked your work', commentedOn:'commented on', noNotif2:'No notifications yet. Follows, likes and comments will appear here.', notifications:'Notifications', noNotif:'No notifications yet. When someone follows you, you’ll see it here.', followedYou:'started following you', followBack:'Follow back', modPanel:'Moderation', forbidden:'You do not have access to this page.', openReports:'Open reports', modReason:'Decision reason', removeContent:'Remove content', suspendAcct:'Suspend account', dismiss:'Dismiss report', modConfirm:'Confirm this action? It will be recorded in the moderation log.', noReports:'No open reports.', helpLegal:'Help & policies'}
+    typeMessage:'Write a message…', send:'Send', sending:'Sending…', failed:'Not sent', sayHello:'Say hello 👋', msgPerm:'Who can message me', msgEveryone:'Everyone', msgFollowing:'Only people I follow', msgNobody:'Nobody', forYou:'For you', followingFeed:'Following', followingEmpty:'You are not following anyone yet, or they have not published works.', privacy:'Privacy', verifySkills:'Verify skills', suggestSkill:'Suggest a skill', skillName:'Skill name', note:'Note', optional:'(optional)', suggestionSent:'Suggestion received. The WAHAJ team will review it and notify you.', verifyIntro:'Verification is granted per skill after the WAHAJ team reviews original evidence (usually 2–5 business days). Evidence is private.', noSkillsYet:'No skills on your profile yet.', addSkillsFirst:'Add your skills first', reviewNote:'Reviewer note', cancelRequest:'Cancel request', cancelRequestQ:'Cancel this verification request?', requestVerify:'Request verification', evidenceWork:'Original work as evidence', evidenceDesc:'Evidence description', evidenceDescHint:'Explain how this proves your skill, and when/where you made it (at least 10 characters).', originalDate:'Original date', evidenceFile:'Extra evidence image', evidenceFileHint:'Private: only the verification team can see it.', submitRequest:'Submit request', e_evidence:'Describe your evidence (at least 10 characters).', requestSent:'Verification request sent.', vs_not_verified:'Not verified', vs_pending_review:'Pending review', vs_under_review:'Under review', vs_additional_evidence_required:'More evidence needed', vs_verified:'Verified ✓', vs_rejected:'Rejected', vs_cancelled:'Cancelled', verifUpdate:'Skill verification update for', suggUpdate:'Skill suggestion result for', sugAccepted:'added', sugRejected:'not accepted', view:'View', adm_dash:'Overview', adm_reports:'Reports', adm_verify:'Skill verification', adm_suggest:'Skill suggestions', adm_companies:'Companies', adm_users:'Users', adm_audit:'Audit log', soon:'Not available yet.', dashNote:'Live counts from the database, limited to your permissions.', applicant:'Applicant', approve:'Approve', askMore:'Ask for more evidence', reject:'Reject', queueEmpty:'Nothing waiting in this queue.', reasonRequired:'Write a reason for this decision.', actions:'Actions', loginToFollow:'Log in to follow and message', openWork:'Open work', comments:'Comments', addComment:'Write a comment…', loginToInteract:'Log in to like, comment and save', like:'Like', save2:'Save', saved2:'Saved', share:'Share', linkCopied:'Link copied', noComments:'No comments yet. Be the first.', delCommentQ:'Delete this comment?', saveTo:'Save to', savedItems:'Saved', publicBadge:'Public', newBoard:'New board', create:'Create', done:'Done', boards:'Boards', noBoards:'No boards yet. Create one from “Save” on any work.', savedWorks:'Saved works', noSaved:'No saved works yet.', boardName:'Board name', boardPublic:'Public board (visible to others)', delBoardQ:'Delete this board? The works themselves are not deleted.', likedYour:'liked your work', commentedOn:'commented on', noNotif2:'No notifications yet. Follows, likes and comments will appear here.', notifications:'Notifications', noNotif:'No notifications yet. When someone follows you, you’ll see it here.', followedYou:'started following you', followBack:'Follow back', modPanel:'Moderation', forbidden:'You do not have access to this page.', openReports:'Open reports', modReason:'Decision reason', removeContent:'Remove content', suspendAcct:'Suspend account', dismiss:'Dismiss report', modConfirm:'Confirm this action? It will be recorded in the moderation log.', noReports:'No open reports.', helpLegal:'Help & policies'}
 };
 let L = localStorage.getItem('wj_lang') || 'ar';
 const t = k => I18N[L][k] ?? k;
@@ -310,6 +310,7 @@ async function vMe(){
     ${me.account_type === 'individual' ? `<h2>${t('skills')}</h2>
       <div class="chips" id="skills">${skills.length ? skills.map(s => `<span class="chip ${s.verification_status === 'verified' ? 'v' : ''}">${s.verification_status === 'verified' ? '✓ ' : ''}${esc(skillName(s.skills))} <small>· ${t(s.level)}</small><button type="button" data-rm="${esc(s.id)}" aria-label="${t('remove')} ${esc(skillName(s.skills))}">×</button></span>`).join('') : `<p class="muted">${t('noSkills')}</p>`}</div>
       <p class="muted" style="font-size:12px;margin-top:8px">${t('selfReported')}</p>
+      <div class="row" style="margin-top:8px"><a class="btn" href="/app.html?verify=1">${t('verifySkills')}</a><button class="btn" type="button" id="sugb">${t('suggestSkill')}</button></div><div id="sugbox"></div>
       <form class="card" id="addf"><label class="f">${t('skill')}<select id="sk" required><option value="">…</option></select></label>
         <label class="f">${t('level')}<select id="lv">${['beginner','intermediate','advanced','professional'].map(l => `<option value="${l}">${t(l)}</option>`).join('')}</select></label>
         <button class="btn p" id="addb">${t('add')}</button></form>` : ''}
@@ -323,6 +324,7 @@ async function vMe(){
   $('#sk').innerHTML = '<option value="">…</option>' + (skillCatalog || []).slice().sort((a, b) => skillName(a).localeCompare(skillName(b), L)).map(s => `<option value="${s.id}">${esc(skillName(s))}</option>`).join('');
   $('#addf').onsubmit = e => { e.preventDefault(); const sk = $('#sk'); if (!fieldError(sk, sk.value ? '' : t('e_required'))) return;
     busy($('#addb'), async () => { const { error } = await sb.from('user_skills').insert({ user_id: me.id, skill_id: sk.value, level: $('#lv').value }); if (error) return toast(errMsg(error), true); toast(t('saved')); vMe(); }); };
+  $('#sugb').onclick = () => suggestForm($('#sugbox'));
   view.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => confirm(t('removeSkillQ')) && busy(b, async () => {
     const { error } = await sb.from('user_skills').update({ archived_at: new Date().toISOString() }).eq('id', b.dataset.rm); // soft archive keeps verification history
     if (error) return toast(errMsg(error), true); vMe(); }));
@@ -556,7 +558,7 @@ async function vSettings(){
     <h2>${t('helpLegal')}</h2><div class="chips"><a class="chip" href="/support.html">Support · الدعم</a><a class="chip" href="/community-guidelines.html">${L === 'ar' ? 'إرشادات المجتمع' : 'Community guidelines'}</a><a class="chip" href="/child-safety.html">${L === 'ar' ? 'سلامة الأطفال' : 'Child safety'}</a><a class="chip" href="/privacy.html">${t('privacy')}</a><a class="chip" href="/terms.html">${L === 'ar' ? 'الشروط' : 'Terms'}</a></div>
     <div id="admlink"></div>
     <h2 id="delete">${t('deleteAccount')}</h2><div class="card" style="margin-top:0;border-color:#F4C7C3"><p style="margin-bottom:12px">${t('deleteInfo')}</p><div id="delbox"></div></div>`;
-  isModerator().then(ok => { if (ok && $('#admlink')) $('#admlink').innerHTML = `<a class="btn" href="/app.html?admin=1" style="text-decoration:none;margin-top:16px">${t('modPanel')}</a>`; });
+  loadAdminPerms().then(pp => isAnyAdmin(pp)).then(ok => { if (ok && $('#admlink')) $('#admlink').innerHTML = `<a class="btn" href="/app.html?admin=1" style="text-decoration:none;margin-top:16px">${t('modPanel')}</a>`; });
   $('#mperm').value = (ps && ps.message_permission) || 'everyone';
   $('#mperm').onchange = async e => { const { error } = await sb.from('profile_settings').update({ message_permission: e.target.value }).eq('user_id', session.user.id); toast(error ? errMsg(error) : t('saved'), !!error); };
   $('#out2').onclick = async () => { await sb.auth.signOut().catch(() => {}); location.href = '/'; };
@@ -842,10 +844,37 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEv
 
 // ---------- Moderation panel (server-enforced: has_admin_permission + admin_moderate RPC) ----------
 async function isModerator(){ const { data } = await sb.rpc('has_admin_permission', { perm: 'moderation.manage' }); return !!data; }
+// Admin portal shell: tabs shown only for permissions the server confirms.
+const ADMIN_TABS = [['dash', null], ['reports', 'moderation.manage'], ['verify', 'verification.skills'], ['suggest', 'taxonomy.manage'], ['companies', 'verification.companies'], ['users', 'accounts.manage'], ['audit', 'audit.read']];
+let adminPerms = null;
+async function loadAdminPerms(){
+  if (adminPerms) return adminPerms;
+  const perms = [...new Set(ADMIN_TABS.map(x => x[1]).filter(Boolean))];
+  const res = await Promise.all(perms.map(pm => sb.rpc('has_admin_permission', { perm: pm })));
+  adminPerms = {}; perms.forEach((pm, i) => { adminPerms[pm] = !!(res[i] && res[i].data); }); return adminPerms;
+}
+const isAnyAdmin = pp => Object.values(pp).some(Boolean);
 async function vAdmin(){
   renderTabbar('me');
-  view.innerHTML = topBar(t('modPanel'), { fallback: '/app.html?settings=1' }) + '<div id="adm"><div class="spinner" role="status"></div></div>';
-  if (!(await isModerator())) return void ($('#adm').innerHTML = `<p class="banner bad" role="alert">${t('forbidden')}</p>`);
+  view.innerHTML = topBar(t('modPanel'), { fallback: '/app.html?settings=1' }) + '<div id="admtabs"></div><div id="adm"><div class="spinner" role="status"></div></div>';
+  adminPerms = null; const pp = await loadAdminPerms();
+  if (!isAnyAdmin(pp)) return void ($('#adm').innerHTML = `<p class="banner bad" role="alert">${t('forbidden')}</p>`);
+  const tabs = ADMIN_TABS.filter(([, pm]) => !pm || pp[pm]);
+  let tab = new URLSearchParams(location.search).get('tab') || 'dash'; if (!tabs.some(x => x[0] === tab)) tab = 'dash';
+  $('#admtabs').innerHTML = `<nav class="ptabs admtabs" aria-label="${t('modPanel')}">${tabs.map(([k]) => `<a class="ptab ${k === tab ? 'on' : ''}" ${k === tab ? 'aria-current="page"' : ''} href="/app.html?admin=1&tab=${k}">${t('adm_' + k)}</a>`).join('')}</nav>`;
+  const fn = { dash: adminDash, reports: adminReports, verify: adminVerify, suggest: adminSuggest, companies: window.adminCompanies, users: window.adminUsers, audit: window.adminAudit }[tab];
+  if (typeof fn !== 'function') return void ($('#adm').innerHTML = `<p class="muted">${t('soon')}</p>`);
+  return fn($('#adm'), pp);
+}
+async function adminDash(el, pp){
+  const cnt = async (q) => { const { count } = await q; return count ?? '—'; };
+  const items = [];
+  if (pp['moderation.manage']) items.push(['reports', t('openReports'), await cnt(sb.from('reports').select('id', { count: 'exact', head: true }).in('status', ['open', 'in_review']))]);
+  if (pp['verification.skills']) items.push(['verify', t('adm_verify'), await cnt(sb.from('skill_verification_requests').select('id', { count: 'exact', head: true }).in('status', ['pending_review', 'under_review']))]);
+  if (pp['taxonomy.manage']) items.push(['suggest', t('adm_suggest'), await cnt(sb.from('skill_suggestions').select('id', { count: 'exact', head: true }).eq('status', 'pending'))]);
+  el.innerHTML = `<p class="muted">${t('dashNote')}</p><div class="stats admstats">${items.map(([k, label, n]) => `<a href="/app.html?admin=1&tab=${k}" style="text-decoration:none;color:inherit"><b>${esc(String(n))}</b><span>${esc(label)}</span></a>`).join('')}</div>`;
+}
+async function adminReports(el){
   const { data, error } = await sb.from('reports').select('id,reason,details,status,created_at,work_id,profile_id,comment_id,comment:work_comments(id,body,work_id),works(id,title,owner_id,moderation),target:profiles!reports_profile_id_fkey(id,username,display_name)').in('status', ['open', 'in_review']).order('created_at').limit(100);
   if (error) return void ($('#adm').innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`);
   $('#adm').innerHTML = `<p class="muted">${t('openReports')}: ${data.length}</p>` + (data.length ? data.map(r => `<div class="card" data-r="${esc(r.id)}">
@@ -866,6 +895,98 @@ async function vAdmin(){
 }
 
 
+
+
+
+async function adminVerify(el){
+  const { data, error } = await sb.from('skill_verification_requests').select('id,description,original_date,evidence_path,status,created_at,work_id,user_id,user_skills(skills(name_ar,name_en)),profiles!skill_verification_requests_user_id_fkey(username,display_name)').in('status', ['pending_review', 'under_review', 'additional_evidence_required']).order('created_at').limit(50);
+  if (error) return void (el.innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`);
+  const ev = {}; const paths = data.map(r => r.evidence_path).filter(Boolean);
+  if (paths.length) { const { data: su } = await sb.storage.from('evidence').createSignedUrls(paths, 600); (su || []).forEach(x => { if (x.signedUrl) ev[x.path] = x.signedUrl; }); }
+  el.innerHTML = data.length ? data.map(r => `<div class="card" data-v="${esc(r.id)}">
+      <p><b dir="auto">${esc(skillName(r.user_skills && r.user_skills.skills))}</b> ${vStatus(r.status)} · <small class="muted">${esc(fmtTime(r.created_at))}</small></p>
+      <p>${t('applicant')}: <a href="/app.html?u=${encodeURIComponent((r.profiles && r.profiles.username) || '')}">${esc((r.profiles && r.profiles.display_name) || '')}</a></p>
+      <p dir="auto" style="white-space:pre-wrap">${esc(r.description)}</p>
+      ${r.original_date ? `<p class="muted">${t('originalDate')}: ${esc(r.original_date)}</p>` : ''}
+      ${r.work_id ? `<p><a href="/app.html?w=${esc(r.work_id)}">${t('openWork')}</a></p>` : ''}
+      ${r.evidence_path && ev[r.evidence_path] ? `<img class="work-img" src="${esc(ev[r.evidence_path])}" alt="${t('evidenceFile')}" style="max-height:320px;width:auto;max-width:100%;border-radius:12px">` : ''}
+      <label class="f">${t('modReason')}<input class="vreason" maxlength="1000" dir="auto"></label>
+      <div class="admbtns">${r.status === 'pending_review' ? `<button class="btn" data-d="under_review">${t('vs_under_review')}</button>` : ''}<button class="btn p" data-d="verified">${t('approve')}</button><button class="btn" data-d="additional_evidence_required">${t('askMore')}</button><button class="btn danger" data-d="rejected">${t('reject')}</button></div></div>`).join('')
+    : `<div class="empty"><p class="muted">${t('queueEmpty')}</p></div>`;
+  protectImages(el);
+  el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const card = b.closest('[data-v]'); const reason = card.querySelector('.vreason').value.trim();
+    if (['rejected', 'additional_evidence_required'].includes(b.dataset.d) && !reason) { toast(t('reasonRequired'), true); return card.querySelector('.vreason').focus(); }
+    busy(b, async () => { const { error } = await sb.rpc('admin_decide_verification', { req: card.dataset.v, decision: b.dataset.d, reason: reason || null }); if (error) return toast(errMsg(error), true); toast(t('saved')); adminVerify(el); }); });
+}
+async function adminSuggest(el){
+  const [{ data, error }, cats] = await Promise.all([sb.from('skill_suggestions').select('id,name,note,category_id,created_at,profiles!skill_suggestions_user_id_fkey(username,display_name)').eq('status', 'pending').order('created_at').limit(100), categories()]);
+  if (error) return void (el.innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`);
+  el.innerHTML = data.length ? data.map(r => `<form class="card" data-s="${esc(r.id)}" novalidate>
+      <p><b dir="auto">${esc(r.name)}</b> · <small class="muted">${esc(fmtTime(r.created_at))}</small> · <a href="/app.html?u=${encodeURIComponent((r.profiles && r.profiles.username) || '')}">${esc((r.profiles && r.profiles.display_name) || '')}</a></p>
+      ${r.note ? `<p class="muted" dir="auto">${esc(r.note)}</p>` : ''}
+      <label class="f">${t('category')}<select class="scat">${cats.map(c => `<option value="${esc(c.id)}" ${c.id === r.category_id ? 'selected' : ''}>${esc(catName(c))}</option>`).join('')}</select></label>
+      <div class="row"><label class="f">العربية<input class="sar" maxlength="80" dir="rtl" value="${esc(r.name)}"></label><label class="f">English<input class="sen" maxlength="80" dir="ltr" value="${esc(r.name)}"></label></div>
+      <div class="admbtns"><button class="btn p" type="button" data-sd="accepted">${t('approve')}</button><button class="btn danger" type="button" data-sd="rejected">${t('reject')}</button></div></form>`).join('')
+    : `<div class="empty"><p class="muted">${t('queueEmpty')}</p></div>`;
+  el.querySelectorAll('[data-sd]').forEach(b => b.onclick = () => { const f = b.closest('[data-s]');
+    busy(b, async () => { const { error } = await sb.rpc('admin_decide_suggestion', { sug: f.dataset.s, decision: b.dataset.sd, cat: f.querySelector('.scat').value || null, p_name_ar: f.querySelector('.sar').value.trim() || null, p_name_en: f.querySelector('.sen').value.trim() || null });
+      if (error) return toast(errMsg(error), true); toast(t('saved')); catCache = null; skillCatalog = null; adminSuggest(el); }); });
+}
+
+// ---------- Skill suggestions + per-skill verification (server: 0014) ----------
+let catCache = null;
+async function categories(){ if (!catCache) { const { data } = await sb.from('categories').select('id,name_ar,name_en').eq('is_active', true).order('name_en'); catCache = data || []; } return catCache; }
+const catName = c => c ? (L === 'ar' ? c.name_ar : c.name_en) : '';
+async function suggestForm(box){
+  const cats = await categories();
+  box.innerHTML = `<form class="card" id="sgf" novalidate><h2 style="margin-top:0">${t('suggestSkill')}</h2>
+    <label class="f">${t('skillName')}<input id="sgn" maxlength="80" dir="auto" required></label>
+    <label class="f">${t('category')}<select id="sgc"><option value="">…</option>${cats.map(c => `<option value="${esc(c.id)}">${esc(catName(c))}</option>`).join('')}</select></label>
+    <label class="f">${t('note')} <span class="opt">${t('optional')}</span><textarea id="sgt" rows="2" maxlength="500" dir="auto"></textarea></label>
+    <button class="btn p" id="sgs">${t('send2')}</button><button class="btn" type="button" id="sgx">${t('cancel')}</button></form>`;
+  $('#sgn').focus(); $('#sgx').onclick = () => { box.innerHTML = ''; };
+  $('#sgf').onsubmit = e => { e.preventDefault(); const n = $('#sgn'); if (!fieldError(n, n.value.trim().length >= 2 ? '' : t('e_required'))) return;
+    busy($('#sgs'), async () => { const { error } = await sb.from('skill_suggestions').insert({ user_id: session.user.id, name: n.value.trim(), category_id: $('#sgc').value || null, note: $('#sgt').value.trim() || null });
+      if (error) return toast(errMsg(error), true); box.innerHTML = `<div class="banner" role="status">${t('suggestionSent')}</div>`; }); };
+}
+const vStatus = st => `<span class="vst vst-${esc(st)}">${t('vs_' + st)}</span>`;
+async function vVerify(){
+  renderTabbar('me');
+  view.innerHTML = topBar(t('verifySkills'), { fallback: '/app.html?me=1' }) + `<p class="sub">${t('verifyIntro')}</p><div id="vv"><div class="spinner" role="status"></div></div>`;
+  const [{ data: skills, error }, { data: reqs }, { data: works }] = await Promise.all([
+    sb.from('user_skills').select('id,level,verification_status,skills(name_ar,name_en)').eq('user_id', me.id).is('archived_at', null).order('created_at'),
+    sb.from('skill_verification_requests').select('id,user_skill_id,status,decision_reason,created_at').eq('user_id', me.id).order('created_at', { ascending: false }),
+    sb.from('works').select('id,title').eq('owner_id', me.id).order('created_at', { ascending: false }).limit(100)]);
+  if (error) return void ($('#vv').innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`);
+  if (!skills.length) return void ($('#vv').innerHTML = `<div class="empty"><p class="muted">${t('noSkillsYet')}</p><a class="btn p" href="/app.html?me=1">${t('addSkillsFirst')}</a></div>`);
+  const last = {}; (reqs || []).forEach(r => { if (!last[r.user_skill_id]) last[r.user_skill_id] = r; });
+  const openSt = ['pending_review', 'under_review', 'additional_evidence_required'];
+  $('#vv').innerHTML = `<ul class="clist">${skills.map(s => { const r = last[s.id]; const open = r && openSt.includes(r.status);
+    return `<li class="card vrow"><div><b dir="auto">${esc(skillName(s.skills))}</b> ${vStatus(s.verification_status)}${r && r.decision_reason ? `<p class="muted" dir="auto" style="margin-top:4px">${t('reviewNote')}: ${esc(r.decision_reason)}</p>` : ''}</div>
+      ${s.verification_status === 'verified' ? '' : open ? (r.status !== 'under_review' ? `<button class="btn" type="button" data-cancel="${esc(r.id)}">${t('cancelRequest')}</button>` : '') : `<button class="btn p" type="button" data-req="${esc(s.id)}">${t('requestVerify')}</button>`}</li>`; }).join('')}</ul><div id="vform"></div>`;
+  $('#vv').querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => confirm(t('cancelRequestQ')) && busy(b, async () => {
+    const { error } = await sb.from('skill_verification_requests').update({ status: 'cancelled' }).eq('id', b.dataset.cancel); if (error) return toast(errMsg(error), true); vVerify(); }));
+  $('#vv').querySelectorAll('[data-req]').forEach(b => b.onclick = () => verifyForm(skills.find(s => s.id === b.dataset.req), works || []));
+}
+function verifyForm(skill, works){
+  const box = $('#vform');
+  box.innerHTML = `<form class="card" id="vf" novalidate><h2 style="margin-top:0">${t('requestVerify')}: <span dir="auto">${esc(skillName(skill.skills))}</span></h2>
+    <label class="f">${t('evidenceWork')} <span class="opt">${t('optional')}</span><select id="vw"><option value="">—</option>${works.map(w => `<option value="${esc(w.id)}">${esc(w.title)}</option>`).join('')}</select></label>
+    <label class="f">${t('evidenceDesc')}<textarea id="vd" rows="4" maxlength="2000" dir="auto" required></textarea><span class="hint">${t('evidenceDescHint')}</span></label>
+    <label class="f">${t('originalDate')} <span class="opt">${t('optional')}</span><input id="vdt" type="date" max="${new Date().toISOString().slice(0, 10)}"></label>
+    <label class="f">${t('evidenceFile')} <span class="opt">${t('optional')}</span><input id="vfile" type="file" accept="image/jpeg,image/png,image/webp"><span class="hint">${t('evidenceFileHint')}</span></label>
+    <button class="btn p" id="vs">${t('submitRequest')}</button><button class="btn" type="button" id="vx">${t('cancel')}</button></form>`;
+  box.scrollIntoView({ block: 'start' }); $('#vx').onclick = () => { box.innerHTML = ''; };
+  $('#vf').onsubmit = e => { e.preventDefault(); const d = $('#vd'); if (!fieldError(d, d.value.trim().length >= 10 ? '' : t('e_evidence'))) return;
+    busy($('#vs'), async () => {
+      const id = crypto.randomUUID(); let path = null; const f = $('#vfile').files[0];
+      if (f) { let img; try { img = await processImage(f); } catch { return toast(t('imgBad'), true); }
+        path = `${session.user.id}/${crypto.randomUUID()}.${img.ext}`;
+        const { error: ue } = await sb.storage.from('evidence').upload(path, img.blob, { contentType: img.type, upsert: false }); if (ue) return toast(errMsg(ue), true); }
+      const { error } = await sb.from('skill_verification_requests').insert({ id, user_id: session.user.id, user_skill_id: skill.id, work_id: $('#vw').value || null, description: d.value.trim(), original_date: $('#vdt').value || null, evidence_path: path });
+      if (error) { if (path) await sb.storage.from('evidence').remove([path]); return toast(errMsg(error), true); }
+      toast(t('requestSent')); vVerify(); }); };
+}
 
 // ---------- Work interactions: like, comment, save/boards, share (server: 0013) ----------
 const ICON2 = { heart: '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>', bookmark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>', share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>', comment: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>' };
@@ -982,6 +1103,9 @@ function watchNotif(){
   if (notifChannel || !isLoggedIn() || !sb.channel) return;
   notifChannel = sb.channel('notif:' + session.user.id).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: 'user_id=eq.' + session.user.id }, () => { refreshNotif(); if (new URLSearchParams(location.search).get('notifications')) vNotifications(); }).subscribe();
 }
+function sysNotif(n){ const [dec, name] = String(n.detail || '').split('|');
+  return n.kind === 'verification' ? `${t('verifUpdate')} <b dir="auto">${esc(name || '')}</b>: ${vStatus(dec)} <a href="/app.html?verify=1">${t('view')}</a>`
+    : `${t('suggUpdate')} <b dir="auto">${esc(name || '')}</b>: ${t(dec === 'accepted' ? 'sugAccepted' : 'sugRejected')}`; }
 async function vNotifications(){
   renderTabbar(''); stopLive();
   view.innerHTML = topBar(t('notifications'), { fallback: '/app.html' }) + '<div id="nl"><div class="spinner" role="status"></div></div>';
@@ -990,7 +1114,7 @@ async function vNotifications(){
   if (!data.length) return void ($('#nl').innerHTML = `<div class="empty"><p class="muted">${t('noNotif2')}</p><a class="btn p" href="/app.html?explore=1" style="text-decoration:none;margin-top:12px">${t('explore')}</a></div>`);
   $('#nl').innerHTML = `<ul class="clist">${data.map(n => `<li class="nrow ${n.read_at ? '' : 'new'}">
       <a href="/app.html?u=${encodeURIComponent(n.actor_username)}" aria-hidden="true" tabindex="-1">${avatarHtml({ display_name: n.actor_display_name, avatar_key: n.actor_avatar_key }, 44)}</a>
-      <span class="ntext"><a href="/app.html?u=${encodeURIComponent(n.actor_username)}" dir="auto">${esc(n.actor_display_name)}</a> ${n.kind === 'follow' ? t('followedYou') : `${t(n.kind === 'like' ? 'likedYour' : 'commentedOn')} <a href="/app.html?w=${esc(n.work_id)}${n.kind === 'comment' ? '#ch' : ''}" dir="auto">${esc(n.work_title || '')}</a>`}<time>${esc(fmtTime(n.created_at))}</time></span>
+      <span class="ntext"><a href="/app.html?u=${encodeURIComponent(n.actor_username)}" dir="auto">${esc(n.actor_display_name)}</a> ${n.kind === 'verification' || n.kind === 'suggestion' ? sysNotif(n) : n.kind === 'follow' ? t('followedYou') : `${t(n.kind === 'like' ? 'likedYour' : 'commentedOn')} <a href="/app.html?w=${esc(n.work_id)}${n.kind === 'comment' ? '#ch' : ''}" dir="auto">${esc(n.work_title || '')}</a>`}<time>${esc(fmtTime(n.created_at))}</time></span>
       ${n.kind !== 'follow' || n.i_follow_back ? '' : `<button class="btn p" type="button" data-fb="${esc(n.actor_id)}">${t('followBack')}</button>`}</li>`).join('')}</ul>`;
   $('#nl').querySelectorAll('[data-fb]').forEach(b => b.onclick = () => busy(b, async () => {
     const { error } = await sb.from('user_follows').insert({ follower_id: session.user.id, followee_id: b.dataset.fb });
@@ -1025,6 +1149,7 @@ async function route(){
   if (qs.get('settings')) return vSettings();
   if (qs.get('notifications')) return vNotifications();
   if (qs.get('saved')) return vSaved();
+  if (qs.get('verify')) return vVerify();
   if (qs.get('admin')) return vAdmin();
   if (qs.get('explore')) return vExplore();
   if (qs.get('messages')) return vInbox();
