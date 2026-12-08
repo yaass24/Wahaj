@@ -830,7 +830,7 @@ async function route(){
   if (qs.get('w')) return vWork(qs.get('w'));
   $('#outBtn').hidden = true;
   if (recovering) return vNewPassword();
-  if (!session) { renderTabbar(''); return vLogin(); }
+  if (!session) { renderTabbar(''); return qs.get('signup') ? vSignup() : vLogin(); }
   try { await loadMe(); } catch (e) { view.innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(e))}</div>`; return; }
   if (!me.age_confirmed_at) return vOnboarding();
   if (!me.terms_accepted_at) return vTerms();
