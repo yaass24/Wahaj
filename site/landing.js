@@ -45,7 +45,7 @@ function render(){const t=T[L];document.documentElement.lang=L;document.document
 function applyViewer(){if(!viewer)return;const t=T[L],acts=document.querySelector('.top .acts');if(!acts)return;
  const name=esc(viewer.display_name||viewer.username||''),lb=document.getElementById('lang');
  const av=viewer.avatar_key?`<img class="av2" src="${esc(avatarUrl(viewer.avatar_key))}" alt="">`:`<span class="mono" aria-hidden="true">${esc((viewer.display_name||'?')[0])}</span>`;
- acts.innerHTML=`<a class="btn p" href="/app.html?new=1">＋ ${t.addWork}</a><a class="btn me" href="/app.html?me=1" aria-label="${t.myProfile}: ${name}">${av}<span class="nm">${name}</span></a>`;
+ acts.innerHTML=`<a class="btn p add" href="/app.html?new=1" aria-label="${t.addWork}">＋<span class="lbl">&nbsp;${t.addWork}</span></a><a class="btn me" href="/app.html?me=1" aria-label="${t.myProfile}: ${name}">${av}<span class="nm">${name}</span></a>`;
  if(lb)acts.appendChild(lb);
  document.querySelectorAll('[data-t="join2"]').forEach(a=>{a.href='/app.html?new=1';a.textContent=t.addWork})}
 
