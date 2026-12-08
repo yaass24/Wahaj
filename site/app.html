@@ -199,6 +199,15 @@ a.chip{text-decoration:none;color:var(--t)!important;box-shadow:var(--sh-sm)}
 .banner{color:var(--b)}
 .bell{position:relative;text-decoration:none;color:var(--t)}.bell .badge-n{top:-6px;inset-inline-start:auto;inset-inline-end:-6px;position:absolute}
 .nrow{display:flex;align-items:center;gap:12px;border:var(--bd);border-radius:16px;padding:10px 12px;margin-bottom:10px;box-shadow:var(--sh-sm);background:#fff}.nrow.new{background:var(--tint)}.nrow .ntext{flex:1;min-width:0}.nrow .ntext a{color:var(--t)!important;font-weight:600;text-decoration:none}.nrow time{display:block;font-size:12px;color:var(--m)}.nrow .btn{width:auto;min-height:44px;margin:0;padding:0 14px;font-size:13px}
+
+/* Bold refinement (2026-12-09): lighter forms and frame */
+label.f input,label.f textarea,label.f select,.searchbox input,.cfilter,.composer textarea{border:1.5px solid #C9CFD8;box-shadow:none}
+label.f input:focus,label.f textarea:focus,label.f select:focus,.searchbox input:focus,.cfilter:focus,.composer textarea:focus{border:1.5px solid var(--ink);box-shadow:var(--sh-sm)}
+@media(min-width:700px){.shell{box-shadow:none;border-width:1.5px}}
+header{border-bottom:1.5px solid var(--ink)}
+.langb,.tbtn{box-shadow:none;border-width:1.5px}
+.card{box-shadow:var(--sh-sm)}
+.topbar .backb{border:1.5px solid var(--ink);background:#fff;border-radius:12px}
 </style>
 </head>
 <body>

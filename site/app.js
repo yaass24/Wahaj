@@ -164,10 +164,10 @@ async function setupGoogle(){
 }
 
 // ---------- Views ----------
-function vSetup(){ view.innerHTML = `<div class="banner bad" role="alert">${esc(t('setup'))}</div>`; }
+function vSetup(){ view.innerHTML = backRow('/') + `<div class="banner bad" role="alert">${esc(t('setup'))}</div>`; }
 
 function vLogin(note){
-  view.innerHTML = `<h1>${t('welcome')}</h1><p class="sub">${t('welcomeSub')}</p>${note ? `<div class="banner" role="status">${esc(note)}</div>` : ''}
+  view.innerHTML = backRow('/') + `<h1>${t('welcome')}</h1><p class="sub">${t('welcomeSub')}</p>${note ? `<div class="banner" role="status">${esc(note)}</div>` : ''}
   <form id="f" novalidate>
     <label class="f">${t('emailOrUser')}<input id="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr" required></label>
     <label class="f">${t('password')}<input id="pw" type="password" autocomplete="current-password" dir="ltr" required></label>
@@ -205,7 +205,7 @@ function vLogin(note){
 }
 
 function vSignup(){
-  view.innerHTML = `<h1>${t('signupTitle')}</h1><p class="sub">${t('signupSub')}</p>
+  view.innerHTML = backRow('/app.html') + `<h1>${t('signupTitle')}</h1><p class="sub">${t('signupSub')}</p>
   <button class="btn" id="google" type="button">${googleSvg()}<span>${t('google')}</span></button>
   <div class="or">${t('or')}</div>
   <form id="f" novalidate>
@@ -244,7 +244,7 @@ function vSignup(){
 }
 
 function vReset(){
-  view.innerHTML = `<h1>${t('resetTitle')}</h1><p class="sub"></p><form id="f" novalidate><label class="f">${t('email')}<input id="email" type="email" dir="ltr" autocomplete="email" required></label><button class="btn p" id="go">${t('send')}</button></form><div class="center"><button class="link" id="back" type="button">${t('back')}</button></div>`;
+  view.innerHTML = backRow('/app.html') + `<h1>${t('resetTitle')}</h1><p class="sub"></p><form id="f" novalidate><label class="f">${t('email')}<input id="email" type="email" dir="ltr" autocomplete="email" required></label><button class="btn p" id="go">${t('send')}</button></form><div class="center"><button class="link" id="back" type="button">${t('back')}</button></div>`;
   $('#back').onclick = () => vLogin();
   $('#f').onsubmit = e => { e.preventDefault(); const em = $('#email'); if (!fieldError(em, /\S+@\S+\.\S+/.test(em.value) ? '' : t('e_email'))) return;
     const captcha = captchaToken(); if (captcha === null) return;
@@ -263,7 +263,7 @@ function vNewPassword(){
 
 function vOnboarding(){
   const suggested = (me.username || '').startsWith('user_') ? '' : me.username;
-  view.innerHTML = `<h1>${t('onbTitle')}</h1><p class="sub">${t('onbSub')}</p><form id="f" novalidate>
+  view.innerHTML = backRow('/') + `<h1>${t('onbTitle')}</h1><p class="sub">${t('onbSub')}</p><form id="f" novalidate>
     <fieldset style="border:0"><legend style="font-size:14px;font-weight:500">${t('accountType')}</legend>
       <div class="seg"><label><input type="radio" name="acct" value="individual" checked>${t('individual')}</label><label><input type="radio" name="acct" value="company">${t('company')}</label></div></fieldset>
     <label class="f">${t('displayName')}<input id="dn" maxlength="80" value="${esc(me.display_name)}"></label>
@@ -353,14 +353,14 @@ function vEdit(){
 async function vPublic(username){
   view.innerHTML = '<div class="spinner" role="status"></div>';
   username = String(username || '').toLowerCase();
-  if (!USERNAME_RE.test(username)) { view.innerHTML = `<p class="banner">${t('notFound')}</p><a class="btn" href="/app.html" style="margin-top:12px;text-decoration:none">${t('home')}</a>`; return; }
+  if (!USERNAME_RE.test(username)) { view.innerHTML = backRow(isLoggedIn() ? '/app.html' : '/') + `<p class="banner">${t('notFound')}</p><a class="btn" href="/app.html" style="margin-top:12px;text-decoration:none">${t('home')}</a>`; return; }
   const { data: p, error } = await sb.from('profiles').select('id,username,display_name,bio,headline,open_to_opportunities,account_type,avatar_key').eq('username', username).maybeSingle();
-  if (error) { view.innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`; return; }
-  if (!p) { view.innerHTML = `<p class="banner">${t('notFound')}</p><a class="btn" href="/app.html" style="margin-top:12px;text-decoration:none">${t('home')}</a>`; return; }
+  if (error) { view.innerHTML = backRow(isLoggedIn() ? '/app.html' : '/') + `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`; return; }
+  if (!p) { view.innerHTML = backRow(isLoggedIn() ? '/app.html' : '/') + `<p class="banner">${t('notFound')}</p><a class="btn" href="/app.html" style="margin-top:12px;text-decoration:none">${t('home')}</a>`; return; }
   let skills = []; try { skills = await loadSkills(p.id); } catch {}
   const self = session && session.user.id === p.id;
   const st = await loadStats(p.id);
-  view.innerHTML = navBar('') + topBar(p.display_name, { fallback: '/app.html?explore=1' }) + `
+  view.innerHTML = navBar('') + topBar(p.display_name, { fallback: isLoggedIn() ? '/app.html?explore=1' : '/' }) + `
     <div class="profile-head">${avatarHtml(p, 72)}<div><h2 style="margin:0;font-size:22px;font-weight:700" dir="auto">${esc(p.display_name)}</h2><div class="muted" dir="ltr" style="text-align:start">@${esc(p.username)}</div></div></div>
     ${statsHtml(st)}
     ${!self && isLoggedIn() ? `<div class="row pacts"><button class="btn ${st.is_following ? '' : 'p'}" id="folb">${st.is_following ? t('unfollow') : t('follow')}</button><button class="btn" id="msgb">${svgI('msg', 'class="bi"')}${t('message')}</button></div>` : ''}
@@ -480,13 +480,13 @@ async function vNew(){
 }
 async function vWork(id){
   view.innerHTML = navBar('') + '<div class="spinner" role="status"></div>';
-  if (!/^[0-9a-f-]{36}$/.test(id)) return void (view.innerHTML = navBar('') + `<p class="banner">${t('notFound')}</p>`);
+  if (!/^[0-9a-f-]{36}$/.test(id)) return void (view.innerHTML = navBar('') + backRow(isLoggedIn() ? '/app.html' : '/') + `<p class="banner">${t('notFound')}</p>`);
   const { data: w, error } = await sb.from('works').select('id,title,description,image_path,visibility,owner_id,created_at,profiles(username,display_name)').eq('id', id).maybeSingle();
-  if (error) return void (view.innerHTML = navBar('') + `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`);
-  if (!w) return void (view.innerHTML = navBar('') + `<p class="banner">${t('notFound')}</p><a class="btn" href="/app.html" style="margin-top:12px;text-decoration:none">${t('home')}</a>`);
+  if (error) return void (view.innerHTML = navBar('') + backRow(isLoggedIn() ? '/app.html' : '/') + `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`);
+  if (!w) return void (view.innerHTML = navBar('') + backRow(isLoggedIn() ? '/app.html' : '/') + `<p class="banner">${t('notFound')}</p><a class="btn" href="/app.html" style="margin-top:12px;text-decoration:none">${t('home')}</a>`);
   const urls = await signedUrls([w.image_path]); const owner = w.profiles || {}; const mine = session && w.owner_id === session.user.id;
   const date = new Intl.DateTimeFormat(L === 'ar' ? 'ar-SA' : 'en-GB', { dateStyle: 'medium' }).format(new Date(w.created_at));
-  view.innerHTML = navBar('') + topBar(t('works'), { fallback: '/app.html' }) + `
+  view.innerHTML = navBar('') + topBar(t('works'), { fallback: isLoggedIn() ? '/app.html' : '/' }) + `
     ${urls[w.image_path] ? `<img class="work-img" src="${esc(urls[w.image_path])}" alt="${esc(w.title)}" style="width:100%;border-radius:16px">` : ''}
     <h1 style="margin-top:16px" dir="auto">${esc(w.title)} ${w.visibility === 'private' ? `<small class="badge">${t('privateBadge')}</small>` : ''}</h1>
     <p class="muted">${t('by')} <a href="/app.html?u=${encodeURIComponent(owner.username || '')}">${esc(owner.display_name || '')}</a> · ${esc(date)}</p>
@@ -524,7 +524,7 @@ async function blockUser(userId){
 
 // ---------- Terms re-acceptance, settings, account deletion, edit work ----------
 function vTerms(){
-  view.innerHTML = `<h1>${t('termsTitle')}</h1><p class="sub">${t('termsSub')}</p><form id="f" novalidate>
+  view.innerHTML = backRow('/') + `<h1>${t('termsTitle')}</h1><p class="sub">${t('termsSub')}</p><form id="f" novalidate>
     <label class="check"><input type="checkbox" id="terms"><span>${t('terms')}</span></label><button class="btn p" id="go">${t('agree')}</button></form>`;
   $('#f').onsubmit = e => { e.preventDefault(); if (!$('#terms').checked) return toast(t('termsReq'), true);
     busy($('#go'), async () => { const { error } = await sb.rpc('accept_terms', { version: TERMS_VERSION }); if (error) return toast(errMsg(error), true); await loadMe(); route(); }); };
@@ -592,7 +592,7 @@ async function vEditWork(id){
   const [{ data: w }, { data: cats }] = await Promise.all([
     sb.from('works').select('id,title,description,category_id,visibility,owner_id').eq('id', id).maybeSingle(),
     sb.from('categories').select('id,name_ar,name_en').is('parent_id', null).eq('is_active', true).order('position')]);
-  if (!w || w.owner_id !== session.user.id) return void (view.innerHTML = navBar('') + `<p class="banner">${t('notFound')}</p>`);
+  if (!w || w.owner_id !== session.user.id) return void (view.innerHTML = navBar('') + backRow(isLoggedIn() ? '/app.html' : '/') + `<p class="banner">${t('notFound')}</p>`);
   view.innerHTML = navBar('') + topBar(t('editWork'), { fallback: '/app.html?w=' + w.id }) + `<div></div><form id="f" novalidate style="margin-top:16px">
     <label class="f">${t('wTitle')}<input id="ti" maxlength="120" dir="auto" value="${esc(w.title)}"></label>
     <label class="f">${t('wDesc')}<textarea id="de" rows="4" maxlength="2000" dir="auto">${esc(w.description || '')}</textarea></label>
@@ -641,13 +641,14 @@ function renderTabbar(active){
 function navBar(active){ renderTabbar(active || ''); return ''; }
 
 // Top bar with a real Back: returns to the previous in-app screen, or a safe fallback.
+function backRow(fallback){ return `<div class="topbar"><button class="iconb backb" type="button" data-back="${esc(fallback)}" aria-label="${t('back')}">${svgI('back')}</button></div>`; }
 function topBar(title, { back = true, fallback = '/app.html', action = '' } = {}){
   return `<div class="topbar">${back ? `<button class="iconb backb" type="button" data-back="${esc(fallback)}" aria-label="${t('back')}">${svgI('back')}</button>` : '<span class="iconb-ph"></span>'}
     <h1 class="tb-title" dir="auto">${esc(title)}</h1>${action || '<span class="iconb-ph"></span>'}</div>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-back]'); if (!b) return;
-  if (navDepth > 0) history.back(); else go(b.dataset.back, true); // popstate restores the previous screen
+  if (navDepth > 0) history.back(); else if (!b.dataset.back.startsWith('/app.html')) location.href = b.dataset.back; else go(b.dataset.back, true); // popstate restores the previous screen
 });
 
 const avatarUrl = key => key ? `${cfg.supabaseUrl}/storage/v1/object/public/avatars/${key.split('/').map(encodeURIComponent).join('/')}` : '';
