@@ -476,6 +476,35 @@ select pg_temp.as_user('d3000000-0000-0000-0000-000000000003');
 select pg_temp.check((select count(*) from saved_candidates) = 0, 'saved candidates private to company');
 reset role;
 
+
+-- ===== Reviews & recommendations (0019) =====
+select pg_temp.as_user('d3000000-0000-0000-0000-000000000003');
+select pg_temp.expect_fail($$insert into feedback_requests (kind, subject_id) values ('recommendation', 'd2000000-0000-0000-0000-000000000002')$$, 'no prior dealings → cannot request');
+reset role;
+select pg_temp.as_user('c1000000-0000-0000-0000-000000000001');
+insert into feedback_requests (id, kind, subject_id, message) values ('f1000000-0000-0000-0000-000000000001', 'review', 'd2000000-0000-0000-0000-000000000002', 'You applied to our photographer role.');
+select pg_temp.expect_fail($$insert into feedback (request_id, body, rating) values ('f1000000-0000-0000-0000-000000000001', 'Great photographer, very professional work.', 5)$$, 'cannot write before talent accepts');
+select pg_temp.expect_fail($$update feedback_requests set status = 'accepted' where id = 'f1000000-0000-0000-0000-000000000001'$$, 'author cannot accept own request');
+reset role;
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+update feedback_requests set status = 'accepted' where id = 'f1000000-0000-0000-0000-000000000001';
+reset role;
+select pg_temp.as_user('c1000000-0000-0000-0000-000000000001');
+insert into feedback (request_id, body, rating) values ('f1000000-0000-0000-0000-000000000001', 'Great photographer, very professional work.', 5);
+select pg_temp.expect_fail($$insert into feedback (request_id, body, rating) values ('f1000000-0000-0000-0000-000000000001', 'Second review for the same request here.', 4)$$, 'only one review per accepted request');
+select pg_temp.expect_fail($$update feedback set body = 'edited body text here for test'$$, 'author cannot edit after posting');
+reset role;
+select pg_temp.as_user('d3000000-0000-0000-0000-000000000003');
+select pg_temp.check((select count(*) from profile_feedback('d2000000-0000-0000-0000-000000000002')) = 1, 'review visible on profile');
+reset role;
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+update feedback set hidden_by_subject = true;
+select pg_temp.check((select count(*) from my_notifications() where kind in ('feedback_request', 'feedback_posted')) = 2, 'talent notified of request and posted review');
+reset role;
+select pg_temp.as_user('d3000000-0000-0000-0000-000000000003');
+select pg_temp.check((select count(*) from profile_feedback('d2000000-0000-0000-0000-000000000002')) = 0, 'talent can hide a review from profile');
+reset role;
+
 -- ===== Terms, blocked list, account deletion (0008) =====
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');

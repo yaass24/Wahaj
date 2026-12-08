@@ -18,8 +18,10 @@ Branch: product-completion. main = production: no merge without owner approval.
 
 - [x] 2.10 text + link works (https only; image as before) · 2.05 cover image (≤1 MB, own folder) · 3.04 talent discovery (skill, verified-only, blocks respected) · 3.05 saved candidates (private) — PASS: DB 193, E2E 59 (+CAPTCHA), CRAWL. Migration 20261209000600; patch 2026-12-09-media-talent.sql. Video/audio/document uploads: DECISION NEEDED (free-tier storage + moderation); link works cover them for now.
 
+- [x] 2.16 recommendations & reviews: prior dealings required (conversation or application), talent consent, one per request, no edits, talent can hide, reportable, admin removal, notifications — PASS: DB 201, E2E 60. Migration 20261209000700; patch 2026-12-09-reviews.sql.
+
 ## Remaining (ordered)
-2.19 notification events (like/comment/verification/application) · 2.09 archive · 2.16 reviews · 2.06 templates · 1.10 system routes
+2.19 notification events (like/comment/verification/application) · 2.09 archive · 2.06 templates · 1.10 system routes
 
 ## Blockers
 - Native iOS/Android (Expo): environment has no package installs and no macOS/Xcode → needs new environment + owner developer accounts.
