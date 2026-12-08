@@ -1,0 +1,21 @@
+# WAHAJ Implementation Tracker (blueprint 2026-12-09)
+Status: PASS (test evidence) · PARTIAL · MISSING · BLOCKED. Evidence: DB=tests/db/rls_test.sql (Postgres16+shim), E2E=tests/e2e/app.mock.cjs (Playwright, mocked client), CRAWL=tests/e2e/qa.crawl.cjs.
+Branch: product-completion. main = production: no merge without owner approval.
+
+## Done (PASS)
+1.01 landing · 1.04 email/Google/username login (web) · 1.05 reset · 1.06 age/terms server-enforced · 1.09 legal pages (drafts) · 2.17 inbox · 2.18 conversation (realtime, retry, idempotent, block) · 2.22 settings (message perms, blocked, language) · 2.23 delete account (re-auth) · 4.07 reports queue · 4.08 work moderation + append-only log · 5.01 states
+
+## Current batch
+- [x] 2.12 like/comment/share/bookmark/report-comment · 2.13 boards + saved · 1.03 guest return-to-destination · 2.19 like/comment notifications · 4.08 comment moderation — PASS: DB 147 (0013 section), E2E 35 (+CAPTCHA run), CRAWL clean. Files: migration 20261209000100, site/app.js (workInteractions, vSaved, vBoard, consumeNext), app.html CSS, tests.
+
+## Remaining (ordered)
+2.07 skill suggestions UI · 2.15/4.05 skill verification · 4.06 suggestions/taxonomy admin · 2.14 follower lists · 2.19 notification events (like/comment/verification/application) · 1.08/3.01–3.10 companies · 2.20/2.21 opportunities/applications · 4.04/4.09 company/opportunity moderation · 4.02 dashboard · 4.03 users list · 4.11 roles UI · 4.12 audit viewer · 2.04/2.05 cover, 2.08 achievements/links · 2.09 archive · 2.10 more media types · 2.11 drafts · 2.16 reviews · 2.06 templates · 1.07 languages/location/interests · 1.10 system routes
+
+## Blockers
+- Native iOS/Android (Expo): environment has no package installs and no macOS/Xcode → needs new environment + owner developer accounts.
+- Admin MFA: owner must enable Supabase MFA. Apple sign-in: Apple Developer account. Legal identity/support email: owner.
+- Design: blueprint §06 = burgundy primary/#171717 text; owner chose navy primary in chat (kept; awaiting confirmation).
+
+## Log
+- 2026-12-09 batch 1 (work interactions) done; patch supabase/patches/2026-12-09-work-interactions.sql (owner must run).
+- 2026-12-09 tracker created.

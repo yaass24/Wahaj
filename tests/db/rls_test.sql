@@ -309,6 +309,42 @@ delete from user_follows where followee_id = '55555555-5555-5555-5555-5555555555
 reset role;
 select pg_temp.check((select count(*) from notifications where user_id = '55555555-5555-5555-5555-555555555555') = 0, 'unfollow removes the notification');
 
+
+-- ===== Work interactions (0013) =====
+reset role;
+insert into auth.users (id, email, raw_user_meta_data) values ('d1000000-0000-0000-0000-000000000001', 'i1@test.local', '{"age_confirmed":true,"terms_version":"2026-12-08","username":"owner_i"}'), ('d2000000-0000-0000-0000-000000000002', 'i2@test.local', '{"age_confirmed":true,"terms_version":"2026-12-08","username":"fan_i"}'), ('d3000000-0000-0000-0000-000000000003', 'i3@test.local', '{"age_confirmed":true,"terms_version":"2026-12-08","username":"other_i"}');
+insert into works (id, owner_id, title, visibility) values ('b0000000-0000-0000-0000-000000000001', 'd1000000-0000-0000-0000-000000000001', 'public work', 'public'), ('b0000000-0000-0000-0000-000000000002', 'd1000000-0000-0000-0000-000000000001', 'private work', 'private');
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+insert into work_likes (work_id, user_id) values ('b0000000-0000-0000-0000-000000000001', auth.uid());
+select pg_temp.expect_fail($$insert into work_likes (work_id, user_id) values ('b0000000-0000-0000-0000-000000000002', auth.uid())$$, 'cannot like a private work');
+select pg_temp.expect_fail($$insert into work_likes (work_id, user_id) values ('b0000000-0000-0000-0000-000000000001', 'd3000000-0000-0000-0000-000000000003')$$, 'cannot like as someone else');
+insert into work_comments (work_id, body) values ('b0000000-0000-0000-0000-000000000001', 'great work');
+select pg_temp.expect_fail($$insert into work_comments (work_id, body) values ('b0000000-0000-0000-0000-000000000002', 'x')$$, 'cannot comment on a private work');
+select pg_temp.expect_fail($$update work_comments set body = 'edited'$$, 'comments cannot be edited by users');
+insert into bookmarks (user_id, work_id) values (auth.uid(), 'b0000000-0000-0000-0000-000000000001');
+insert into boards (id, owner_id, name) values ('c0000000-0000-0000-0000-000000000001', auth.uid(), 'Inspiration');
+insert into board_items (board_id, work_id) values ('c0000000-0000-0000-0000-000000000001', 'b0000000-0000-0000-0000-000000000001');
+select pg_temp.check((select likes from work_stats('b0000000-0000-0000-0000-000000000001')) = 1 and (select saved from work_stats('b0000000-0000-0000-0000-000000000001')), 'work_stats counts like and bookmark');
+select pg_temp.check((select count(*) from work_comments_list('b0000000-0000-0000-0000-000000000001')) = 1, 'comment listed');
+reset role;
+select pg_temp.as_user('d3000000-0000-0000-0000-000000000003');
+select pg_temp.check((select count(*) from bookmarks) = 0, 'bookmarks are private');
+select pg_temp.check((select count(*) from boards) = 0, 'private boards hidden from others');
+select pg_temp.expect_fail($$insert into board_items (board_id, work_id) values ('c0000000-0000-0000-0000-000000000001', 'b0000000-0000-0000-0000-000000000001')$$, 'cannot add to another user board');
+select pg_temp.check((select count(*) from work_likes) = 0, 'likes of others not listable');
+reset role;
+select pg_temp.as_user('d1000000-0000-0000-0000-000000000001');
+select pg_temp.check((select count(*) from my_notifications() where kind in ('like', 'comment')) = 2, 'owner notified of like and comment');
+select pg_temp.check((select count(*) from work_comments_list('b0000000-0000-0000-0000-000000000001') where can_delete) = 1, 'work owner can delete comments on own work');
+delete from work_comments where work_id = 'b0000000-0000-0000-0000-000000000001';
+select pg_temp.check((select comments from work_stats('b0000000-0000-0000-0000-000000000001')) = 0, 'owner deleted the comment');
+reset role;
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+delete from work_likes where work_id = 'b0000000-0000-0000-0000-000000000001';
+reset role;
+select pg_temp.check((select count(*) from notifications where kind = 'like') = 0, 'unlike removes like notification');
+select pg_temp.check((select count(*) from notifications where kind = 'comment') = 0, 'deleted comment removes its notification');
+
 -- ===== Terms, blocked list, account deletion (0008) =====
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');

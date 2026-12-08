@@ -24,7 +24,7 @@ const I18N = {
     deleteInfo:'يحذف حسابك وملفك ومهاراتك وأعمالك وصورها وبلاغاتك نهائيًا. لا يمكن التراجع.', reauthPw:'أدخل كلمة المرور للتأكيد', reauthGoogle:'تأكيد هويتي عبر Google', typeDelete:'اكتب DELETE للتأكيد', deleteNow:'حذف حسابي نهائيًا', deletingFiles:'جارٍ حذف الملفات…', accountDeleted:'تم حذف حسابك. نتمنى أن نراك مجددًا.', e_reauth:'لأمان حسابك، أكّد هويتك ثم حاول خلال 15 دقيقة.', removeSkillQ:'إزالة هذه المهارة من ملفك؟', unsaved:'لديك تغييرات غير محفوظة. هل تريد المغادرة؟', back:'رجوع', messages:'الرسائل', searchLabel:'بحث', searchPh:'ابحث عن شخص أو @اسم_مستخدم أو عمل', people:'الأشخاص', searchHint:'اكتب اسمًا أو اسم مستخدم للبحث.', noResults:'لا توجد نتائج. جرّب كلمة أخرى.', followers:'متابِع', following:'يتابع', follow:'متابعة', unfollow:'إلغاء المتابعة', message:'رسالة',
     changePhoto:'تغيير الصورة', removePhoto:'إزالة الصورة', removePhotoQ:'إزالة صورتك الشخصية؟', preview:'معاينة', zoom:'تكبير', posX:'الموضع الأفقي', posY:'الموضع العمودي', unreadLbl:'غير مقروءة', searchConv:'ابحث في المحادثات', retry:'إعادة المحاولة',
     blockedConv:'لا يمكن المراسلة في هذه المحادثة.', you:'أنت', noMessagesYet:'لا رسائل بعد', inboxEmpty:'لا توجد محادثات بعد', inboxHint:'افتح ملف أي شخص واضغط «رسالة» لبدء محادثة.', findPeople:'ابحث عن أشخاص', cantMessage:'هذا الحساب لا يستقبل رسائل منك حاليًا.',
-    typeMessage:'اكتب رسالة…', send:'إرسال', sending:'جارٍ الإرسال…', failed:'لم تُرسل', sayHello:'ابدأ المحادثة بتحية 👋', msgPerm:'من يمكنه مراسلتي', msgEveryone:'الجميع', msgFollowing:'من أتابعهم فقط', msgNobody:'لا أحد', forYou:'لك', followingFeed:'المتابَعون', followingEmpty:'لم تتابع أحدًا بعد، أو لم ينشر من تتابعهم أعمالًا.', privacy:'الخصوصية', notifications:'الإشعارات', noNotif:'لا توجد إشعارات بعد. عندما يتابعك أحد ستراه هنا.', followedYou:'بدأ بمتابعتك', followBack:'تابِع بالمثل', modPanel:'لوحة الإشراف', forbidden:'ليس لديك صلاحية لهذه الصفحة.', openReports:'بلاغات مفتوحة', modReason:'سبب القرار', removeContent:'حذف المحتوى', suspendAcct:'إيقاف الحساب', dismiss:'رفض البلاغ', modConfirm:'تأكيد هذا الإجراء؟ سيُسجَّل في سجل الإشراف.', noReports:'لا توجد بلاغات مفتوحة.', helpLegal:'المساعدة والسياسات'},
+    typeMessage:'اكتب رسالة…', send:'إرسال', sending:'جارٍ الإرسال…', failed:'لم تُرسل', sayHello:'ابدأ المحادثة بتحية 👋', msgPerm:'من يمكنه مراسلتي', msgEveryone:'الجميع', msgFollowing:'من أتابعهم فقط', msgNobody:'لا أحد', forYou:'لك', followingFeed:'المتابَعون', followingEmpty:'لم تتابع أحدًا بعد، أو لم ينشر من تتابعهم أعمالًا.', privacy:'الخصوصية', actions:'إجراءات', loginToFollow:'سجّل الدخول للمتابعة والمراسلة', openWork:'فتح العمل', comments:'التعليقات', addComment:'اكتب تعليقًا…', loginToInteract:'سجّل الدخول للإعجاب والتعليق والحفظ', like:'إعجاب', save2:'حفظ', saved2:'محفوظ', share:'مشاركة', linkCopied:'تم نسخ الرابط', noComments:'لا توجد تعليقات بعد. كن أول من يعلّق.', delCommentQ:'حذف هذا التعليق؟', saveTo:'حفظ في', savedItems:'المحفوظات', publicBadge:'عامة', newBoard:'لوحة جديدة', create:'إنشاء', done:'تم', boards:'اللوحات', noBoards:'لا توجد لوحات بعد. أنشئ لوحة من زر «حفظ» في أي عمل.', savedWorks:'الأعمال المحفوظة', noSaved:'لا توجد أعمال محفوظة بعد.', boardName:'اسم اللوحة', boardPublic:'لوحة عامة (تظهر للآخرين)', delBoardQ:'حذف هذه اللوحة؟ لن تُحذف الأعمال نفسها.', likedYour:'أعجبه عملك', commentedOn:'علّق على', noNotif2:'لا توجد إشعارات بعد. ستظهر هنا المتابعات والإعجابات والتعليقات.', notifications:'الإشعارات', noNotif:'لا توجد إشعارات بعد. عندما يتابعك أحد ستراه هنا.', followedYou:'بدأ بمتابعتك', followBack:'تابِع بالمثل', modPanel:'لوحة الإشراف', forbidden:'ليس لديك صلاحية لهذه الصفحة.', openReports:'بلاغات مفتوحة', modReason:'سبب القرار', removeContent:'حذف المحتوى', suspendAcct:'إيقاف الحساب', dismiss:'رفض البلاغ', modConfirm:'تأكيد هذا الإجراء؟ سيُسجَّل في سجل الإشراف.', noReports:'لا توجد بلاغات مفتوحة.', helpLegal:'المساعدة والسياسات'},
   en: {lang:'العربية', logout:'Log out', loading:'Loading…',
     welcome:'Welcome!', welcomeSub:'Log in or create an account', emailOrUser:'Email or username', e_userlogin_off:'Username login is not available yet. Please use your email.', e_ident:'Enter a valid email or username.', email:'Email', password:'Password', login:'Log in',
     google:'Continue with Google', or:'or', noAccount:'No account?', createAccount:'Create account', haveAccount:'Have an account?', forgot:'Forgot password?',
@@ -50,7 +50,7 @@ const I18N = {
     deleteInfo:'Permanently deletes your account, profile, skills, works and their images, and your reports. This cannot be undone.', reauthPw:'Enter your password to confirm', reauthGoogle:'Confirm my identity with Google', typeDelete:'Type DELETE to confirm', deleteNow:'Permanently delete my account', deletingFiles:'Deleting files…', accountDeleted:'Your account has been deleted.', e_reauth:'For your security, confirm your identity and try again within 15 minutes.', removeSkillQ:'Remove this skill from your profile?', unsaved:'You have unsaved changes. Leave anyway?', back:'Back', messages:'Messages', searchLabel:'Search', searchPh:'Search people, @username or works', people:'People', searchHint:'Type a name or username to search.', noResults:'No results. Try another word.', followers:'Followers', following:'Following', follow:'Follow', unfollow:'Unfollow', message:'Message',
     changePhoto:'Change photo', removePhoto:'Remove photo', removePhotoQ:'Remove your profile photo?', preview:'Preview', zoom:'Zoom', posX:'Horizontal position', posY:'Vertical position', unreadLbl:'unread', searchConv:'Search conversations', retry:'Retry',
     blockedConv:'Messaging is not available in this conversation.', you:'You', noMessagesYet:'No messages yet', inboxEmpty:'No conversations yet', inboxHint:'Open anyone\'s profile and tap “Message” to start.', findPeople:'Find people', cantMessage:'This account is not accepting messages from you right now.',
-    typeMessage:'Write a message…', send:'Send', sending:'Sending…', failed:'Not sent', sayHello:'Say hello 👋', msgPerm:'Who can message me', msgEveryone:'Everyone', msgFollowing:'Only people I follow', msgNobody:'Nobody', forYou:'For you', followingFeed:'Following', followingEmpty:'You are not following anyone yet, or they have not published works.', privacy:'Privacy', notifications:'Notifications', noNotif:'No notifications yet. When someone follows you, you’ll see it here.', followedYou:'started following you', followBack:'Follow back', modPanel:'Moderation', forbidden:'You do not have access to this page.', openReports:'Open reports', modReason:'Decision reason', removeContent:'Remove content', suspendAcct:'Suspend account', dismiss:'Dismiss report', modConfirm:'Confirm this action? It will be recorded in the moderation log.', noReports:'No open reports.', helpLegal:'Help & policies'}
+    typeMessage:'Write a message…', send:'Send', sending:'Sending…', failed:'Not sent', sayHello:'Say hello 👋', msgPerm:'Who can message me', msgEveryone:'Everyone', msgFollowing:'Only people I follow', msgNobody:'Nobody', forYou:'For you', followingFeed:'Following', followingEmpty:'You are not following anyone yet, or they have not published works.', privacy:'Privacy', actions:'Actions', loginToFollow:'Log in to follow and message', openWork:'Open work', comments:'Comments', addComment:'Write a comment…', loginToInteract:'Log in to like, comment and save', like:'Like', save2:'Save', saved2:'Saved', share:'Share', linkCopied:'Link copied', noComments:'No comments yet. Be the first.', delCommentQ:'Delete this comment?', saveTo:'Save to', savedItems:'Saved', publicBadge:'Public', newBoard:'New board', create:'Create', done:'Done', boards:'Boards', noBoards:'No boards yet. Create one from “Save” on any work.', savedWorks:'Saved works', noSaved:'No saved works yet.', boardName:'Board name', boardPublic:'Public board (visible to others)', delBoardQ:'Delete this board? The works themselves are not deleted.', likedYour:'liked your work', commentedOn:'commented on', noNotif2:'No notifications yet. Follows, likes and comments will appear here.', notifications:'Notifications', noNotif:'No notifications yet. When someone follows you, you’ll see it here.', followedYou:'started following you', followBack:'Follow back', modPanel:'Moderation', forbidden:'You do not have access to this page.', openReports:'Open reports', modReason:'Decision reason', removeContent:'Remove content', suspendAcct:'Suspend account', dismiss:'Dismiss report', modConfirm:'Confirm this action? It will be recorded in the moderation log.', noReports:'No open reports.', helpLegal:'Help & policies'}
 };
 let L = localStorage.getItem('wj_lang') || 'ar';
 const t = k => I18N[L][k] ?? k;
@@ -306,7 +306,7 @@ async function vMe(){
     ${me.open_to_opportunities ? `<p class="chip v" style="margin-top:10px">${t('openOpp')}</p>` : ''}
     ${me.account_type === 'company' ? `<div class="banner" style="margin-top:14px">${t('companyNote')}</div>` : ''}
     ${statsHtml(st)}
-    <button class="btn" id="edit" style="margin-top:12px">${t('edit')}</button>
+    <div class="row" style="margin-top:12px"><button class="btn" id="edit">${t('edit')}</button><a class="btn" href="/app.html?saved=1">${t('savedItems')}</a></div>
     ${me.account_type === 'individual' ? `<h2>${t('skills')}</h2>
       <div class="chips" id="skills">${skills.length ? skills.map(s => `<span class="chip ${s.verification_status === 'verified' ? 'v' : ''}">${s.verification_status === 'verified' ? '✓ ' : ''}${esc(skillName(s.skills))} <small>· ${t(s.level)}</small><button type="button" data-rm="${esc(s.id)}" aria-label="${t('remove')} ${esc(skillName(s.skills))}">×</button></span>`).join('') : `<p class="muted">${t('noSkills')}</p>`}</div>
       <p class="muted" style="font-size:12px;margin-top:8px">${t('selfReported')}</p>
@@ -363,7 +363,7 @@ async function vPublic(username){
   view.innerHTML = navBar('') + topBar(p.display_name, { fallback: isLoggedIn() ? '/app.html?explore=1' : '/' }) + `
     <div class="profile-head">${avatarHtml(p, 72)}<div><h2 style="margin:0;font-size:22px;font-weight:700" dir="auto">${esc(p.display_name)}</h2><div class="muted" dir="ltr" style="text-align:start">@${esc(p.username)}</div></div></div>
     ${statsHtml(st)}
-    ${!self && isLoggedIn() ? `<div class="row pacts"><button class="btn ${st.is_following ? '' : 'p'}" id="folb">${st.is_following ? t('unfollow') : t('follow')}</button><button class="btn" id="msgb">${svgI('msg', 'class="bi"')}${t('message')}</button></div>` : ''}
+    ${!self && isLoggedIn() ? `<div class="row pacts"><button class="btn ${st.is_following ? '' : 'p'}" id="folb">${st.is_following ? t('unfollow') : t('follow')}</button><button class="btn" id="msgb">${svgI('msg', 'class="bi"')}${t('message')}</button></div>` : (!self ? `<a class="btn p" data-next href="/app.html" style="margin-top:12px">${t('loginToFollow')}</a>` : '')}
     ${self ? `<a class="btn" href="/app.html?me=1" style="text-decoration:none;margin-top:12px">${t('myProfile')}</a>` : ''}
     ${p.headline ? `<p dir="auto">${esc(p.headline)}</p>` : ''}${p.bio ? `<p class="muted" style="margin-top:6px" dir="auto">${esc(p.bio)}</p>` : ''}
     ${p.open_to_opportunities ? `<p class="chip v" style="margin-top:10px">${t('openOpp')}</p>` : ''}
@@ -406,6 +406,7 @@ async function renderWorks(container, query, emptyKey){
   return data;
 }
 async function vHome(){
+  if (consumeNext()) return;
   const mode = new URLSearchParams(location.search).get('f') === 'following' ? 'following' : 'all';
   view.innerHTML = navBar('home') + topBar(t('home'), { back: false }) + `<div class="ptabs" role="tablist"><a class="ptab ${mode === 'all' ? 'on' : ''}" role="tab" aria-selected="${mode === 'all'}" href="/app.html">${t('forYou')}</a><a class="ptab ${mode === 'following' ? 'on' : ''}" role="tab" aria-selected="${mode === 'following'}" href="/app.html?f=following">${t('followingFeed')}</a></div><div id="feed"><div class="spinner" role="status"></div></div><button class="btn" id="moreb" hidden>${t('more')}</button>`;
   let page = 0; const all = [];
@@ -502,8 +503,15 @@ async function vWork(id){
     ${w.description ? `<p style="margin-top:12px;white-space:pre-wrap" dir="auto">${esc(w.description)}</p>` : ''}
     <p class="muted" style="font-size:12px;margin-top:12px">${t('protectNote')}</p>
     <div class="row" style="margin-top:16px">${mine ? `<a class="btn" href="/app.html?edit=${esc(w.id)}" style="text-decoration:none">${t('edit2')}</a><button class="btn danger" id="delw">${t('del')}</button>` : (isLoggedIn() ? `<button class="btn" id="repw">${t('report')}</button><button class="btn" id="blku">${t('block')}</button>` : '')}</div>
-    <div id="repbox"></div>`;
+    <div class="wacts" id="wacts" role="group" aria-label="${t('actions')}"></div>
+    <div id="savebox"></div><div id="repbox"></div>
+    <section class="comments" aria-labelledby="ch"><h2 id="ch">${t('comments')} <span class="muted" id="ccount"></span></h2>
+      <div id="clist"><div class="spinner" role="status"></div></div>
+      ${isLoggedIn() ? `<form id="cf2" class="cform" novalidate><label class="sr" for="cbody">${t('addComment')}</label><textarea id="cbody" rows="2" maxlength="1000" dir="auto" placeholder="${t('addComment')}"></textarea><button class="btn p" id="csend" type="submit">${t('send')}</button></form>`
+        : `<a class="btn" data-next href="/app.html" style="margin-top:8px">${t('loginToInteract')}</a>`}
+    </section>`;
   protectImages(view);
+  workInteractions(w);
   if (mine) $('#delw').onclick = () => { if (!confirm(t('delConfirm'))) return; busy($('#delw'), async () => {
     const { error } = await sb.from('works').delete().eq('id', w.id); if (error) return toast(errMsg(error), true);
     if (w.image_path) await sb.storage.from('works').remove([w.image_path]);
@@ -838,25 +846,127 @@ async function vAdmin(){
   renderTabbar('me');
   view.innerHTML = topBar(t('modPanel'), { fallback: '/app.html?settings=1' }) + '<div id="adm"><div class="spinner" role="status"></div></div>';
   if (!(await isModerator())) return void ($('#adm').innerHTML = `<p class="banner bad" role="alert">${t('forbidden')}</p>`);
-  const { data, error } = await sb.from('reports').select('id,reason,details,status,created_at,work_id,profile_id,works(id,title,owner_id,moderation),target:profiles!reports_profile_id_fkey(id,username,display_name)').in('status', ['open', 'in_review']).order('created_at').limit(100);
+  const { data, error } = await sb.from('reports').select('id,reason,details,status,created_at,work_id,profile_id,comment_id,comment:work_comments(id,body,work_id),works(id,title,owner_id,moderation),target:profiles!reports_profile_id_fkey(id,username,display_name)').in('status', ['open', 'in_review']).order('created_at').limit(100);
   if (error) return void ($('#adm').innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`);
   $('#adm').innerHTML = `<p class="muted">${t('openReports')}: ${data.length}</p>` + (data.length ? data.map(r => `<div class="card" data-r="${esc(r.id)}">
       <p><b>${t('r_' + r.reason)}</b> · <small class="muted">${esc(fmtTime(r.created_at))}</small></p>
       ${r.details ? `<p dir="auto" style="white-space:pre-wrap">${esc(r.details)}</p>` : ''}
-      <p>${r.work_id ? `${t('works')}: <a href="/app.html?w=${esc(r.work_id)}">${esc((r.works && r.works.title) || r.work_id)}</a>` : `${t('publicProfile')}: <a href="/app.html?u=${esc((r.target && r.target.username) || '')}">${esc((r.target && r.target.display_name) || '—')}</a>`}</p>
+      <p>${r.comment_id ? `${t('comments')}: <q dir="auto">${esc((r.comment && r.comment.body) || '—')}</q> ${r.comment ? `<a href="/app.html?w=${esc(r.comment.work_id)}#ch">${t('openWork')}</a>` : ''}` : r.work_id ? `${t('works')}: <a href="/app.html?w=${esc(r.work_id)}">${esc((r.works && r.works.title) || r.work_id)}</a>` : `${t('publicProfile')}: <a href="/app.html?u=${esc((r.target && r.target.username) || '')}">${esc((r.target && r.target.display_name) || '—')}</a>`}</p>
       <label class="f">${t('modReason')}<input class="mreason" maxlength="500" dir="auto"></label>
-      <div class="row">${r.work_id ? `<button class="btn" data-a="remove_work">${t('removeContent')}</button>` : `<button class="btn" data-a="suspend">${t('suspendAcct')}</button>`}<button class="btn" data-a="dismiss_report">${t('dismiss')}</button></div></div>`).join('') : `<div class="empty"><p class="muted">${t('noReports')}</p></div>`);
+      <div class="row">${r.comment_id ? `<button class="btn" data-a="remove_comment">${t('removeContent')}</button>` : r.work_id ? `<button class="btn" data-a="remove_work">${t('removeContent')}</button>` : `<button class="btn" data-a="suspend">${t('suspendAcct')}</button>`}<button class="btn" data-a="dismiss_report">${t('dismiss')}</button></div></div>`).join('') : `<div class="empty"><p class="muted">${t('noReports')}</p></div>`);
   $('#adm').querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
     const card = b.closest('[data-r]'); const r = data.find(x => x.id === card.dataset.r); const a = b.dataset.a;
     if (a !== 'dismiss_report' && !confirm(t('modConfirm'))) return;
     busy(b, async () => {
       const args = { action: a, report: r.id, reason: card.querySelector('.mreason').value.trim() || null,
-        target_work: a === 'remove_work' ? r.work_id : null, target_profile: a === 'suspend' ? r.profile_id : null };
+        target_work: a === 'remove_work' ? r.work_id : null, target_profile: a === 'suspend' ? r.profile_id : null, target_comment: a === 'remove_comment' ? r.comment_id : null };
       const { error } = await sb.rpc('admin_moderate', args);
       if (error) return toast(errMsg(error), true); toast(t('saved')); vAdmin(); });
   });
 }
 
+
+
+// ---------- Work interactions: like, comment, save/boards, share (server: 0013) ----------
+const ICON2 = { heart: '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>', bookmark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>', share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>', comment: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>' };
+Object.assign(ICON, ICON2);
+// Return to the intended destination after sign-in (safe internal paths only).
+function consumeNext(){ let nx = null; try { nx = sessionStorage.getItem('wj_next'); sessionStorage.removeItem('wj_next'); } catch {}
+  if (nx && /^\/app\.html\?(w|u|board)=[A-Za-z0-9_-]+$/.test(nx) && nx !== location.pathname + location.search) { go(nx, true); return true; } return false; }
+function rememberNext(){ try { sessionStorage.setItem('wj_next', location.pathname + location.search); } catch {} }
+document.addEventListener('click', e => { if (e.target.closest('[data-next]')) rememberNext(); });
+async function workInteractions(w){
+  const box = $('#wacts'); if (!box) return;
+  let st = { likes: 0, comments: 0, liked: false, saved: false };
+  const load = async () => { const { data } = await sb.rpc('work_stats', { wid: w.id }); if (data && data[0]) st = data[0]; draw(); };
+  const draw = () => {
+    box.innerHTML = `<button type="button" class="act ${st.liked ? 'on' : ''}" id="likeb" aria-pressed="${!!st.liked}" aria-label="${t('like')} (${st.likes})">${svgI('heart')}<span>${st.likes}</span></button>
+      <a class="act" href="#ch" aria-label="${t('comments')} (${st.comments})">${svgI('comment')}<span>${st.comments}</span></a>
+      <button type="button" class="act ${st.saved ? 'on' : ''}" id="saveb" aria-pressed="${!!st.saved}">${svgI('bookmark')}<span>${st.saved ? t('saved2') : t('save2')}</span></button>
+      <button type="button" class="act" id="shareb">${svgI('share')}<span>${t('share')}</span></button>`;
+    $('#ccount').textContent = st.comments ? `(${st.comments})` : '';
+    $('#likeb').onclick = () => { if (!isLoggedIn()) { rememberNext(); return go('/app.html'); } busy($('#likeb'), async () => {
+      const r = st.liked ? await sb.from('work_likes').delete().eq('work_id', w.id).eq('user_id', session.user.id) : await sb.from('work_likes').insert({ work_id: w.id, user_id: session.user.id });
+      if (r.error && r.error.code !== '23505') toast(errMsg(r.error), true); await load(); }); };
+    $('#saveb').onclick = () => { if (!isLoggedIn()) { rememberNext(); return go('/app.html'); } saveDialog(w, st, load); };
+    $('#shareb').onclick = async () => { const url = location.origin + '/app.html?w=' + w.id;
+      try { if (navigator.share) await navigator.share({ title: w.title, url }); else { await navigator.clipboard.writeText(url); toast(t('linkCopied')); } } catch {} };
+  };
+  draw(); load(); loadComments(w, n => { st.comments = n; draw(); });
+  const f = $('#cf2'); if (f) f.onsubmit = e => { e.preventDefault(); const body = $('#cbody').value.trim(); if (!body) return $('#cbody').focus();
+    busy($('#csend'), async () => { const { error } = await sb.from('work_comments').insert({ work_id: w.id, body }); if (error) return toast(errMsg(error), true);
+      $('#cbody').value = ''; await loadComments(w, n => { st.comments = n; draw(); }); }); };
+}
+async function loadComments(w, onCount){
+  const el = $('#clist'); if (!el) return;
+  const { data, error } = await sb.rpc('work_comments_list', { wid: w.id, max_rows: 200 });
+  if (error) return void (el.innerHTML = `<p class="banner bad" role="alert">${esc(errMsg(error))}</p>`);
+  onCount && onCount(data.length);
+  el.innerHTML = data.length ? `<ul class="clist2">${data.map(c => `<li class="cmt" data-c="${esc(c.id)}"><a href="/app.html?u=${encodeURIComponent(c.author_username)}" tabindex="-1" aria-hidden="true">${avatarHtml({ display_name: c.author_display_name, avatar_key: c.author_avatar_key }, 36)}</a>
+      <div class="cb"><a class="cn" href="/app.html?u=${encodeURIComponent(c.author_username)}" dir="auto">${esc(c.author_display_name)}</a> <time>${esc(fmtTime(c.created_at))}</time><p dir="auto">${esc(c.body)}</p>
+      <div class="cacts">${c.can_delete ? `<button type="button" class="link" data-del="${esc(c.id)}">${t('del')}</button>` : ''}${isLoggedIn() && session.user.id !== c.author_id ? `<button type="button" class="link" data-rep="${esc(c.id)}">${t('report')}</button>` : ''}</div></div></li>`).join('')}</ul>`
+    : `<p class="muted">${t('noComments')}</p>`;
+  el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!confirm(t('delCommentQ'))) return; busy(b, async () => {
+    const { error } = await sb.from('work_comments').delete().eq('id', b.dataset.del); if (error) return toast(errMsg(error), true); toast(t('deleted')); loadComments(w, onCount); }); });
+  el.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => { reportForm({ comment_id: b.dataset.rep }); $('#repbox').scrollIntoView({ block: 'center' }); });
+}
+async function saveDialog(w, st, reload){
+  const box = $('#savebox'); box.innerHTML = '<div class="spinner" role="status"></div>';
+  const [{ data: boards }, { data: items }] = await Promise.all([
+    sb.from('boards').select('id,name,is_public').eq('owner_id', session.user.id).order('created_at', { ascending: false }),
+    sb.from('board_items').select('board_id').eq('work_id', w.id)]);
+  const inB = new Set((items || []).map(i => i.board_id));
+  box.innerHTML = `<div class="card" role="dialog" aria-labelledby="sdh"><h2 id="sdh" style="margin-top:0">${t('saveTo')}</h2>
+    <label class="check"><input type="checkbox" id="sv0" ${st.saved ? 'checked' : ''}> ${t('savedItems')}</label>
+    ${(boards || []).map(b => `<label class="check"><input type="checkbox" data-b="${esc(b.id)}" ${inB.has(b.id) ? 'checked' : ''}> <span dir="auto">${esc(b.name)}</span>${b.is_public ? ` <small class="badge">${t('publicBadge')}</small>` : ''}</label>`).join('')}
+    <form id="nbf" class="row" style="margin-top:8px" novalidate><label class="sr" for="nbn">${t('newBoard')}</label><input id="nbn" class="cfilter" maxlength="60" dir="auto" placeholder="${t('newBoard')}" style="margin:0"><button class="btn" type="submit" id="nbb" style="margin:0">${t('create')}</button></form>
+    <button class="btn p" type="button" id="sdone" style="margin-top:12px">${t('done')}</button></div>`;
+  $('#sdone').onclick = () => { box.innerHTML = ''; reload(); };
+  $('#sv0').onchange = async e => { const r = e.target.checked ? await sb.from('bookmarks').insert({ user_id: session.user.id, work_id: w.id }) : await sb.from('bookmarks').delete().eq('user_id', session.user.id).eq('work_id', w.id);
+    if (r.error && r.error.code !== '23505') { toast(errMsg(r.error), true); e.target.checked = !e.target.checked; } };
+  box.querySelectorAll('[data-b]').forEach(cb => cb.onchange = async () => { const r = cb.checked ? await sb.from('board_items').insert({ board_id: cb.dataset.b, work_id: w.id }) : await sb.from('board_items').delete().eq('board_id', cb.dataset.b).eq('work_id', w.id);
+    if (r.error && r.error.code !== '23505') { toast(errMsg(r.error), true); cb.checked = !cb.checked; } });
+  $('#nbf').onsubmit = e => { e.preventDefault(); const name = $('#nbn').value.trim(); if (!name) return $('#nbn').focus();
+    busy($('#nbb'), async () => { const id = crypto.randomUUID(); const { error } = await sb.from('boards').insert({ id, owner_id: session.user.id, name });
+      if (error) return toast(errMsg(error), true); await sb.from('board_items').insert({ board_id: id, work_id: w.id }); saveDialog(w, st, reload); }); };
+}
+// Saved items + boards
+async function vSaved(){
+  renderTabbar('me');
+  view.innerHTML = topBar(t('savedItems'), { fallback: '/app.html?me=1' }) + `<div id="bl"><div class="spinner" role="status"></div></div>`;
+  const [{ data: bm, error }, { data: boards }] = await Promise.all([
+    sb.from('bookmarks').select('work_id,works(id,title,image_path,profiles(display_name))').eq('user_id', session.user.id).order('created_at', { ascending: false }).limit(60),
+    sb.from('boards').select('id,name,is_public,board_items(count)').eq('owner_id', session.user.id).order('created_at', { ascending: false })]);
+  if (error) return void ($('#bl').innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`);
+  const works = (bm || []).map(b => b.works).filter(Boolean);
+  $('#bl').innerHTML = `<h2>${t('boards')}</h2>${(boards || []).length ? `<ul class="clist">${boards.map(b => `<li><a class="crow" href="/app.html?board=${esc(b.id)}"><span class="cmain"><b dir="auto">${esc(b.name)}</b><span class="cprev">${(b.board_items && b.board_items[0] ? b.board_items[0].count : 0)} ${t('works')}${b.is_public ? ' · ' + t('publicBadge') : ''}</span></span></a></li>`).join('')}</ul>` : `<p class="muted">${t('noBoards')}</p>`}
+    <h2>${t('savedWorks')}</h2><div id="sw"></div>`;
+  await gridInto($('#sw'), works, t('noSaved'));
+}
+async function vBoard(id){
+  renderTabbar('me');
+  view.innerHTML = topBar(t('boards'), { fallback: '/app.html?saved=1' }) + '<div id="bv"><div class="spinner" role="status"></div></div>';
+  if (!/^[0-9a-f-]{36}$/.test(id)) return void ($('#bv').innerHTML = `<p class="banner">${t('notFound')}</p>`);
+  const { data: b, error } = await sb.from('boards').select('id,name,is_public,owner_id,board_items(works(id,title,image_path,profiles(display_name)))').eq('id', id).maybeSingle();
+  if (error) return void ($('#bv').innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`);
+  if (!b) return void ($('#bv').innerHTML = `<p class="banner">${t('notFound')}</p>`);
+  const mine = isLoggedIn() && b.owner_id === session.user.id;
+  $('#bv').innerHTML = `<h1 dir="auto">${esc(b.name)}</h1>${mine ? `<form id="bf" novalidate><label class="f">${t('boardName')}<input id="bn" maxlength="60" dir="auto" value="${esc(b.name)}"></label>
+      <label class="check"><input type="checkbox" id="bp" ${b.is_public ? 'checked' : ''}> ${t('boardPublic')}</label>
+      <div class="row"><button class="btn p" id="bs">${t('save')}</button><button class="btn danger" type="button" id="bd">${t('del')}</button></div></form>` : ''}<div id="bw" style="margin-top:16px"></div>`;
+  await gridInto($('#bw'), (b.board_items || []).map(i => i.works).filter(Boolean), t('noSaved'));
+  if (mine) {
+    $('#bf').onsubmit = e => { e.preventDefault(); const name = $('#bn').value.trim(); if (!name) return $('#bn').focus(); busy($('#bs'), async () => {
+      const { error } = await sb.from('boards').update({ name, is_public: $('#bp').checked }).eq('id', b.id); if (error) return toast(errMsg(error), true); toast(t('saved')); }); };
+    $('#bd').onclick = () => { if (!confirm(t('delBoardQ'))) return; busy($('#bd'), async () => { const { error } = await sb.from('boards').delete().eq('id', b.id); if (error) return toast(errMsg(error), true); toast(t('deleted')); go('/app.html?saved=1', true); }); };
+  }
+}
+async function gridInto(el, works, emptyMsg){
+  if (!works.length) return void (el.innerHTML = `<p class="muted">${emptyMsg}</p>`);
+  const urls = await signedUrls(works.map(w => w.image_path).filter(Boolean));
+  el.innerHTML = `<div class="wgrid">${works.map(w => `<a class="wcard" href="/app.html?w=${esc(w.id)}">${w.image_path && urls[w.image_path] ? `<img class="work-img" src="${esc(urls[w.image_path])}" alt="${esc(w.title)}" loading="lazy">` : `<div class="wph" aria-hidden="true">${esc((w.title || '?')[0])}</div>`}<span class="wmeta"><b dir="auto">${esc(w.title)}</b><small dir="auto">${esc((w.profiles && w.profiles.display_name) || '')}</small></span></a>`).join('')}</div>`;
+  protectImages(el);
+}
 
 // ---------- Notifications (server: notifications table filled by triggers; my_notifications RPC) ----------
 async function refreshNotif(){
@@ -877,11 +987,11 @@ async function vNotifications(){
   view.innerHTML = topBar(t('notifications'), { fallback: '/app.html' }) + '<div id="nl"><div class="spinner" role="status"></div></div>';
   const { data, error } = await sb.rpc('my_notifications', { max_rows: 50 });
   if (error) return void ($('#nl').innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div><a class="btn" href="/app.html?notifications=1" style="margin-top:10px;text-decoration:none">${t('retry')}</a>`);
-  if (!data.length) return void ($('#nl').innerHTML = `<div class="empty"><p class="muted">${t('noNotif')}</p><a class="btn p" href="/app.html?explore=1" style="text-decoration:none;margin-top:12px">${t('explore')}</a></div>`);
+  if (!data.length) return void ($('#nl').innerHTML = `<div class="empty"><p class="muted">${t('noNotif2')}</p><a class="btn p" href="/app.html?explore=1" style="text-decoration:none;margin-top:12px">${t('explore')}</a></div>`);
   $('#nl').innerHTML = `<ul class="clist">${data.map(n => `<li class="nrow ${n.read_at ? '' : 'new'}">
       <a href="/app.html?u=${encodeURIComponent(n.actor_username)}" aria-hidden="true" tabindex="-1">${avatarHtml({ display_name: n.actor_display_name, avatar_key: n.actor_avatar_key }, 44)}</a>
-      <span class="ntext"><a href="/app.html?u=${encodeURIComponent(n.actor_username)}" dir="auto">${esc(n.actor_display_name)}</a> ${t('followedYou')}<time>${esc(fmtTime(n.created_at))}</time></span>
-      ${n.i_follow_back ? '' : `<button class="btn p" type="button" data-fb="${esc(n.actor_id)}">${t('followBack')}</button>`}</li>`).join('')}</ul>`;
+      <span class="ntext"><a href="/app.html?u=${encodeURIComponent(n.actor_username)}" dir="auto">${esc(n.actor_display_name)}</a> ${n.kind === 'follow' ? t('followedYou') : `${t(n.kind === 'like' ? 'likedYour' : 'commentedOn')} <a href="/app.html?w=${esc(n.work_id)}${n.kind === 'comment' ? '#ch' : ''}" dir="auto">${esc(n.work_title || '')}</a>`}<time>${esc(fmtTime(n.created_at))}</time></span>
+      ${n.kind !== 'follow' || n.i_follow_back ? '' : `<button class="btn p" type="button" data-fb="${esc(n.actor_id)}">${t('followBack')}</button>`}</li>`).join('')}</ul>`;
   $('#nl').querySelectorAll('[data-fb]').forEach(b => b.onclick = () => busy(b, async () => {
     const { error } = await sb.from('user_follows').insert({ follower_id: session.user.id, followee_id: b.dataset.fb });
     if (error && error.code !== '23505') return toast(errMsg(error), true);
@@ -901,6 +1011,7 @@ async function route(){
   if (u) return vPublic(u);
   stopLive && stopLive();
   if (qs.get('w')) return vWork(qs.get('w'));
+  if (qs.get('board')) return vBoard(qs.get('board'));
   $('#outBtn').hidden = true;
   if (recovering) return vNewPassword();
   if (!session) { renderTabbar(''); return qs.get('signup') ? vSignup() : vLogin(); }
@@ -908,10 +1019,12 @@ async function route(){
   if (!me.age_confirmed_at) return vOnboarding();
   if (!me.terms_accepted_at) return vTerms();
   watchInbox();
+  if (consumeNext()) return;
   if (qs.get('new')) return vNew();
   if (qs.get('edit')) return vEditWork(qs.get('edit'));
   if (qs.get('settings')) return vSettings();
   if (qs.get('notifications')) return vNotifications();
+  if (qs.get('saved')) return vSaved();
   if (qs.get('admin')) return vAdmin();
   if (qs.get('explore')) return vExplore();
   if (qs.get('messages')) return vInbox();

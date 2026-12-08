@@ -219,6 +219,19 @@ a.btn.p,#view a.btn.p{color:#fff}
 .btn.danger:not(:disabled){box-shadow:var(--sh-sm)}
 html[dir=rtl] .btn.danger:not(:disabled){box-shadow:-2px 2px 0 var(--danger)}
 html[dir=ltr] .btn.danger:not(:disabled){box-shadow:2px 2px 0 var(--danger)}
+/* work interactions */
+.wacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.act{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:var(--bd);border-radius:999px;background:#fff;color:var(--t);font:inherit;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none!important;box-shadow:var(--sh-sm)}
+.act svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.act.on{background:var(--tint);color:var(--wine)!important}.act.on svg{fill:currentColor}
+#view a.act{color:var(--t)}
+.comments{margin-top:24px;border-top:1.5px solid var(--ink);padding-top:8px}
+.clist2{list-style:none;padding:0;margin:0}
+.cmt{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--l)}.cmt .av{border-radius:50%}
+.cb{flex:1;min-width:0}.cb .cn{font-weight:600;color:var(--t)!important;text-decoration:none}.cb time{font-size:12px;color:var(--m)}.cb p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cacts{display:flex;gap:6px}.cacts .link{min-height:44px;font-size:13px}
+.cform{display:flex;gap:8px;align-items:flex-end;margin-top:12px}.cform textarea{flex:1;border:1.5px solid #C9CFD8;border-radius:16px;padding:10px 12px;font:inherit;min-height:48px;resize:vertical}
+.cform textarea:focus{outline:none;border-color:var(--ink);box-shadow:var(--sh-sm)}.cform .btn{width:auto;margin:0}
 </style>
 </head>
 <body>
