@@ -63,3 +63,6 @@ Source: `packages/design-tokens/src/typography.ts`. Only two UI families are all
 ## Forbidden
 
 Gradients, glassmorphism, neon, heavy shadows, paper textures, pastel or rainbow palettes, multicoloured category cards, decorative illustrations, SaaS-dashboard KPI walls.
+
+## WAHAJ Bold (2026-12-09)
+Neo-brutalist structure in the WAHAJ palette: 2px navy (#001D3E) borders, hard offset shadows (`shadow.hard`, mirrored in RTL), pill segmented tabs, bordered stat boxes (burgundy tint / gold tint / white), cream page background. See DECISION_LOG 2026-12-09.

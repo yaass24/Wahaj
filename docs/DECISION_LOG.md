@@ -24,3 +24,9 @@
 - Owner request: first page shows posts, not a marketing/login page. `/` is now a masonry feed of real public works (images + text works), infinite scroll (24 per page), loading/empty/error states, ar/en.
 - Removed generated sample artworks with invented creator names (store rule: no fake content). Empty feed invites the first post.
 - Header: logo, Log in (visible on mobile), Join, language icon at the end; signed-in users see ＋ Add work and their avatar.
+
+## 2026-12-09 — Visual identity: "WAHAJ Bold" (owner-approved change)
+- Owner shared neo-brutalist references and asked to apply the style "with our colours". Supersedes parts of the 2026-12-08 identity: **heavy shadows and coloured cards are now allowed** in this specific form.
+- Structure: 2px #171717 borders, hard offset shadow (3px, mirrored in RTL), pill segmented tabs, bordered stat boxes, press-down button feedback.
+- Palette: burgundy #6B0F2B primary + **navy #001D3E (the logo's navy) for text, borders and shadows** — owner: "وهج عنابي وكحلي". Lifts the earlier no-navy rule; new light tints derived from it — burgundy tint #F4E7EC, gold tint #FFF1CC, page cream #FCF8F5. No cobalt/orange/sage/navy, no gradients.
+- Fixed: toasts were hidden behind the bottom tab bar.

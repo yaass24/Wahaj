@@ -13,7 +13,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/config.js"></script>
 <style>
-:root{--b:#6B0F2B;--g:#F7F7F7;--l:#E5E5E5;--t:#171717;--m:#737373;--tint:rgba(107,15,43,.08);--danger:#B42318;--success:#067647}
+:root{--b:#6B0F2B;--g:#F7F7F7;--l:#E5E5E5;--t:#001D3E;--m:#737373;--tint:rgba(107,15,43,.08);--danger:#B42318;--success:#067647}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 body{font-family:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif;color:var(--t);background:var(--g);min-height:100vh;line-height:1.6}
@@ -137,6 +137,57 @@ html[dir=rtl] .sendb svg{transform:scaleX(-1)}
   .shell>header{order:0}.shell>.tabbar{order:1}.shell>main{order:2}
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body.has-tabs .toast{bottom:calc(76px + env(safe-area-inset-bottom))}.toast{z-index:30}
+@media(min-width:900px){body.has-tabs .toast{bottom:20px}}
+/* ===== WAHAJ Bold theme (2026-12-09): playful neo-brutalist structure, WAHAJ palette only ===== */
+:root{--ink:#001D3E;--bd:2px solid var(--ink);--sh:3px 3px 0 var(--ink);--sh-sm:2px 2px 0 var(--ink);--tint:#F4E7EC;--goldt:#FFF1CC;--cream:#FCF8F5}
+html[dir=rtl]{--sh:-3px 3px 0 var(--ink);--sh-sm:-2px 2px 0 var(--ink)}
+body{background:var(--cream)}
+.shell{background:#fff}
+@media(min-width:700px){.shell{border:var(--bd);box-shadow:var(--sh);border-radius:28px;overflow:clip}}
+header{border-bottom:var(--bd)}
+.langb,.tbtn{border:var(--bd);box-shadow:var(--sh-sm)}
+.btn{border:var(--bd);box-shadow:var(--sh);border-radius:14px;font-weight:600;transition:transform .08s,box-shadow .08s}
+.btn:active:not(:disabled),.langb:active,.chip:active{transform:translate(2px,2px);box-shadow:none}
+html[dir=rtl] .btn:active:not(:disabled){transform:translate(-2px,2px)}
+.btn.p{border-color:var(--ink)}
+.btn:disabled{box-shadow:none}
+label.f input,label.f textarea,label.f select,.searchbox input,.cfilter,.composer textarea{border:var(--bd);background:#fff}
+label.f input:focus,label.f textarea:focus,label.f select:focus,.searchbox input:focus,.cfilter:focus,.composer textarea:focus{box-shadow:var(--sh-sm);outline:none;border-color:var(--b)}
+.card{border:var(--bd);box-shadow:var(--sh);border-radius:18px;background:#fff}
+.seg label{border:var(--bd)}.seg label:has(input:checked){background:var(--tint);box-shadow:var(--sh-sm)}
+.chip{border:var(--bd);background:#fff}.chip.v{background:var(--tint);color:var(--b)}
+a.chip{text-decoration:none;color:var(--t)!important;box-shadow:var(--sh-sm)}
+.banner{border:var(--bd);background:var(--goldt);color:var(--t)}.banner.bad{background:#FEF3F2;color:var(--danger);border-color:var(--danger)}
+.toast{border:var(--bd);box-shadow:var(--sh)}
+.av{border:var(--bd)}
+/* profile */
+.stats{border:0;gap:10px;padding:0}
+.stats>div{border:var(--bd)!important;border-radius:14px;padding:10px 4px;box-shadow:var(--sh-sm);background:#fff}
+.stats>div:nth-child(1){background:var(--tint)}.stats>div:nth-child(2){background:var(--goldt)}
+/* segmented tabs */
+.ptabs,.navbar{border:var(--bd);border-radius:999px;padding:4px;gap:4px;background:#fff}
+.ptab,.navi{flex:1;justify-content:center;border:2px solid transparent;border-radius:999px;margin:0;min-height:40px}
+.ptab.on,.navi.on{background:var(--tint);color:var(--b);border-color:var(--ink);box-shadow:var(--sh-sm)}
+/* works */
+.wcard .work-img,.wph{border:var(--bd);border-radius:16px;box-shadow:var(--sh)}
+.wcard{margin-bottom:16px}.wcard:hover .work-img{transform:translateY(-2px)}
+/* lists */
+.prow,.crow{border:var(--bd);border-radius:16px;margin-bottom:10px;padding:10px 12px;box-shadow:var(--sh-sm);background:#fff}
+.crow.unread{background:var(--tint)}
+/* messages */
+.msg{border:var(--bd);border-radius:18px}.msg.me{border-color:var(--ink)}
+.composer{border-top:var(--bd)}
+.sendb{border:var(--bd)}
+/* bottom bar */
+.tabbar{border-top:var(--bd)}
+.tab.on svg{background:var(--tint);border:2px solid var(--ink);border-radius:12px;width:44px;height:32px;padding:3px 9px;box-sizing:border-box;box-shadow:var(--sh-sm)}
+.tab-new svg{border:2px solid var(--ink);box-shadow:var(--sh-sm)}
+.tab-new.on svg{background:var(--b);color:#fff}
+.badge-n{border:2px solid #fff;background:var(--b)}
+.iconb{border:2px solid transparent}.iconb:hover{border-color:var(--ink);background:#fff}
+@media(min-width:900px){.tabbar{border-bottom:var(--bd);border-top:0}}
+@media(prefers-reduced-motion:reduce){.btn,.wcard .work-img{transition:none}}
 </style>
 </head>
 <body>
