@@ -10,5 +10,5 @@ window.WAHAJ_CONFIG = {
   // Google OAuth Web client ID (public). Enables Google's own button so the consent screen shows "Wahaj".
   googleClientId: '372507261435-dhuup87tpqtm8vtlgn7jlchnpltvrmha.apps.googleusercontent.com',
   // Turn on ONLY after adding https://wahaj.platformy.workers.dev to the client's Authorized JavaScript origins.
-  useGoogleButton: true
+  useGoogleButton: false
 };
