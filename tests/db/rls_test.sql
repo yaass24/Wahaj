@@ -419,6 +419,29 @@ select pg_temp.check((select detail from my_notifications() where kind = 'applic
 update applications set status = 'withdrawn' where id = 'a3000000-0000-0000-0000-000000000001';
 reset role;
 
+
+-- ===== Admin portal (0016) =====
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+select pg_temp.check((select count(*) from admin_search_users('')) = 0, 'non-admin user search returns nothing');
+select pg_temp.expect_fail($$select admin_set_role('d2000000-0000-0000-0000-000000000002', 'super_admin')$$, 'user cannot grant self admin');
+select pg_temp.check((select count(*) from admin_audit_log()) = 0, 'non-admin cannot read audit log');
+reset role;
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select pg_temp.check((select count(*) from admin_search_users('fan_i')) = 1, 'admin finds user by username');
+select pg_temp.expect_fail($$select admin_set_role('44444444-4444-4444-4444-444444444444', null)$$, 'admin cannot change own roles');
+select admin_set_role('d3000000-0000-0000-0000-000000000003', 'moderator');
+select pg_temp.check((select count(*) from admin_audit_log() where action = 'grant_role') = 1, 'role grant audited');
+reset role;
+select pg_temp.as_user('d3000000-0000-0000-0000-000000000003');
+select pg_temp.check(has_admin_permission('moderation.manage') and not has_admin_permission('admins.manage'), 'moderator role gets least privilege');
+select pg_temp.expect_fail($$select admin_set_role('d2000000-0000-0000-0000-000000000002', 'super_admin')$$, 'moderator cannot escalate others');
+reset role;
+update profiles set status = 'suspended' where id = 'd3000000-0000-0000-0000-000000000003';
+select pg_temp.as_user('d3000000-0000-0000-0000-000000000003');
+select pg_temp.check(not has_admin_permission('moderation.manage'), 'suspended admin loses access');
+reset role;
+update profiles set status = 'active' where id = 'd3000000-0000-0000-0000-000000000003';
+
 -- ===== Terms, blocked list, account deletion (0008) =====
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');
