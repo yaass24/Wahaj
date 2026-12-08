@@ -641,7 +641,7 @@ function renderTabbar(active){
 function navBar(active){ renderTabbar(active || ''); return ''; }
 
 // Top bar with a real Back: returns to the previous in-app screen, or a safe fallback.
-function backRow(fallback){ return `<div class="topbar"><button class="iconb backb" type="button" data-back="${esc(fallback)}" aria-label="${t('back')}">${svgI('back')}</button></div>`; }
+function backRow(fallback){ return `<div class="topbar"><button class="iconb backb" type="button" data-back="${esc(fallback)}" aria-label="${t('back')}">${svgI('back')}<span aria-hidden="true">${t('back')}</span></button></div>`; }
 function topBar(title, { back = true, fallback = '/app.html', action = '' } = {}){
   return `<div class="topbar">${back ? `<button class="iconb backb" type="button" data-back="${esc(fallback)}" aria-label="${t('back')}">${svgI('back')}</button>` : '<span class="iconb-ph"></span>'}
     <h1 class="tb-title" dir="auto">${esc(title)}</h1>${action || '<span class="iconb-ph"></span>'}</div>`;
