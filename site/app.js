@@ -1,6 +1,6 @@
 const I18N = {
   ar: {lang:'English', logout:'خروج', loading:'جارٍ التحميل…',
-    welcome:'أهلًا بك!', welcomeSub:'سجّل دخولك أو أنشئ حسابًا', emailOrUser:'البريد الإلكتروني أو اسم المستخدم', e_ident:'أدخل بريدًا صحيحًا أو اسم مستخدم.', email:'البريد الإلكتروني', password:'كلمة المرور', login:'تسجيل الدخول',
+    welcome:'أهلًا بك!', welcomeSub:'سجّل دخولك أو أنشئ حسابًا', emailOrUser:'البريد الإلكتروني أو اسم المستخدم', e_userlogin_off:'الدخول باسم المستخدم غير متاح حاليًا. استخدم بريدك الإلكتروني.', e_ident:'أدخل بريدًا صحيحًا أو اسم مستخدم.', email:'البريد الإلكتروني', password:'كلمة المرور', login:'تسجيل الدخول',
     google:'المتابعة مع Google', or:'أو', noAccount:'ليس لديك حساب؟', createAccount:'إنشاء حساب', haveAccount:'لديك حساب؟', forgot:'نسيت كلمة المرور؟',
     signupTitle:'انضم إلى وهج', signupSub:'اعرض مهاراتك وأعمالك الأصلية', displayName:'الاسم', username:'اسم المستخدم', usernameHint:'أحرف إنجليزية صغيرة وأرقام و _ (3–30)',
     pwHint:'8 أحرف على الأقل', accountType:'نوع الحساب', individual:'فرد', company:'شركة', age:'أؤكد أن عمري 18 سنة أو أكثر', ageReq:'يجب تأكيد العمر للمتابعة',
@@ -19,9 +19,11 @@ const I18N = {
     own:'أقر بأن هذا العمل من إنتاجي الأصلي أو أملك حق نشره', ownReq:'يجب الإقرار بملكية العمل', publish:'نشر', published:'تم النشر', uploading:'جارٍ رفع الصورة…', imgReq:'اختر صورة للعمل', imgBad:'تعذّر قراءة الصورة. جرّب صورة أخرى.',
     del:'حذف', delConfirm:'حذف هذا العمل نهائيًا؟ لا يمكن التراجع.', deleted:'تم الحذف', by:'بواسطة', privateBadge:'خاص', report:'إبلاغ', block:'حظر', unblock:'إلغاء الحظر',
     blockConfirm:'حظر هذا المستخدم؟ لن يرى أحدكما ملف الآخر أو أعماله.', blocked:'تم الحظر', reportTitle:'الإبلاغ عن محتوى', reason:'السبب', details:'تفاصيل', send2:'إرسال البلاغ', reported:'وصلنا بلاغك وسيراجعه فريق الإشراف.', e_dup_report:'سبق أن أبلغت عن هذا، والبلاغ قيد المراجعة.', e_quota:'وصلت للحد اليومي. حاول غدًا.',
-    r_sexual_content:'محتوى جنسي', r_harassment:'تحرش أو إساءة', r_threats:'تهديد', r_impersonation:'انتحال شخصية', r_spam:'إزعاج أو سبام', r_fraud:'احتيال', r_copyright:'انتهاك حقوق ملكية', r_illegal_content:'محتوى غير قانوني', r_privacy_violation:'انتهاك خصوصية', r_exploitative_content:'استغلال', r_other:'أخرى', protectNote:'لا يتوفر تنزيل للأعمال الأصلية.'},
+    r_sexual_content:'محتوى جنسي', r_harassment:'تحرش أو إساءة', r_threats:'تهديد', r_impersonation:'انتحال شخصية', r_spam:'إزعاج أو سبام', r_fraud:'احتيال', r_copyright:'انتهاك حقوق ملكية', r_illegal_content:'محتوى غير قانوني', r_privacy_violation:'انتهاك خصوصية', r_exploitative_content:'استغلال', r_other:'أخرى', protectNote:'لا يتوفر تنزيل للأعمال الأصلية.', settings:'الإعدادات', terms:'أوافق على <a href="/terms.html" target="_blank" rel="noopener">شروط الاستخدام</a> و<a href="/privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>', termsReq:'يجب الموافقة على الشروط وسياسة الخصوصية', termsTitle:'تحديث الشروط', termsSub:'قبل المتابعة، راجع شروط الاستخدام وسياسة الخصوصية ووافق عليها.', agree:'موافق ومتابعة',
+    edit2:'تعديل', editWork:'تعديل العمل', blockedList:'الحسابات المحظورة', noBlocked:'لم تحظر أي حساب.', unblocked:'تم إلغاء الحظر', account:'الحساب', deleteAccount:'حذف الحساب',
+    deleteInfo:'يحذف حسابك وملفك ومهاراتك وأعمالك وصورها وبلاغاتك نهائيًا. لا يمكن التراجع.', reauthPw:'أدخل كلمة المرور للتأكيد', reauthGoogle:'تأكيد هويتي عبر Google', typeDelete:'اكتب DELETE للتأكيد', deleteNow:'حذف حسابي نهائيًا', deletingFiles:'جارٍ حذف الملفات…', accountDeleted:'تم حذف حسابك. نتمنى أن نراك مجددًا.', e_reauth:'لأمان حسابك، أكّد هويتك ثم حاول خلال 15 دقيقة.', removeSkillQ:'إزالة هذه المهارة من ملفك؟', unsaved:'لديك تغييرات غير محفوظة. هل تريد المغادرة؟'},
   en: {lang:'العربية', logout:'Log out', loading:'Loading…',
-    welcome:'Welcome!', welcomeSub:'Log in or create an account', emailOrUser:'Email or username', e_ident:'Enter a valid email or username.', email:'Email', password:'Password', login:'Log in',
+    welcome:'Welcome!', welcomeSub:'Log in or create an account', emailOrUser:'Email or username', e_userlogin_off:'Username login is not available yet. Please use your email.', e_ident:'Enter a valid email or username.', email:'Email', password:'Password', login:'Log in',
     google:'Continue with Google', or:'or', noAccount:'No account?', createAccount:'Create account', haveAccount:'Have an account?', forgot:'Forgot password?',
     signupTitle:'Join WAHAJ', signupSub:'Show your skills and original work', displayName:'Name', username:'Username', usernameHint:'Lowercase letters, numbers and _ (3–30)',
     pwHint:'At least 8 characters', accountType:'Account type', individual:'Individual', company:'Company', age:'I confirm I am 18 or older', ageReq:'Age confirmation is required',
@@ -40,7 +42,9 @@ const I18N = {
     own:'I confirm this is my original work or I have the right to publish it', ownReq:'Ownership confirmation is required', publish:'Publish', published:'Published', uploading:'Uploading image…', imgReq:'Choose an image', imgBad:'Could not read the image. Try another one.',
     del:'Delete', delConfirm:'Delete this work permanently? This cannot be undone.', deleted:'Deleted', by:'by', privateBadge:'Private', report:'Report', block:'Block', unblock:'Unblock',
     blockConfirm:'Block this user? Neither of you will see the other\'s profile or works.', blocked:'Blocked', reportTitle:'Report content', reason:'Reason', details:'Details', send2:'Send report', reported:'Report received. Our moderation team will review it.', e_dup_report:'You already reported this; it is under review.', e_quota:'Daily limit reached. Try again tomorrow.',
-    r_sexual_content:'Sexual content', r_harassment:'Harassment or abuse', r_threats:'Threats', r_impersonation:'Impersonation', r_spam:'Spam', r_fraud:'Fraud', r_copyright:'Copyright infringement', r_illegal_content:'Illegal content', r_privacy_violation:'Privacy violation', r_exploitative_content:'Exploitation', r_other:'Other', protectNote:'Original works cannot be downloaded.'}
+    r_sexual_content:'Sexual content', r_harassment:'Harassment or abuse', r_threats:'Threats', r_impersonation:'Impersonation', r_spam:'Spam', r_fraud:'Fraud', r_copyright:'Copyright infringement', r_illegal_content:'Illegal content', r_privacy_violation:'Privacy violation', r_exploitative_content:'Exploitation', r_other:'Other', protectNote:'Original works cannot be downloaded.', settings:'Settings', terms:'I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms of Use</a> and <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>', termsReq:'You must accept the Terms and Privacy Policy', termsTitle:'Terms update', termsSub:'Before continuing, please review and accept the Terms of Use and Privacy Policy.', agree:'Agree and continue',
+    edit2:'Edit', editWork:'Edit work', blockedList:'Blocked accounts', noBlocked:'You have not blocked anyone.', unblocked:'Unblocked', account:'Account', deleteAccount:'Delete account',
+    deleteInfo:'Permanently deletes your account, profile, skills, works and their images, and your reports. This cannot be undone.', reauthPw:'Enter your password to confirm', reauthGoogle:'Confirm my identity with Google', typeDelete:'Type DELETE to confirm', deleteNow:'Permanently delete my account', deletingFiles:'Deleting files…', accountDeleted:'Your account has been deleted.', e_reauth:'For your security, confirm your identity and try again within 15 minutes.', removeSkillQ:'Remove this skill from your profile?', unsaved:'You have unsaved changes. Leave anyway?'}
 };
 let L = localStorage.getItem('wj_lang') || 'ar';
 const t = k => I18N[L][k] ?? k;
@@ -48,6 +52,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const view = $('#view');
 const USERNAME_RE = /^[a-z0-9_]{3,30}$/;
+const TERMS_VERSION = '2026-12-08';
+
 
 function applyLang(){ document.documentElement.lang = L; document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr'; $('#langBtn').textContent = t('lang'); $('#outBtn').textContent = t('logout'); }
 function toast(msg, bad){ document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast' + (bad ? ' bad' : ''); d.setAttribute('role', bad ? 'alert' : 'status'); d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
@@ -58,6 +64,7 @@ function errMsg(e){
   if (m.includes('email not confirmed')) return t('e_email_unconfirmed');
   if (m.includes('profiles_username_key') || (e && e.code === '23505' && m.includes('username'))) return t('e_taken');
   if (m.includes('user_skills_active_uniq')) return t('e_dup_skill');
+  if (m.includes('reauthentication required')) return t('e_reauth');
   if (m.includes('captcha')) return t('e_captcha');
   if (m.includes('reports_once_per_target')) return t('e_dup_report');
   if (m.includes('limit reached')) return t('e_quota');
@@ -117,12 +124,14 @@ async function loadMe(){
     priv = { data: old.data ? [old.data] : [], error: old.error };
   }
   if (priv.error) throw priv.error;
-  me = { ...data, ...((priv.data && priv.data[0]) || {}) };
+  const pd = (priv.data && priv.data[0]) || {};
+  if (!('terms_accepted_at' in pd)) pd.terms_accepted_at = 'legacy-db'; // database not yet patched with 0008
+  me = { ...data, ...pd };
 }
 
 
 // ---------- Google Identity Services button (consent shows the app name, not the Supabase domain) ----------
-const gClientId = (cfg.googleClientId || '').trim();
+const gClientId = cfg.useGoogleButton ? (cfg.googleClientId || '').trim() : '';
 let gisLib = null;
 function loadGis(){
   if (gisLib) return gisLib;
@@ -175,6 +184,8 @@ function vLogin(note){
       else {
         // username login runs server-side (Edge Function) so the email is never exposed to the browser
         const r = await sb.functions.invoke('login-username', { body: { username: ident.toLowerCase(), password: pw.value, captchaToken: captcha } });
+        const status = r.error && r.error.context && r.error.context.status;
+        if (status === 404) { resetCaptcha(); return toast(t('e_userlogin_off'), true); } // function not deployed yet
         const body = r.data || (r.error && r.error.context && typeof r.error.context.json === 'function' ? await r.error.context.json().catch(() => null) : null);
         if (body && body.access_token) ({ error } = await sb.auth.setSession({ access_token: body.access_token, refresh_token: body.refresh_token }));
         else error = { message: (body && body.error) || (r.error && r.error.message) || 'Invalid login credentials' };
@@ -197,6 +208,7 @@ function vSignup(){
     <label class="f">${t('email')}<input id="email" type="email" dir="ltr" autocomplete="email" required></label>
     <label class="f">${t('password')}<input id="pw" type="password" dir="ltr" autocomplete="new-password" minlength="8" required><span class="hint">${t('pwHint')}</span></label>
     <label class="check"><input type="checkbox" id="age"><span>${t('age')}</span></label>
+    <label class="check"><input type="checkbox" id="terms"><span>${t('terms')}</span></label>
     <button class="btn p" id="go">${t('createAccount')}</button>
   </form>
   <p class="center">${t('haveAccount')} <button class="link" id="toLogin" type="button">${t('login')}</button></p>`;
@@ -210,11 +222,12 @@ function vSignup(){
     ok = fieldError(em, /\S+@\S+\.\S+/.test(em.value) ? '' : t('e_email')) && ok;
     ok = fieldError(pw, pw.value.length >= 8 ? '' : t('e_pw')) && ok;
     if (!age.checked){ toast(t('ageReq'), true); age.focus(); ok = false; }
+    else if (!$('#terms').checked){ toast(t('termsReq'), true); $('#terms').focus(); ok = false; }
     if (!ok) return;
     const captcha = captchaToken(); if (captcha === null) return;
     busy($('#go'), async () => {
       const { error } = await sb.auth.signUp({ email: em.value.trim(), password: pw.value, options: { captchaToken: captcha, emailRedirectTo: location.origin + '/app.html',
-        data: { age_confirmed: true, account_type: document.querySelector('[name=acct]:checked').value, username: un.value, display_name: dn.value.trim(), locale: L } } });
+        data: { age_confirmed: true, account_type: document.querySelector('[name=acct]:checked').value, username: un.value, display_name: dn.value.trim(), locale: L, terms_version: TERMS_VERSION } } });
       if (error) { resetCaptcha(); return toast(errMsg(error), true); }
       vLogin(t('checkEmail'));
     });
@@ -248,16 +261,18 @@ function vOnboarding(){
     <label class="f">${t('displayName')}<input id="dn" maxlength="80" value="${esc(me.display_name)}"></label>
     <label class="f">${t('username')}<input id="un" dir="ltr" maxlength="30" value="${esc(suggested)}"><span class="hint">${t('usernameHint')}</span></label>
     <label class="check"><input type="checkbox" id="age"><span>${t('age')}</span></label>
+    <label class="check"><input type="checkbox" id="terms"><span>${t('terms')}</span></label>
     <button class="btn p" id="go">${t('continue')}</button></form>`;
   $('#un').oninput = e => { e.target.value = e.target.value.toLowerCase(); };
   $('#f').onsubmit = e => { e.preventDefault(); const dn = $('#dn'), un = $('#un');
     let ok = fieldError(dn, dn.value.trim() ? '' : t('e_required')); ok = fieldError(un, USERNAME_RE.test(un.value) ? '' : t('e_username')) && ok;
     if (!$('#age').checked){ toast(t('ageReq'), true); ok = false; }
+    else if (!$('#terms').checked){ toast(t('termsReq'), true); ok = false; }
     if (!ok) return;
     busy($('#go'), async () => {
       const upd = await sb.from('profiles').update({ display_name: dn.value.trim(), username: un.value }).eq('id', me.id);
       if (upd.error) return toast(errMsg(upd.error), true);
-      const { error } = await sb.rpc('confirm_age_and_account_type', { is_adult: true, acct: document.querySelector('[name=acct]:checked').value });
+      const { error } = await sb.rpc('confirm_age_and_account_type', { is_adult: true, acct: document.querySelector('[name=acct]:checked').value, terms: TERMS_VERSION });
       if (error) return toast(errMsg(error), true);
       await loadMe(); history.replaceState(null, '', '/app.html'); vHome();
     });
@@ -298,7 +313,7 @@ async function vMe(){
   $('#sk').innerHTML = '<option value="">…</option>' + (skillCatalog || []).slice().sort((a, b) => skillName(a).localeCompare(skillName(b), L)).map(s => `<option value="${s.id}">${esc(skillName(s))}</option>`).join('');
   $('#addf').onsubmit = e => { e.preventDefault(); const sk = $('#sk'); if (!fieldError(sk, sk.value ? '' : t('e_required'))) return;
     busy($('#addb'), async () => { const { error } = await sb.from('user_skills').insert({ user_id: me.id, skill_id: sk.value, level: $('#lv').value }); if (error) return toast(errMsg(error), true); toast(t('saved')); vMe(); }); };
-  view.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => busy(b, async () => {
+  view.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => confirm(t('removeSkillQ')) && busy(b, async () => {
     const { error } = await sb.from('user_skills').update({ archived_at: new Date().toISOString() }).eq('id', b.dataset.rm); // soft archive keeps verification history
     if (error) return toast(errMsg(error), true); vMe(); }));
 }
@@ -349,11 +364,11 @@ function googleSvg(){ return '<svg width="20" height="20" viewBox="0 0 48 48" ar
 
 // ---------- Works, feed, reporting, blocking ----------
 const PAGE = 24;
-const isLoggedIn = () => !!(session && me && me.age_confirmed_at);
+const isLoggedIn = () => !!(session && me && me.age_confirmed_at && me.terms_accepted_at);
 function navBar(active){
   if (!isLoggedIn()) return '';
   const item = (k, href, label) => `<a class="navi ${active === k ? 'on' : ''}" href="${href}" ${active === k ? 'aria-current="page"' : ''}>${label}</a>`;
-  return `<nav class="navbar" aria-label="app"><a class="navi" href="/">${t('explore')}</a>${item('home', '/app.html', t('home'))}${me.account_type === 'individual' ? item('new', '/app.html?new=1', t('newWork')) : ''}${item('me', '/app.html?me=1', t('myProfile'))}</nav>`;
+  return `<nav class="navbar" aria-label="app"><a class="navi" href="/">${t('explore')}</a>${item('home', '/app.html', t('home'))}${me.account_type === 'individual' ? item('new', '/app.html?new=1', t('newWork')) : ''}${item('me', '/app.html?me=1', t('myProfile'))}${item('settings', '/app.html?settings=1', t('settings'))}</nav>`;
 }
 async function signedUrls(paths){
   const list = paths.filter(Boolean); if (!list.length) return {};
@@ -426,7 +441,7 @@ async function vNew(){
     <label class="f">${t('visibility')}<select id="vi"><option value="public">${t('vPublic')}</option><option value="private">${t('vPrivate')}</option></select></label>
     <label class="check"><input type="checkbox" id="own"><span>${t('own')}</span></label>
     <button class="btn p" id="go">${t('publish')}</button></form>`;
-  let processed = null;
+  let processed = null; trackDirty($('#f'));
   $('#img').onchange = async e => { const f = e.target.files[0]; processed = null; $('#prev').hidden = true; if (!f) return;
     try { processed = await processImage(f); $('#prev').src = URL.createObjectURL(processed.blob); $('#prev').hidden = false; fieldError($('#img'), ''); }
     catch { fieldError($('#img'), t('imgBad')); } };
@@ -441,7 +456,7 @@ async function vNew(){
       if (up.error) return toast(errMsg(up.error), true);
       const { error } = await sb.from('works').insert({ id, owner_id: me.id, title: ti.value.trim(), description: $('#de').value.trim() || null, category_id: $('#ca').value || null, visibility: $('#vi').value, image_path: path });
       if (error) { await sb.storage.from('works').remove([path]); return toast(errMsg(error), true); } // no orphaned files
-      toast(t('published')); history.pushState(null, '', '/app.html?w=' + id); vWork(id);
+      dirty = false; toast(t('published')); history.pushState(null, '', '/app.html?w=' + id); vWork(id);
     });
   };
 }
@@ -459,7 +474,7 @@ async function vWork(id){
     <p class="muted">${t('by')} <a href="/app.html?u=${encodeURIComponent(owner.username || '')}">${esc(owner.display_name || '')}</a> · ${esc(date)}</p>
     ${w.description ? `<p style="margin-top:12px;white-space:pre-wrap" dir="auto">${esc(w.description)}</p>` : ''}
     <p class="muted" style="font-size:12px;margin-top:12px">${t('protectNote')}</p>
-    <div class="row" style="margin-top:16px">${mine ? `<button class="btn" id="delw">${t('del')}</button>` : (isLoggedIn() ? `<button class="btn" id="repw">${t('report')}</button><button class="btn" id="blku">${t('block')}</button>` : '')}</div>
+    <div class="row" style="margin-top:16px">${mine ? `<a class="btn" href="/app.html?edit=${esc(w.id)}" style="text-decoration:none">${t('edit2')}</a><button class="btn" id="delw">${t('del')}</button>` : (isLoggedIn() ? `<button class="btn" id="repw">${t('report')}</button><button class="btn" id="blku">${t('block')}</button>` : '')}</div>
     <div id="repbox"></div>`;
   protectImages(view);
   if (mine) $('#delw').onclick = () => { if (!confirm(t('delConfirm'))) return; busy($('#delw'), async () => {
@@ -488,6 +503,85 @@ async function blockUser(userId){
   toast(t('blocked')); history.pushState(null, '', '/app.html'); vHome();
 }
 
+
+// ---------- Terms re-acceptance, settings, account deletion, edit work ----------
+function vTerms(){
+  view.innerHTML = `<h1>${t('termsTitle')}</h1><p class="sub">${t('termsSub')}</p><form id="f" novalidate>
+    <label class="check"><input type="checkbox" id="terms"><span>${t('terms')}</span></label><button class="btn p" id="go">${t('agree')}</button></form>`;
+  $('#f').onsubmit = e => { e.preventDefault(); if (!$('#terms').checked) return toast(t('termsReq'), true);
+    busy($('#go'), async () => { const { error } = await sb.rpc('accept_terms', { version: TERMS_VERSION }); if (error) return toast(errMsg(error), true); await loadMe(); route(); }); };
+}
+const jwtIat = () => { try { return JSON.parse(atob(session.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).iat || 0; } catch { return 0; } };
+const recentlyAuthed = () => jwtIat() > Date.now() / 1000 - 840;
+async function vSettings(){
+  view.innerHTML = navBar('settings') + `<h1>${t('settings')}</h1>
+    <h2>${t('blockedList')}</h2><div id="bl"><div class="spinner" role="status"></div></div>
+    <h2>${t('account')}</h2><div class="card" style="margin-top:0"><p class="muted" dir="ltr" style="text-align:start">${esc(session.user.email || '')}</p><button class="btn" id="out2" style="margin-top:10px">${t('logout')}</button></div>
+    <h2 id="delete">${t('deleteAccount')}</h2><div class="card" style="margin-top:0;border-color:#F4C7C3"><p style="margin-bottom:12px">${t('deleteInfo')}</p><div id="delbox"></div></div>`;
+  $('#out2').onclick = () => sb.auth.signOut();
+  const { data: bl, error } = await sb.rpc('my_blocked_users');
+  $('#bl').innerHTML = error ? `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>` : (!bl.length ? `<p class="muted">${t('noBlocked')}</p>` :
+    `<div class="chips">${bl.map(b => `<span class="chip" style="padding:6px 6px 6px 12px">${esc(b.display_name)} <small dir="ltr">@${esc(b.username)}</small><button type="button" class="tbtn" style="min-height:36px;border-radius:999px;padding:4px 10px" data-ub="${esc(b.id)}">${t('unblock')}</button></span>`).join('')}</div>`);
+  view.querySelectorAll('[data-ub]').forEach(b => b.onclick = () => busy(b, async () => {
+    const { error } = await sb.from('blocks').delete().eq('blocker_id', session.user.id).eq('blocked_id', b.dataset.ub);
+    if (error) return toast(errMsg(error), true); toast(t('unblocked')); vSettings(); }));
+  renderDelete();
+}
+function renderDelete(){
+  const box = $('#delbox'); const isEmail = (session.user.app_metadata || {}).provider === 'email';
+  if (!recentlyAuthed()) {
+    box.innerHTML = isEmail
+      ? `<form id="raf" novalidate><label class="f">${t('reauthPw')}<input id="rpw" type="password" dir="ltr" autocomplete="current-password"></label><button class="btn" id="rab">${t('continue')}</button></form>`
+      : `<button class="btn" id="rag">${t('reauthGoogle')}</button>`;
+    if (isEmail) $('#raf').onsubmit = e => { e.preventDefault(); const pw = $('#rpw'); if (!fieldError(pw, pw.value ? '' : t('e_required'))) return;
+      busy($('#rab'), async () => { const { data, error } = await sb.auth.signInWithPassword({ email: session.user.email, password: pw.value });
+        if (error) return toast(errMsg(error), true); session = data.session; renderDelete(); }); };
+    else $('#rag').onclick = () => busy($('#rag'), async () => { const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/app.html?settings=1' } }); if (error) toast(errMsg(error), true); });
+    return;
+  }
+  box.innerHTML = `<form id="df" novalidate><label class="f">${t('typeDelete')}<input id="dconf" dir="ltr" autocomplete="off" autocapitalize="characters"></label><button class="btn" id="dgo" style="background:#B42318;border-color:#B42318;color:#fff">${t('deleteNow')}</button></form>`;
+  $('#df').onsubmit = e => { e.preventDefault(); const c = $('#dconf'); if (!fieldError(c, c.value.trim() === 'DELETE' ? '' : t('typeDelete'))) return;
+    if (!confirm(t('deleteInfo'))) return;
+    busy($('#dgo'), async () => {
+      toast(t('deletingFiles'));
+      const store = sb.storage.from('works');
+      for (;;) { // remove every stored file first (Storage API), then the account
+        const { data: files, error: le } = await store.list(session.user.id, { limit: 100 });
+        if (le) return toast(errMsg(le), true);
+        if (!files || !files.length) break;
+        const { error: re } = await store.remove(files.map(f => `${session.user.id}/${f.name}`)); if (re) return toast(errMsg(re), true);
+      }
+      const { error } = await sb.rpc('delete_my_account', { confirmation: 'DELETE' });
+      if (error) return toast(errMsg(error), true);
+      await sb.auth.signOut().catch(() => {}); me = null; session = null; history.replaceState(null, '', '/app.html');
+      vLogin(t('accountDeleted'));
+    });
+  };
+}
+// Unsaved-changes guard for create/edit forms
+let dirty = false;
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+function trackDirty(form){ dirty = false; form.addEventListener('input', () => { dirty = true; }); form.addEventListener('submit', () => { dirty = false; }); }
+async function vEditWork(id){
+  view.innerHTML = navBar('') + '<div class="spinner" role="status"></div>';
+  if (!/^[0-9a-f-]{36}$/.test(id)) return vHome();
+  const [{ data: w }, { data: cats }] = await Promise.all([
+    sb.from('works').select('id,title,description,category_id,visibility,owner_id').eq('id', id).maybeSingle(),
+    sb.from('categories').select('id,name_ar,name_en').is('parent_id', null).eq('is_active', true).order('position')]);
+  if (!w || w.owner_id !== session.user.id) return void (view.innerHTML = navBar('') + `<p class="banner">${t('notFound')}</p>`);
+  view.innerHTML = navBar('') + `<h1>${t('editWork')}</h1><form id="f" novalidate style="margin-top:16px">
+    <label class="f">${t('wTitle')}<input id="ti" maxlength="120" dir="auto" value="${esc(w.title)}"></label>
+    <label class="f">${t('wDesc')}<textarea id="de" rows="4" maxlength="2000" dir="auto">${esc(w.description || '')}</textarea></label>
+    <label class="f">${t('category')}<select id="ca"><option value="">—</option>${(cats || []).map(c => `<option value="${esc(c.id)}" ${c.id === w.category_id ? 'selected' : ''}>${esc(L === 'ar' ? c.name_ar : c.name_en)}</option>`).join('')}</select></label>
+    <label class="f">${t('visibility')}<select id="vi"><option value="public" ${w.visibility === 'public' ? 'selected' : ''}>${t('vPublic')}</option><option value="private" ${w.visibility === 'private' ? 'selected' : ''}>${t('vPrivate')}</option></select></label>
+    <button class="btn p" id="go">${t('save')}</button><a class="btn" href="/app.html?w=${esc(w.id)}" style="margin-top:10px;text-decoration:none">${t('cancel')}</a></form>`;
+  trackDirty($('#f'));
+  $('#f').onsubmit = e => { e.preventDefault(); const ti = $('#ti'); if (!fieldError(ti, ti.value.trim() ? '' : t('e_required'))) return;
+    busy($('#go'), async () => {
+      const { error } = await sb.from('works').update({ title: ti.value.trim(), description: $('#de').value.trim() || null, category_id: $('#ca').value || null, visibility: $('#vi').value }).eq('id', w.id);
+      if (error) return toast(errMsg(error), true); dirty = false; toast(t('saved')); history.replaceState(null, '', '/app.html?w=' + w.id); vWork(w.id); }); };
+}
+
 // ---------- Router ----------
 let recovering = false;
 async function route(){
@@ -503,16 +597,23 @@ async function route(){
   if (!session) return vLogin();
   try { await loadMe(); } catch (e) { view.innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(e))}</div>`; return; }
   if (!me.age_confirmed_at) return vOnboarding();
+  if (!me.terms_accepted_at) return vTerms();
   if (qs.get('new')) return vNew();
+  if (qs.get('edit')) return vEditWork(qs.get('edit'));
+  if (qs.get('settings')) return vSettings();
   if (qs.get('me')) return vMe();
   vHome();
 }
-window.addEventListener('popstate', () => route());
+const scrollMem = {};
+// Back/forward: restore the previous screen and its scroll position
+window.addEventListener('popstate', async () => { dirty = false; const key = location.pathname + location.search; await route(); if (scrollMem[key]) window.scrollTo(0, scrollMem[key]); });
 // In-app navigation without full reloads (keeps state, faster on mobile)
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="/app.html"]');
   if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
   e.preventDefault();
+  if (dirty && !confirm(t('unsaved'))) return;
+  dirty = false; scrollMem[location.pathname + location.search] = window.scrollY;
   if (a.getAttribute('href') !== location.pathname + location.search) history.pushState(null, '', a.getAttribute('href'));
   window.scrollTo(0, 0); route();
 });

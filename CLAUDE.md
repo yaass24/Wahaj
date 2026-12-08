@@ -17,6 +17,7 @@ pnpm monorepo: `apps/web` (Next.js + TS + Tailwind, Cloudflare Workers via OpenN
 ## Rules
 - Apply `docs/HCI_GUIDELINES.md` (owner's standing HCI/UX framework) to every screen: Nielsen, Shneiderman, Fitts/Hick, WCAG 2.2 AA, 44px targets, labels not placeholders, clear states, no fabricated test results.
 - Security gate: every change must keep `scripts/security-check.sh` green and update docs/SECURITY_RELEASE_GATE.md. Never push to `main` without explicit owner approval (main auto-deploys to production). Default DB privileges are closed (0006): every new table/function needs explicit GRANTs + RLS + tests.
+- Functional QA: every screen needs an exit path, loading/empty/error states, ar+en, 320–1440px; keep `tests/e2e/qa.crawl.cjs` clean and update docs/qa/ (SCREEN_INVENTORY, DEFECT_LOG, RELEASE_READINESS_REPORT). Report missing approved features as MISSING.
 - Store compliance (Google Play/App Store): UGC needs report + block + moderation before launch; account deletion in-app and via web; no fake content or claims.
 - Authorization in DB (RLS + security-definer RPCs) and server; never trust client roles. Never ship the service-role key to clients.
 - No hardcoded UI strings; ar (RTL) + en (LTR) resources.

@@ -18,3 +18,8 @@ alter table storage.objects enable row level security;
 grant usage on schema storage to anon, authenticated;
 grant select, insert, delete on storage.objects to anon, authenticated;
 grant execute on function storage.foldername(text) to anon, authenticated;
+-- auth.jwt(): claims of the simulated request (iat defaults to "now" unless request.jwt.claims is set)
+create or replace function auth.jwt() returns jsonb language sql stable as $$
+  select coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb,
+                  jsonb_build_object('sub', auth.uid(), 'iat', extract(epoch from now())::bigint)) $$;
+grant execute on function auth.jwt() to anon, authenticated;

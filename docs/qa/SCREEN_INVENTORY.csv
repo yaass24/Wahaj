@@ -1,0 +1,31 @@
+id,screen_ar,screen_en,route,role,status,test_status,notes
+S01,الصفحة الرئيسية,Landing,/,public,Complete,PASS (crawler 16 views),live showcase falls back to generated art
+S02,تسجيل الدخول,Login,/app.html,public,Complete,PASS (e2e),email or username; Google
+S03,إنشاء حساب,Sign up,/app.html (view),public,Complete,PASS (e2e),age + terms required
+S04,نسيت كلمة المرور,Forgot password,/app.html (view),public,Complete,PASS (e2e smoke),generic message
+S05,كلمة مرور جديدة,Reset password,/app.html (recovery),public,Complete,NOT TESTED (needs real email),
+S06,خطوة أخيرة,Onboarding (age/type/terms),/app.html (view),authenticated,Complete,PASS (e2e),
+S07,تحديث الشروط,Terms re-acceptance,/app.html (view),authenticated,Complete,PASS (DB) / NOT TESTED (UI),
+S08,الرئيسية (الأعمال),Home feed,/app.html,individual,Complete,PASS (e2e empty state),For You/Following tabs MISSING
+S09,أضف عملًا,Create work,/app.html?new=1,individual,Complete,PASS (validation e2e) / NOT TESTED (real upload),
+S10,صفحة العمل,Work details,/app.html?w=ID,public,Complete,PASS (DB RLS),
+S11,تعديل العمل,Edit work,/app.html?edit=ID,owner,Complete,PASS (DB) / NOT TESTED (UI),
+S12,ملفي,My profile,/app.html?me=1,authenticated,Complete,PASS (e2e),
+S13,تعديل الملف,Edit profile,/app.html (view),authenticated,Complete,PASS (e2e smoke),
+S14,الملف العام,Public profile,/app.html?u=NAME,public,Complete,PASS (e2e XSS),
+S15,الإعدادات,Settings (blocked list / logout / delete),/app.html?settings=1,authenticated,Complete,PASS (DB) / NOT TESTED (UI),
+S16,حذف الحساب (ويب),Account deletion page,/delete-account.html,public,Complete,PASS (crawler),
+S17,الخصوصية,Privacy,/privacy.html,public,Draft,PASS (crawler),operator identity pending
+S18,الشروط,Terms,/terms.html,public,Draft,PASS (crawler),
+S19,404,Not found,/404.html,public,Complete,PASS (crawler),
+F01,الرسائل,Messaging (inbox/conversation),—,individual/company,MISSING,—,approved for launch → blocks release
+F02,متابعة/إعجاب/تعليق/حفظ,Follow/like/comment/bookmark,—,individual,MISSING,—,approved for launch → blocks release
+F03,البحث والاستكشاف بالتصنيفات,Search & category browsing,—,all,MISSING,—,approved for launch → blocks release
+F04,البوردات,Boards & saved collections,—,individual,MISSING,—,
+F05,الإشعارات,Notifications,—,all,MISSING,—,
+F06,التوثيق,Skill verification,—,individual/admin,MISSING,—,
+F07,التوصيات والتقييمات,Recommendations & reviews,—,individual,MISSING,—,
+F08,الشركات والفرص,Companies & opportunities,—,company,MISSING,—,
+F09,لوحة الإدارة والإشراف,Admin & moderation portal,—,admin,MISSING,—,reports are stored but no moderator UI
+F10,إرشادات المجتمع / سلامة الأطفال / الدعم,Community guidelines / child safety / support pages,—,public,MISSING,—,store requirement
+F11,تطبيقا iOS وAndroid,Native apps,—,all,MISSING,—,

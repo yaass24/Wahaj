@@ -1,0 +1,22 @@
+# Release Readiness — 2026-12-08
+
+## Evidence (actually executed)
+- DB/RLS: `tests/db/rls_test.sql` — 85 checks PASS (Postgres 16 + auth/storage shim).
+- Browser (mocked Supabase): `tests/e2e/app.mock.cjs` — 24 PASS; 29 PASS with CAPTCHA mode.
+- Crawler: `tests/e2e/qa.crawl.cjs` — 118 checks (7 pages × 8 widths 320–1440 × ar/en + links): NO ISSUES.
+- Browsers: Chromium only. Firefox / WebKit: **BLOCKED** (not installed in build environment). Real devices: NOT TESTED.
+- Real Supabase / PostgREST / Storage / Google integration: **BLOCKED** here; owner smoke-tested login, onboarding, profile, skills on the live site.
+- Lighthouse / axe-core: **BLOCKED** (not installed). Accessibility checked by crawler rules only (names, alt, target size) — not a full WCAG audit.
+
+## Navigation audit (implemented screens)
+Every screen has an exit (navbar: Explore · Home · Add work · My profile · Settings; logo → landing). Direct URLs work for `?w= ?u= ?me= ?new= ?edit= ?settings=`. Browser Back/Forward handled (popstate). Invalid IDs/usernames → not-found state with a way home.
+
+## Works audit
+Implemented: image works (create, validate, upload, publish, view, edit details, delete with confirmation), public/private, report, block creator, open creator profile. Not implemented: video/audio/document/link works, drafts, preview step, image replacement on edit, likes/comments/reposts/bookmarks/share, For You/Following tabs, search.
+
+## Messaging audit
+**MISSING** — no inbox, conversations, realtime, privacy settings UI. Approved for the launch scope (BR-21/22) → **blocks public release**.
+
+## Decision
+**NOT READY for public launch / store submission.** Ready for continued private testing.
+Blocking items: messaging, follow/like/comment/bookmark, search & category browsing, moderator UI, community-guidelines/child-safety/support pages, operator identity in legal pages, real-backend and cross-browser testing.

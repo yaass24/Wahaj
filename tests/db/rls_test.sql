@@ -15,10 +15,10 @@ grant execute on function pg_temp.as_user(uuid), pg_temp.expect_fail(text, text)
 
 -- Fixtures (superuser)
 insert into auth.users (id, email, raw_user_meta_data) values
- ('11111111-1111-1111-1111-111111111111', 'a@test.local', '{"age_confirmed":true,"username":"noura","display_name":"نورة"}'),
- ('22222222-2222-2222-2222-222222222222', 'b@test.local', '{"age_confirmed":true,"username":"khalid","account_type":"admin"}'),
- ('33333333-3333-3333-3333-333333333333', 'c@test.local', '{"age_confirmed":true,"username":"acme","account_type":"company"}'),
- ('44444444-4444-4444-4444-444444444444', 'd@test.local', '{"age_confirmed":true,"username":"admin1"}');
+ ('11111111-1111-1111-1111-111111111111', 'a@test.local', '{"age_confirmed":true,"terms_version":"2026-12-08","username":"noura","display_name":"نورة"}'),
+ ('22222222-2222-2222-2222-222222222222', 'b@test.local', '{"age_confirmed":true,"terms_version":"2026-12-08","username":"khalid","account_type":"admin"}'),
+ ('33333333-3333-3333-3333-333333333333', 'c@test.local', '{"age_confirmed":true,"terms_version":"2026-12-08","username":"acme","account_type":"company"}'),
+ ('44444444-4444-4444-4444-444444444444', 'd@test.local', '{"age_confirmed":true,"terms_version":"2026-12-08","username":"admin1"}');
 insert into admin_members (user_id, role_id) select '44444444-4444-4444-4444-444444444444', id from admin_roles where name = 'super_admin';
 insert into categories (id, slug, name_ar, name_en) values ('aaaaaaaa-0000-0000-0000-000000000001', 'photography', 'تصوير', 'Photography');
 insert into skills (id, category_id, slug, name_ar, name_en) values ('bbbbbbbb-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 'portrait', 'تصوير بورتريه', 'Portrait photography');
@@ -64,6 +64,8 @@ select pg_temp.as_user('55555555-5555-5555-5555-555555555555');
 select pg_temp.expect_fail($$insert into user_skills (user_id, skill_id) values (auth.uid(),'bbbbbbbb-0000-0000-0000-000000000001')$$, 'unconfirmed OAuth user cannot act');
 select pg_temp.expect_fail($$select confirm_age_and_account_type(false)$$, 'under-18 refused');
 select confirm_age_and_account_type(true);
+select pg_temp.expect_fail($$insert into user_skills (user_id, skill_id) values (auth.uid(),'bbbbbbbb-0000-0000-0000-000000000001')$$, 'adult without terms acceptance cannot act');
+select confirm_age_and_account_type(true, 'individual', '2026-12-08');
 insert into user_skills (user_id, skill_id) values (auth.uid(),'bbbbbbbb-0000-0000-0000-000000000001');
 select pg_temp.check(true, 'confirmed OAuth user can act');
 reset role;
@@ -102,10 +104,10 @@ update auth.users set raw_user_meta_data = '{"account_type":"admin","is_admin":t
 select pg_temp.check((select account_type::text from profiles where id='11111111-1111-1111-1111-111111111111') = 'individual', 'post-signup metadata change does not alter account type');
 select pg_temp.check(not exists (select 1 from admin_members where user_id='11111111-1111-1111-1111-111111111111'), 'metadata cannot create admin membership');
 -- Unknown account_type value at signup falls back to individual
-insert into auth.users (id, email, raw_user_meta_data) values ('66666666-6666-6666-6666-666666666666','x@test.local','{"age_confirmed":true,"username":"x_user","account_type":"superuser"}');
+insert into auth.users (id, email, raw_user_meta_data) values ('66666666-6666-6666-6666-666666666666','x@test.local','{"age_confirmed":true,"terms_version":"2026-12-08","username":"x_user","account_type":"superuser"}');
 select pg_temp.check((select account_type::text from profiles where id='66666666-6666-6666-6666-666666666666') = 'individual', 'invalid account_type rejected (falls back to individual)');
 -- Malicious username in metadata is sanitised, never breaks signup
-insert into auth.users (id, email, raw_user_meta_data) values ('77777777-7777-7777-7777-777777777777','y@test.local','{"age_confirmed":true,"username":"<script>alert(1)</script>"}');
+insert into auth.users (id, email, raw_user_meta_data) values ('77777777-7777-7777-7777-777777777777','y@test.local','{"age_confirmed":true,"terms_version":"2026-12-08","username":"<script>alert(1)</script>"}');
 select pg_temp.check((select username::text from profiles where id='77777777-7777-7777-7777-777777777777') ~ '^[a-z0-9_]{3,30}$', 'metadata username sanitised to allowed charset');
 insert into profile_links (user_id, label, url, is_public) values ('22222222-2222-2222-2222-222222222222','private','https://example.com/b',false);
 
@@ -194,6 +196,29 @@ update works set moderation = 'active' where id = 'a0000000-0000-0000-0000-00000
 insert into blocks values ('11111111-1111-1111-1111-111111111111', '77777777-7777-7777-7777-777777777777');
 select pg_temp.as_user('77777777-7777-7777-7777-777777777777');
 select pg_temp.check((select count(*) from works) = 0, 'blocked user cannot see blockers works');
+reset role;
+
+
+-- ===== Terms, blocked list, account deletion (0008) =====
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');
+select pg_temp.check((select count(*) from my_blocked_users()) >= 1, 'blocker can list blocked users');
+reset role;
+select pg_temp.as_user('77777777-7777-7777-7777-777777777777');
+select pg_temp.check((select count(*) from my_blocked_users()) = 0, 'blocked user does not see blocker list');
+select pg_temp.expect_fail($$select delete_my_account('yes')$$, 'deletion requires exact confirmation');
+select set_config('request.jwt.claims', json_build_object('sub', auth.uid(), 'iat', extract(epoch from now())::bigint - 3600)::text, false);
+select pg_temp.expect_fail($$select delete_my_account('DELETE')$$, 'deletion requires recent re-authentication');
+select set_config('request.jwt.claims', '', false);
+select delete_my_account('DELETE');
+reset role;
+select pg_temp.check(not exists (select 1 from auth.users where id='77777777-7777-7777-7777-777777777777') and not exists (select 1 from profiles where id='77777777-7777-7777-7777-777777777777') and not exists (select 1 from reports where reporter_id='77777777-7777-7777-7777-777777777777'), 'account deletion removes auth user, profile and related rows');
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select pg_temp.expect_fail($$select delete_my_account('DELETE')$$, 'deletion blocked while stored files remain');
+reset role;
+select pg_temp.as_user(null);
+select pg_temp.expect_fail($$select delete_my_account('DELETE')$$, 'anon cannot call delete_my_account');
+select pg_temp.expect_fail($$select terms_accepted_at from profiles limit 1$$, 'terms fields are private');
 reset role;
 
 -- Default privileges: future objects are closed to clients
