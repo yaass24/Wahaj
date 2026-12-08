@@ -18,9 +18,12 @@ Updated 2026-12-08. Status labels: Implemented · Tested · Deployed · Awaiting
 | Full web app (Next.js) | Not implemented |
 | Mobile app (Expo) | Not implemented |
 | Admin portal | Not implemented |
-| Cloudflare: static preview via Workers + GitHub auto-deploy (wrangler.jsonc, site/) | Configured · awaiting owner to connect repo in dashboard |
+| Cloudflare Workers + GitHub auto-deploy → https://wahaj.platformy.workers.dev | Deployed (owner-confirmed build success) |
+| Supabase project `ibhlhuvlcepxrhoykzzg` (Mumbai, free) | Created by owner · setup.sql run by owner |
+| Google sign-in | Enabled in Supabase · Google OAuth app published (In production, unverified) |
+| Privacy / Terms pages | Draft (ar/en) · need legal review |
 | Editorial redesign (reference: portfolio site) | Design preview awaiting owner approval |
-| Supabase project, deployment | Awaiting credentials |
+
 | Logo: dark PNG supplied; white variant derived | Awaiting owner confirmation of white variant |
 | Typography tokens, self-hosted font setup, script detection | Implemented · Tested (unit). WOFF2 files not yet copied (needs `pnpm install` + sync script) |
 | Profile builder (Notion-style blocks) | Requested 2026-12-08 · Not implemented |
