@@ -57,8 +57,10 @@ function applyViewer(){
   if (!viewer) return;
   const u = UI[L], acts = document.querySelector('.top .acts'); if (!acts) return;
   const name = escH(viewer.display_name || viewer.username || '');
+  const lb = document.getElementById('lang');
   acts.innerHTML = `<a class="btn p" href="/app.html?new=1">${u.addWork}</a>`
     + `<a class="btn me" href="/app.html?me=1" aria-label="${u.myProfile}: ${name}"><span class="mono" aria-hidden="true">${escH((viewer.display_name || '?')[0])}</span><span class="nm">${name}</span></a>`;
+  if (lb) acts.appendChild(lb); // keep the language toggle at the end of the bar
   // signed-in: every 'Join' call-to-action becomes 'Add work' (drop data-t so re-renders never restore 'Join')
   document.querySelectorAll('[data-t="join"], [data-v="join"]').forEach(a => { a.removeAttribute('data-t'); a.setAttribute('data-v', 'join'); a.href = '/app.html?new=1'; a.textContent = u.addWork; });
   document.querySelectorAll('[data-t="login"]').forEach(a => { a.hidden = true; });

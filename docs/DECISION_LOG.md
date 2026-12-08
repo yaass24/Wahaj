@@ -14,3 +14,8 @@
 | 2026-12-08 | Google sign-in via Supabase Auth (owner request). OAuth signups are created unconfirmed and gated until 18+ confirmation in onboarding (migration 0004). Needs Google OAuth client ID/secret in Supabase. | Implemented in DB · Tested |
 | 2026-12-08 | Art direction: editorial portfolio style (laptop) + cover-photo profile (mobile), white theme. Preview: docs/design/wahaj-design-preview.html. | Awaiting owner approval |
 | 2026-12-08 | Owner's HCI framework adopted as standing guideline (docs/HCI_GUIDELINES.md). Expert review of preview fixed: 36px icon buttons → 44px (Fitts), hover-only creator captions now always visible on touch devices (visibility/universal usability). | Done |
+
+## 2026-12-08 — Store-readiness pack
+- Added community guidelines, child-safety (CSAE) and support pages (drafts, need legal review).
+- Moderation panel at `/app.html?admin=1` + migration 0011. Language toggle is a globe icon at the end of the header (owner feedback).
+- Google Play via PWABuilder TWA (`docs/compliance/GOOGLE_PLAY_GUIDE.md`). `assetlinks.json` deliberately not published until the real signing SHA-256 exists (a placeholder would be invalid).

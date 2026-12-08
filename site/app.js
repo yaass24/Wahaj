@@ -24,7 +24,7 @@ const I18N = {
     deleteInfo:'يحذف حسابك وملفك ومهاراتك وأعمالك وصورها وبلاغاتك نهائيًا. لا يمكن التراجع.', reauthPw:'أدخل كلمة المرور للتأكيد', reauthGoogle:'تأكيد هويتي عبر Google', typeDelete:'اكتب DELETE للتأكيد', deleteNow:'حذف حسابي نهائيًا', deletingFiles:'جارٍ حذف الملفات…', accountDeleted:'تم حذف حسابك. نتمنى أن نراك مجددًا.', e_reauth:'لأمان حسابك، أكّد هويتك ثم حاول خلال 15 دقيقة.', removeSkillQ:'إزالة هذه المهارة من ملفك؟', unsaved:'لديك تغييرات غير محفوظة. هل تريد المغادرة؟', back:'رجوع', messages:'الرسائل', searchLabel:'بحث', searchPh:'ابحث عن شخص أو @اسم_مستخدم أو عمل', people:'الأشخاص', searchHint:'اكتب اسمًا أو اسم مستخدم للبحث.', noResults:'لا توجد نتائج. جرّب كلمة أخرى.', followers:'متابِع', following:'يتابع', follow:'متابعة', unfollow:'إلغاء المتابعة', message:'رسالة',
     changePhoto:'تغيير الصورة', removePhoto:'إزالة الصورة', removePhotoQ:'إزالة صورتك الشخصية؟', preview:'معاينة', zoom:'تكبير', posX:'الموضع الأفقي', posY:'الموضع العمودي', unreadLbl:'غير مقروءة', searchConv:'ابحث في المحادثات', retry:'إعادة المحاولة',
     blockedConv:'لا يمكن المراسلة في هذه المحادثة.', you:'أنت', noMessagesYet:'لا رسائل بعد', inboxEmpty:'لا توجد محادثات بعد', inboxHint:'افتح ملف أي شخص واضغط «رسالة» لبدء محادثة.', findPeople:'ابحث عن أشخاص', cantMessage:'هذا الحساب لا يستقبل رسائل منك حاليًا.',
-    typeMessage:'اكتب رسالة…', send:'إرسال', sending:'جارٍ الإرسال…', failed:'لم تُرسل', sayHello:'ابدأ المحادثة بتحية 👋', msgPerm:'من يمكنه مراسلتي', msgEveryone:'الجميع', msgFollowing:'من أتابعهم فقط', msgNobody:'لا أحد', forYou:'لك', followingFeed:'المتابَعون', followingEmpty:'لم تتابع أحدًا بعد، أو لم ينشر من تتابعهم أعمالًا.', privacy:'الخصوصية'},
+    typeMessage:'اكتب رسالة…', send:'إرسال', sending:'جارٍ الإرسال…', failed:'لم تُرسل', sayHello:'ابدأ المحادثة بتحية 👋', msgPerm:'من يمكنه مراسلتي', msgEveryone:'الجميع', msgFollowing:'من أتابعهم فقط', msgNobody:'لا أحد', forYou:'لك', followingFeed:'المتابَعون', followingEmpty:'لم تتابع أحدًا بعد، أو لم ينشر من تتابعهم أعمالًا.', privacy:'الخصوصية', modPanel:'لوحة الإشراف', forbidden:'ليس لديك صلاحية لهذه الصفحة.', openReports:'بلاغات مفتوحة', modReason:'سبب القرار', removeContent:'حذف المحتوى', suspendAcct:'إيقاف الحساب', dismiss:'رفض البلاغ', modConfirm:'تأكيد هذا الإجراء؟ سيُسجَّل في سجل الإشراف.', noReports:'لا توجد بلاغات مفتوحة.', helpLegal:'المساعدة والسياسات'},
   en: {lang:'العربية', logout:'Log out', loading:'Loading…',
     welcome:'Welcome!', welcomeSub:'Log in or create an account', emailOrUser:'Email or username', e_userlogin_off:'Username login is not available yet. Please use your email.', e_ident:'Enter a valid email or username.', email:'Email', password:'Password', login:'Log in',
     google:'Continue with Google', or:'or', noAccount:'No account?', createAccount:'Create account', haveAccount:'Have an account?', forgot:'Forgot password?',
@@ -50,7 +50,7 @@ const I18N = {
     deleteInfo:'Permanently deletes your account, profile, skills, works and their images, and your reports. This cannot be undone.', reauthPw:'Enter your password to confirm', reauthGoogle:'Confirm my identity with Google', typeDelete:'Type DELETE to confirm', deleteNow:'Permanently delete my account', deletingFiles:'Deleting files…', accountDeleted:'Your account has been deleted.', e_reauth:'For your security, confirm your identity and try again within 15 minutes.', removeSkillQ:'Remove this skill from your profile?', unsaved:'You have unsaved changes. Leave anyway?', back:'Back', messages:'Messages', searchLabel:'Search', searchPh:'Search people, @username or works', people:'People', searchHint:'Type a name or username to search.', noResults:'No results. Try another word.', followers:'Followers', following:'Following', follow:'Follow', unfollow:'Unfollow', message:'Message',
     changePhoto:'Change photo', removePhoto:'Remove photo', removePhotoQ:'Remove your profile photo?', preview:'Preview', zoom:'Zoom', posX:'Horizontal position', posY:'Vertical position', unreadLbl:'unread', searchConv:'Search conversations', retry:'Retry',
     blockedConv:'Messaging is not available in this conversation.', you:'You', noMessagesYet:'No messages yet', inboxEmpty:'No conversations yet', inboxHint:'Open anyone\'s profile and tap “Message” to start.', findPeople:'Find people', cantMessage:'This account is not accepting messages from you right now.',
-    typeMessage:'Write a message…', send:'Send', sending:'Sending…', failed:'Not sent', sayHello:'Say hello 👋', msgPerm:'Who can message me', msgEveryone:'Everyone', msgFollowing:'Only people I follow', msgNobody:'Nobody', forYou:'For you', followingFeed:'Following', followingEmpty:'You are not following anyone yet, or they have not published works.', privacy:'Privacy'}
+    typeMessage:'Write a message…', send:'Send', sending:'Sending…', failed:'Not sent', sayHello:'Say hello 👋', msgPerm:'Who can message me', msgEveryone:'Everyone', msgFollowing:'Only people I follow', msgNobody:'Nobody', forYou:'For you', followingFeed:'Following', followingEmpty:'You are not following anyone yet, or they have not published works.', privacy:'Privacy', modPanel:'Moderation', forbidden:'You do not have access to this page.', openReports:'Open reports', modReason:'Decision reason', removeContent:'Remove content', suspendAcct:'Suspend account', dismiss:'Dismiss report', modConfirm:'Confirm this action? It will be recorded in the moderation log.', noReports:'No open reports.', helpLegal:'Help & policies'}
 };
 let L = localStorage.getItem('wj_lang') || 'ar';
 const t = k => I18N[L][k] ?? k;
@@ -536,7 +536,10 @@ async function vSettings(){
   view.innerHTML = navBar('me') + topBar(t('settings'), { fallback: '/app.html?me=1' }) + `<h2>${t('privacy')}</h2><label class="f">${t('msgPerm')}<select id="mperm"><option value="everyone">${t('msgEveryone')}</option><option value="following">${t('msgFollowing')}</option><option value="nobody">${t('msgNobody')}</option></select></label>
     <h2>${t('blockedList')}</h2><div id="bl"><div class="spinner" role="status"></div></div>
     <h2>${t('account')}</h2><div class="card" style="margin-top:0"><p class="muted" dir="ltr" style="text-align:start">${esc(session.user.email || '')}</p><button class="btn" id="out2" style="margin-top:10px">${t('logout')}</button></div>
+    <h2>${t('helpLegal')}</h2><div class="chips"><a class="chip" href="/support.html">Support · الدعم</a><a class="chip" href="/community-guidelines.html">${L === 'ar' ? 'إرشادات المجتمع' : 'Community guidelines'}</a><a class="chip" href="/child-safety.html">${L === 'ar' ? 'سلامة الأطفال' : 'Child safety'}</a><a class="chip" href="/privacy.html">${t('privacy')}</a><a class="chip" href="/terms.html">${L === 'ar' ? 'الشروط' : 'Terms'}</a></div>
+    <div id="admlink"></div>
     <h2 id="delete">${t('deleteAccount')}</h2><div class="card" style="margin-top:0;border-color:#F4C7C3"><p style="margin-bottom:12px">${t('deleteInfo')}</p><div id="delbox"></div></div>`;
+  isModerator().then(ok => { if (ok && $('#admlink')) $('#admlink').innerHTML = `<a class="btn" href="/app.html?admin=1" style="text-decoration:none;margin-top:16px">${t('modPanel')}</a>`; });
   $('#mperm').value = (ps && ps.message_permission) || 'everyone';
   $('#mperm').onchange = async e => { const { error } = await sb.from('profile_settings').update({ message_permission: e.target.value }).eq('user_id', session.user.id); toast(error ? errMsg(error) : t('saved'), !!error); };
   $('#out2').onclick = () => sb.auth.signOut();
@@ -817,6 +820,32 @@ async function vConversation(id){
 // ---------- PWA ----------
 if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 
+
+// ---------- Moderation panel (server-enforced: has_admin_permission + admin_moderate RPC) ----------
+async function isModerator(){ const { data } = await sb.rpc('has_admin_permission', { perm: 'moderation.manage' }); return !!data; }
+async function vAdmin(){
+  renderTabbar('me');
+  view.innerHTML = topBar(t('modPanel'), { fallback: '/app.html?settings=1' }) + '<div id="adm"><div class="spinner" role="status"></div></div>';
+  if (!(await isModerator())) return void ($('#adm').innerHTML = `<p class="banner bad" role="alert">${t('forbidden')}</p>`);
+  const { data, error } = await sb.from('reports').select('id,reason,details,status,created_at,work_id,profile_id,works(id,title,owner_id,moderation),target:profiles!reports_profile_id_fkey(id,username,display_name)').in('status', ['open', 'in_review']).order('created_at').limit(100);
+  if (error) return void ($('#adm').innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`);
+  $('#adm').innerHTML = `<p class="muted">${t('openReports')}: ${data.length}</p>` + (data.length ? data.map(r => `<div class="card" data-r="${esc(r.id)}">
+      <p><b>${t('r_' + r.reason)}</b> · <small class="muted">${esc(fmtTime(r.created_at))}</small></p>
+      ${r.details ? `<p dir="auto" style="white-space:pre-wrap">${esc(r.details)}</p>` : ''}
+      <p>${r.work_id ? `${t('works')}: <a href="/app.html?w=${esc(r.work_id)}">${esc((r.works && r.works.title) || r.work_id)}</a>` : `${t('publicProfile')}: <a href="/app.html?u=${esc((r.target && r.target.username) || '')}">${esc((r.target && r.target.display_name) || '—')}</a>`}</p>
+      <label class="f">${t('modReason')}<input class="mreason" maxlength="500" dir="auto"></label>
+      <div class="row">${r.work_id ? `<button class="btn" data-a="remove_work">${t('removeContent')}</button>` : `<button class="btn" data-a="suspend">${t('suspendAcct')}</button>`}<button class="btn" data-a="dismiss_report">${t('dismiss')}</button></div></div>`).join('') : `<div class="empty"><p class="muted">${t('noReports')}</p></div>`);
+  $('#adm').querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+    const card = b.closest('[data-r]'); const r = data.find(x => x.id === card.dataset.r); const a = b.dataset.a;
+    if (a !== 'dismiss_report' && !confirm(t('modConfirm'))) return;
+    busy(b, async () => {
+      const args = { action: a, report: r.id, reason: card.querySelector('.mreason').value.trim() || null,
+        target_work: a === 'remove_work' ? r.work_id : null, target_profile: a === 'suspend' ? r.profile_id : null };
+      const { error } = await sb.rpc('admin_moderate', args);
+      if (error) return toast(errMsg(error), true); toast(t('saved')); vAdmin(); });
+  });
+}
+
 // ---------- Router ----------
 let recovering = false;
 async function route(){
@@ -838,6 +867,7 @@ async function route(){
   if (qs.get('new')) return vNew();
   if (qs.get('edit')) return vEditWork(qs.get('edit'));
   if (qs.get('settings')) return vSettings();
+  if (qs.get('admin')) return vAdmin();
   if (qs.get('explore')) return vExplore();
   if (qs.get('messages')) return vInbox();
   if (qs.get('c')) return vConversation(qs.get('c'));

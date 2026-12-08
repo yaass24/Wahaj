@@ -273,6 +273,23 @@ select pg_temp.expect_fail($$update profiles set username = 'second_name' where 
 select pg_temp.check((select count(*) from search_people('@first_name')) = 1, 'search by @username works');
 reset role;
 
+
+-- ===== Moderation actions (0011) =====
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select pg_temp.expect_fail($$select admin_moderate('suspend', null, '55555555-5555-5555-5555-555555555555')$$, 'ordinary user cannot suspend accounts');
+select pg_temp.expect_fail($$select admin_moderate('remove_work', null, null, 'a0000000-0000-0000-0000-000000000001')$$, 'ordinary user cannot remove works');
+reset role;
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select admin_moderate('suspend', null, '55555555-5555-5555-5555-555555555555', null, 'test');
+reset role;
+select pg_temp.check((select status::text from profiles where id='55555555-5555-5555-5555-555555555555') = 'suspended', 'admin can suspend');
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select admin_moderate('restore', null, '55555555-5555-5555-5555-555555555555', null, 'test');
+select pg_temp.check((select count(*) from moderation_log) = 2, 'moderation actions are logged');
+select pg_temp.expect_fail($$delete from moderation_log$$, 'moderation log cannot be deleted');
+reset role;
+select pg_temp.expect_fail($$update moderation_log set reason = 'x'$$, 'moderation log is append-only even for owner');
+
 -- ===== Terms, blocked list, account deletion (0008) =====
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');

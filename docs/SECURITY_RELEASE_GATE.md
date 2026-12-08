@@ -53,3 +53,8 @@ Shim ≠ real Supabase: auth.uid() simulated, Storage reduced to its RLS table. 
 
 **Release decision: NOT READY for public launch.** Safe to merge for continued private testing once the owner approves and runs `supabase/patches/2026-12-08-ALL-PENDING.sql`.
 Not done in this pass: OWASP ASVS traceability matrix (official data download blocked here), store-compliance pack (account deletion, terms acceptance, child-safety page) — next phase.
+
+## 2026-12-08 — Moderation panel (0011)
+- `admin_moderate` SECURITY DEFINER, pinned search_path; checks `has_admin_permission` per action in the DB (suspend/restore need `accounts.manage`, works/reports need `moderation.manage`); moderators cannot act on themselves.
+- `moderation_log` append-only (trigger blocks UPDATE/DELETE, even for owner); readable only with `audit.read` / `moderation.manage`.
+- Client `?admin=1` view is UI only; all enforcement in DB. RLS tests: 125 PASS.
