@@ -10,8 +10,10 @@ Branch: product-completion. main = production: no merge without owner approval.
 
 - [x] 2.07 skill suggestion UI · 2.15 per-skill verification (private evidence bucket, one open request, cancel) · 4.05 verification queue · 4.06 suggestion review → creates/merges skill (live counts) · admin tabs gated by server permissions · verification/suggestion notifications — PASS: DB 159, E2E 40. Migration 20261209000200; patch 2026-12-09-verification.sql.
 
+- [x] 1.08/3.01–3.03 company profile + verification (private docs) · 3.07/3.08 opportunities create/edit/close/delete-draft, verified-only publishing · 3.09 applicants + status · 2.20 browse/filter/apply (no duplicates, deadline, block) · 2.21 my applications + withdraw · 4.04 company queue · 4.09 opportunity removal · application/verification notifications — PASS: DB 174, E2E 47 (+CAPTCHA), CRAWL. Migration 20261209000300; patch 2026-12-09-companies.sql.
+
 ## Remaining (ordered)
-2.14 follower lists · 2.19 notification events (like/comment/verification/application) · 1.08/3.01–3.10 companies · 2.20/2.21 opportunities/applications · 4.04/4.09 company/opportunity moderation · 4.03 users list · 4.11 roles UI · 4.12 audit viewer · 2.04/2.05 cover, 2.08 achievements/links · 2.09 archive · 2.10 more media types · 2.11 drafts · 2.16 reviews · 2.06 templates · 1.07 languages/location/interests · 1.10 system routes
+2.14 follower lists · 2.19 notification events (like/comment/verification/application) · 3.04/3.05 talent discovery + saved candidates · 4.03 users list · 4.11 roles UI · 4.12 audit viewer · 2.04/2.05 cover, 2.08 achievements/links · 2.09 archive · 2.10 more media types · 2.11 drafts · 2.16 reviews · 2.06 templates · 1.07 languages/location/interests · 1.10 system routes
 
 ## Blockers
 - Native iOS/Android (Expo): environment has no package installs and no macOS/Xcode → needs new environment + owner developer accounts.

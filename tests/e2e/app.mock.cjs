@@ -4,7 +4,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '../../site');
 const mock = `window.__calls=[];const db={profiles:{id:'u1',username:'reem',display_name:'ريم',bio:null,headline:null,open_to_opportunities:false,account_type:'individual',age_confirmed_at:null}};const pub=()=>{const {age_confirmed_at,terms_accepted_at,...r}=db.profiles;return r};
 function q(table){const st={table};const api={select(){return api},in(){return api},eq(){return api},is(){return api},order(){return api},range(){return api},limit(){return api},not(){return api},neq(){return api},delete(){__calls.push(['delete',table]);return api},
- single(){return Promise.resolve({data:pub(),error:null})},maybeSingle(){return Promise.resolve({data:table==='works'?{id:'a0000000-0000-0000-0000-000000000009',title:'عمل تجريبي',description:null,image_path:null,visibility:'public',owner_id:'u2',created_at:'2026-12-01T00:00:00Z',profiles:{username:'salman',display_name:'سلمان'}}:pub(),error:null})},
+ single(){return Promise.resolve({data:pub(),error:null})},maybeSingle(){return Promise.resolve({data:['company_profiles','applications','opportunities'].includes(table)?null:table==='works'?{id:'a0000000-0000-0000-0000-000000000009',title:'عمل تجريبي',description:null,image_path:null,visibility:'public',owner_id:'u2',created_at:'2026-12-01T00:00:00Z',profiles:{username:'salman',display_name:'سلمان'}}:pub(),error:null})},
  update(p){__calls.push(['update',table,p]);if(table==='profiles')Object.assign(db.profiles,p);return {eq:()=>Promise.resolve({error:null})}},
  insert(p){__calls.push(['insert',table,p]);return Promise.resolve({error:null})},
  then(r){return Promise.resolve({data:table==='skills'?[{id:'s1',name_ar:'خط عربي',name_en:'Calligraphy'}]:[],error:null}).then(r)}};return api}
@@ -86,6 +86,9 @@ const srv = http.createServer((req, res) => {
   await p.click('#sugb'); await p.fill('#sgn', 'تصوير بالدرون'); await p.click('#sgs'); await p.waitForFunction(() => __calls.some(c => c[0] === 'insert' && c[1] === 'skill_suggestions' && c[2].name === 'تصوير بالدرون')); ok(await p.isVisible('text=وصل اقتراحك'), 'skill suggestion submitted');
   await p.click('a[href="/app.html?verify=1"]'); await p.waitForSelector('text=أضف مهاراتك أولًا'); ok(true, 'verification page reachable with empty state');
   await p.click('.backb'); await p.waitForSelector('#edit');
+  await p.click('a[href="/app.html?apps=1"]'); await p.waitForSelector('text=لم تقدّم على أي فرصة بعد.'); ok(true, 'my applications empty state');
+  await p.click('text=تصفّح الفرص'); await p.waitForSelector('.chips >> text=تطوع'); ok(await p.isVisible('text=لا توجد فرص بعد.'), 'opportunities list with type filters and empty state');
+  await p.click('.tab[href="/app.html?me=1"]'); await p.waitForSelector('#edit');
   await p.click('#langBtn'); ok(await p.evaluate(() => document.documentElement.dir) === 'ltr' && await p.isVisible('text=Edit profile'), 'English LTR switch');
   const small = await p.evaluate(() => [...document.querySelectorAll('button,a.btn,input,select')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 44 && e.type !== 'checkbox' && e.type !== 'radio').map(e => e.outerHTML.slice(0, 60)));
   ok(small.length === 0, 'touch targets >= 44px ' + JSON.stringify(small));
@@ -111,6 +114,19 @@ const srv = http.createServer((req, res) => {
   ok(tabsTxt.includes('توثيق المهارات') && tabsTxt.includes('اقتراحات المهارات') && !tabsTxt.includes('السجل'), 'admin tabs follow permissions (audit hidden without audit.read)');
   await p3.click('text=توثيق المهارات'); await p3.waitForSelector('text=لا توجد طلبات في الانتظار.'); ok(true, 'verification queue empty state');
   await p3.click('text=اقتراحات المهارات'); await p3.waitForSelector('text=لا توجد طلبات في الانتظار.'); ok(true, 'suggestion queue empty state');
+  // Company account: profile, verification gate, draft opportunity
+  const p4 = await b.newPage(); p4.on('pageerror', e => errs.push(e.message));
+  const coMock = mock.replace("let cb=null,sess=null;", "let cb=null,sess={user:{id:'u1'}};").replace("age_confirmed_at:null}}", "age_confirmed_at:'now',terms_accepted_at:'now'}}").replace("account_type:'individual'", "account_type:'company'");
+  await p4.route(/cdn\.jsdelivr\.net\/npm\/@supabase/, r => r.fulfill({ contentType: 'text/javascript', body: coMock }));
+  await p4.route(/@fontsource|challenges\.cloudflare\.com/, r => r.fulfill({ contentType: 'text/css', body: '' }));
+  await p4.goto('http://localhost:8787/app.html?me=1'); await p4.waitForSelector('#cof');
+  ok(await p4.isVisible('text=احفظ ملف الشركة أولًا.'), 'company must save profile before verification');
+  await p4.fill('#col', 'شركة تجريبية'); await p4.fill('#cow', 'http://bad'); await p4.click('#cos'); ok(await p4.isVisible('text=أدخل رابطًا يبدأ بـ https://'), 'company website validated (https only)');
+  await p4.fill('#cow', 'https://co.example.com'); await p4.click('#cos'); await p4.waitForFunction(() => __calls.some(c => c[0] === 'insert' && c[1] === 'company_profiles')); ok(true, 'company profile saved');
+  await p4.goto('http://localhost:8787/app.html?newopp=1'); await p4.waitForSelector('#of');
+  ok(await p4.isDisabled('#osp') && await p4.isVisible('text=النشر متاح بعد توثيق شركتك'), 'unverified company cannot publish (draft only)');
+  await p4.fill('#ot', 'مصور فعاليات'); await p4.fill('#ods', 'نحتاج مصورًا لتغطية مؤتمر لمدة ثلاثة أيام.'); await p4.click('#osd');
+  await p4.waitForFunction(() => __calls.some(c => c[0] === 'insert' && c[1] === 'opportunities' && c[2].status === 'draft')); ok(true, 'draft opportunity saved');
   ok(errs.length === 0, 'no JS errors ' + JSON.stringify(errs));
   await b.close(); srv.close();
 });

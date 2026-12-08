@@ -374,6 +374,51 @@ select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
 select pg_temp.check((select count(*) from my_notifications() where kind in ('verification', 'suggestion')) = 2, 'applicant notified of verification and suggestion outcomes');
 reset role;
 
+
+-- ===== Companies, opportunities, applications (0015) =====
+reset role;
+insert into auth.users (id, email, raw_user_meta_data) values ('c1000000-0000-0000-0000-000000000001', 'co@test.local', '{"age_confirmed":true,"terms_version":"2026-12-08","username":"co_one","account_type":"company"}');
+update profiles set account_type = 'company' where id = 'c1000000-0000-0000-0000-000000000001';
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+select pg_temp.expect_fail($$insert into company_profiles (profile_id, legal_name) values (auth.uid(), 'Fake Co')$$, 'individuals cannot create company profiles');
+select pg_temp.expect_fail($$insert into opportunities (title, description, type) values ('Designer', 'We need a designer for a long project here.', 'freelance')$$, 'individuals cannot create opportunities');
+reset role;
+select pg_temp.as_user('c1000000-0000-0000-0000-000000000001');
+insert into company_profiles (profile_id, legal_name, website, description) values (auth.uid(), 'Co One LLC', 'https://co.example.com', 'We build things.');
+select pg_temp.expect_fail($$update company_profiles set verification_status = 'verified'$$, 'company cannot self-verify');
+insert into opportunities (id, title, description, type) values ('a1000000-0000-0000-0000-000000000001', 'Photographer', 'Event photographer needed for a three-day conference.', 'freelance');
+select pg_temp.expect_fail($$update opportunities set status = 'published' where id = 'a1000000-0000-0000-0000-000000000001'$$, 'unverified company cannot publish');
+insert into company_verification_requests (id, registration_number, contact_name, contact_email) values ('a2000000-0000-0000-0000-000000000001', 'CR-1010', 'Sara', 'sara@co.example.com');
+select pg_temp.check((select verification_status::text from company_profiles where profile_id = auth.uid()) = 'pending', 'request sets company pending');
+reset role;
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select admin_decide_company('a2000000-0000-0000-0000-000000000001', 'verified', 'CR checked');
+reset role;
+select pg_temp.as_user('c1000000-0000-0000-0000-000000000001');
+update opportunities set status = 'published' where id = 'a1000000-0000-0000-0000-000000000001';
+select pg_temp.check((select status::text from opportunities where id = 'a1000000-0000-0000-0000-000000000001') = 'published', 'verified company publishes');
+reset role;
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+select pg_temp.check((select count(*) from opportunities where id = 'a1000000-0000-0000-0000-000000000001') = 1, 'published opportunity visible');
+insert into applications (id, opportunity_id, cover_note) values ('a3000000-0000-0000-0000-000000000001', 'a1000000-0000-0000-0000-000000000001', 'I have shot five conferences before.');
+select pg_temp.expect_fail($$insert into applications (opportunity_id, cover_note) values ('a1000000-0000-0000-0000-000000000001', 'Applying a second time here.')$$, 'duplicate application rejected');
+select pg_temp.expect_fail($$update applications set status = 'accepted'$$, 'applicant cannot accept own application');
+reset role;
+select pg_temp.as_user('d3000000-0000-0000-0000-000000000003');
+select pg_temp.check((select count(*) from applications) = 0, 'other users cannot see applications');
+select pg_temp.expect_fail($$select admin_decide_company('a2000000-0000-0000-0000-000000000001', 'rejected', 'x')$$, 'non-admin cannot decide company verification');
+reset role;
+select pg_temp.as_user('c1000000-0000-0000-0000-000000000001');
+select pg_temp.check((select count(*) from applications) = 1, 'company sees applications to its opportunities');
+update applications set status = 'shortlisted' where id = 'a3000000-0000-0000-0000-000000000001';
+select pg_temp.expect_fail($$update applications set cover_note = 'changed by company here'$$, 'company cannot edit applicant content');
+select pg_temp.check((select count(*) from my_notifications() where kind = 'application') = 1, 'company notified of new application');
+reset role;
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+select pg_temp.check((select detail from my_notifications() where kind = 'application_status') = 'shortlisted', 'applicant notified of status change');
+update applications set status = 'withdrawn' where id = 'a3000000-0000-0000-0000-000000000001';
+reset role;
+
 -- ===== Terms, blocked list, account deletion (0008) =====
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');
