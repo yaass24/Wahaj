@@ -551,7 +551,7 @@ async function vSettings(){
   isModerator().then(ok => { if (ok && $('#admlink')) $('#admlink').innerHTML = `<a class="btn" href="/app.html?admin=1" style="text-decoration:none;margin-top:16px">${t('modPanel')}</a>`; });
   $('#mperm').value = (ps && ps.message_permission) || 'everyone';
   $('#mperm').onchange = async e => { const { error } = await sb.from('profile_settings').update({ message_permission: e.target.value }).eq('user_id', session.user.id); toast(error ? errMsg(error) : t('saved'), !!error); };
-  $('#out2').onclick = () => sb.auth.signOut();
+  $('#out2').onclick = async () => { await sb.auth.signOut().catch(() => {}); location.href = '/'; };
   const { data: bl, error } = await sb.rpc('my_blocked_users');
   $('#bl').innerHTML = error ? `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>` : (!bl.length ? `<p class="muted">${t('noBlocked')}</p>` :
     `<div class="chips">${bl.map(b => `<span class="chip" style="padding:6px 6px 6px 12px">${esc(b.display_name)} <small dir="ltr">@${esc(b.username)}</small><button type="button" class="tbtn" style="min-height:36px;border-radius:999px;padding:4px 10px" data-ub="${esc(b.id)}">${t('unblock')}</button></span>`).join('')}</div>`);
@@ -635,6 +635,7 @@ const setDepth = n => { navDepth = Math.max(0, n); sessionStorage.setItem('wj_de
 function go(href, replace){ if (replace) history.replaceState(null, '', href); else { history.pushState(null, '', href); setDepth(navDepth + 1); } window.scrollTo(0, 0); return route(); }
 
 function renderTabbar(active){
+  const logo = document.querySelector('.brand a'); if (logo) logo.setAttribute('href', isLoggedIn() ? '/app.html' : '/');
   const bar = $('#tabbar'); if (!bar) return;
   if (!isLoggedIn()) { bar.hidden = true; document.body.classList.remove('has-tabs'); refreshNotif(); return; }
   bar.hidden = false; document.body.classList.add('has-tabs');
@@ -932,7 +933,7 @@ document.addEventListener('click', e => {
   window.scrollTo(0, 0); route();
 });
 $('#langBtn').onclick = () => { L = L === 'ar' ? 'en' : 'ar'; localStorage.setItem('wj_lang', L); route(); };
-$('#outBtn').onclick = async () => { await sb.auth.signOut(); };
+$('#outBtn').onclick = async () => { await sb.auth.signOut().catch(() => {}); location.href = '/'; };
 (async () => {
   applyLang();
   if (!configured) return vSetup();

@@ -1,3 +1,5 @@
+// One home: signed-in people go straight to the app (feed + bottom tab bar); this page is for visitors.
+(function(){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^sb-.+-auth-token$/.test(k)&&localStorage.getItem(k)){location.replace('/app.html');return}}}catch{}})();
 // WAHAJ home: a Pinterest-style feed of real public works (no sample/fake content).
 const T={
  ar:{login:'دخول',join:'انضم',join2:'انضم إلى المجتمع',more:'عرض المزيد',explore:'تصفّح الأعمال',kick:'مجتمع إبداعي ومهني',hero:'لكل موهبة<br><em>وهج</em>',heroP:'وهج مساحة تعرض فيها ما تتقنه فعلًا: أعمالك الأصلية ومهاراتك، ويكتشفك الناس من خلال ما تنجزه — بغض النظر عن شهادتك أو خبرتك.',hc1:'خط عربي',hc2:'تصوير',hc3:'برمجة',latest:'اكتشف',seeAll:'عرض الكل',s1h:'كيف يعمل وهج',f1h:'ملف يشبهك',f1p:'صورتك ونبذتك ومهاراتك ومستواك في كل مهارة، في صفحة واحدة.',f2h:'انشر أعمالك',f2p:'ارفع أعمالك الأصلية بكل أنواعها، وتظهر للناس في الصفحة الرئيسية والاستكشاف.',f3h:'تواصل وتابِع',f3p:'تابع المبدعين، وراسلهم برسائل خاصة، وتحكّم بمن يراسلك.',f4h:'قريبًا: توثيق وفرص',f4p:'توثيق المهارات من فريق وهج، وفرص من شركات موثّقة.',joinH:'ابدأ،<br>واجعل <em>موهبتك</em> تُرى.',introH:'اكتشف أعمال المبدعين',introP:'أعمال أصلية من أصحاب المواهب في وهج. انضم وانشر عملك.',introSigned:'أحدث الأعمال',foot:'© 2026 وهج',
@@ -55,7 +57,7 @@ if(!sb){loading=false;failed=true;paintState()}
 else{
  document.getElementById('moreBtn').onclick=load;
  load();
- sb.auth.getSession().then(async({data})=>{if(!data.session)return;
+ sb.auth.getSession().then(async({data})=>{if(!data.session)return;location.replace('/app.html');return;
   const{data:p}=await sb.from('profiles').select('username,display_name,avatar_key').eq('id',data.session.user.id).maybeSingle();
   if(p){viewer=p;render()}}).catch(()=>{});
 }

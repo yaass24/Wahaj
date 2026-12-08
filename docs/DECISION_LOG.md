@@ -35,3 +35,4 @@
 - Back button on every screen: login, signup, reset, onboarding, terms, public profile/work (signed out → home), error states, and all static pages (returns to the previous WAHAJ page, otherwise home).
 - Mobile home (≤860px) opens straight on the works feed (hero hidden); signed-in users see the feed only at every width, with a 'Show more' button (owner 2026-12-09).
 - Work images: kept at up to 2560px (was 1600) with high-quality WebP/JPEG, stepping down only to fit the 5 MB bucket limit; phone feeds show one column so images keep their real size (owner 2026-12-09).
+- One home (owner 2026-12-09): signed-in users opening / go straight to /app.html (feed + bottom tab bar); / is the visitors' page. App logo → /app.html when signed in; logging out returns to /.
