@@ -190,3 +190,38 @@ do $$ begin
     alter publication supabase_realtime add table public.messages;
   end if;
 end $$;
+
+-- ---------------------------------------------------------------------------
+-- Search (parameterised RPCs: no client-built filter strings). Arabic-aware normalisation
+-- is applied for matching only; stored/displayed text is never changed.
+-- ---------------------------------------------------------------------------
+create or replace function public.normalize_search(t text)
+returns text language sql immutable as $$
+  select regexp_replace(translate(lower(coalesce(t, '')), 'أإآٱةىـ', 'ااااهي'), '[ً-ْ]', '', 'g');
+$$;
+
+-- SECURITY INVOKER: results are filtered by the caller's own RLS (blocking, suspension, visibility).
+create or replace function public.search_people(q text, max_rows int default 30)
+returns table (id uuid, username text, display_name text, headline text, avatar_key text)
+language sql stable security invoker set search_path = public as $$
+  select p.id, p.username::text, p.display_name, p.headline, p.avatar_key
+  from profiles p
+  where char_length(ltrim(btrim(q), '@')) between 1 and 60
+    and (public.normalize_search(p.display_name) like '%' || public.normalize_search(ltrim(btrim(q), '@')) || '%'
+         or p.username::text like '%' || lower(ltrim(btrim(q), '@')) || '%')
+  order by (p.username::text = lower(ltrim(btrim(q), '@'))) desc, (public.normalize_search(p.display_name) like public.normalize_search(ltrim(btrim(q), '@')) || '%') desc, p.display_name
+  limit least(greatest(max_rows, 1), 50);
+$$;
+
+create or replace function public.search_works(q text, max_rows int default 30)
+returns table (id uuid, title text, image_path text, visibility public.visibility, owner_id uuid, created_at timestamptz)
+language sql stable security invoker set search_path = public as $$
+  select w.id, w.title, w.image_path, w.visibility, w.owner_id, w.created_at
+  from works w
+  where char_length(btrim(q)) between 1 and 60 and w.visibility = 'public'
+    and (public.normalize_search(w.title) like '%' || public.normalize_search(btrim(q)) || '%'
+         or public.normalize_search(coalesce(w.description, '')) like '%' || public.normalize_search(btrim(q)) || '%')
+  order by w.created_at desc
+  limit least(greatest(max_rows, 1), 50);
+$$;
+grant execute on function public.normalize_search(text), public.search_people(text, int), public.search_works(text, int) to anon, authenticated;

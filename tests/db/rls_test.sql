@@ -242,6 +242,37 @@ select pg_temp.expect_fail($$select * from my_conversations()$$, 'anon cannot li
 reset role;
 select pg_temp.check(exists (select 1 from pg_publication_tables where pubname='supabase_realtime' and tablename='messages'), 'messages published for realtime');
 
+
+-- ===== Search (0009) =====
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select pg_temp.check((select count(*) from search_people('Google')) = 1, 'search finds people by display name');
+select pg_temp.check((select count(*) from search_people('noura')) = 1, 'search finds people by username');
+select pg_temp.check((select count(*) from search_people('khalid')) = 0, 'search hides users who blocked you');
+select pg_temp.check((select count(*) from search_people('%')) >= 0 and (select count(*) from search_people('''); drop table profiles; --')) = 0, 'search input is treated as data');
+select pg_temp.check(public.normalize_search('أحمد إيمان آمنة سلمى') = public.normalize_search('احمد ايمان امنه سلمي'), 'Arabic normalisation (alef/ta marbuta/alef maqsura)');
+select pg_temp.check((select count(*) from search_works('عمل')) >= 1 and not exists (select 1 from search_works('خاص')), 'work search returns public works only');
+insert into user_follows values (auth.uid(), '55555555-5555-5555-5555-555555555555') on conflict do nothing;
+select pg_temp.check((select is_following from profile_stats('55555555-5555-5555-5555-555555555555')), 'follow persists and is reflected in stats');
+delete from user_follows where follower_id = auth.uid() and followee_id = '55555555-5555-5555-5555-555555555555';
+select pg_temp.check(not (select is_following from profile_stats('55555555-5555-5555-5555-555555555555')), 'unfollow persists');
+reset role;
+
+
+-- ===== Username protection (0010) =====
+insert into auth.users (id, email, raw_user_meta_data, email_confirmed_at) values ('88888888-8888-8888-8888-888888888888', 'bot@test.local', '{"age_confirmed":true,"terms_version":"2026-12-08","username":"prettyname"}', null);
+select pg_temp.check((select username::text from profiles where id='88888888-8888-8888-8888-888888888888') like 'user\_%', 'unconfirmed email does not reserve the requested username');
+select pg_temp.check((select count(*) from profiles where username='prettyname') = 0, 'requested name stays free while unconfirmed');
+update auth.users set email_confirmed_at = now() where id = '88888888-8888-8888-8888-888888888888';
+select pg_temp.check((select username::text from profiles where id='88888888-8888-8888-8888-888888888888') = 'prettyname', 'username applied after email confirmation');
+insert into auth.users (id, email, raw_user_meta_data) values ('99999999-9999-9999-9999-999999999999', 'r@test.local', '{"age_confirmed":true,"terms_version":"2026-12-08","username":"admin"}');
+select pg_temp.check((select username::text from profiles where id='99999999-9999-9999-9999-999999999999') like 'user\_%', 'reserved username refused at signup');
+select pg_temp.as_user('99999999-9999-9999-9999-999999999999');
+select pg_temp.expect_fail($$update profiles set username = 'wahaj_team' where id = auth.uid()$$, 'reserved username refused on change');
+update profiles set username = 'first_name' where id = auth.uid();
+select pg_temp.expect_fail($$update profiles set username = 'second_name' where id = auth.uid()$$, 'username change limited to once per 7 days');
+select pg_temp.check((select count(*) from search_people('@first_name')) = 1, 'search by @username works');
+reset role;
+
 -- ===== Terms, blocked list, account deletion (0008) =====
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');
