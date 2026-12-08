@@ -84,7 +84,7 @@ let session = null, me = null, skillCatalog = null;
 
 // ---------- Bot protection: Cloudflare Turnstile (verified server-side by Supabase Auth) ----------
 const captchaKey = (cfg.turnstileSiteKey || '').trim();
-let captchaLib = null, captchaId = null;
+let captchaLib = null, captchaId = null, captchaBroken = false;
 function loadCaptchaLib(){
   if (!captchaKey) return Promise.resolve(null);
   if (captchaLib) return captchaLib;
@@ -102,12 +102,13 @@ async function mountCaptcha(form){
   const box = document.createElement('div');
   box.className = 'captcha'; box.setAttribute('aria-label', t('captchaLabel'));
   form.insertBefore(box, form.querySelector('.btn.p'));
-  try { const ts = await loadCaptchaLib(); if (document.body.contains(box)) captchaId = ts.render(box, { sitekey: captchaKey, language: L, theme: 'light', size: 'flexible' }); }
-  catch (e) { toast(t('e_network'), true); }
+  try { const ts = await loadCaptchaLib(); if (document.body.contains(box)) captchaId = ts.render(box, { sitekey: captchaKey, language: L, theme: 'light', size: 'flexible',
+      'error-callback': () => { captchaBroken = true; box.hidden = true; return true; } }); }
+  catch (e) { captchaBroken = true; box.hidden = true; }
 }
 // Returns a single-use token, or null if the check is not complete. When no site key is configured, returns undefined (no captcha).
 function captchaToken(){
-  if (!captchaKey) return undefined;
+  if (!captchaKey || captchaBroken) return undefined; // server-side enforcement (Supabase) still applies when enabled
   const tk = captchaId !== null && window.turnstile ? window.turnstile.getResponse(captchaId) : '';
   if (!tk) { toast(t('e_captcha'), true); return null; }
   return tk;
