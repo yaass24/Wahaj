@@ -4,7 +4,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; img-src 'self' data: blob: https://ibhlhuvlcepxrhoykzzg.supabase.co; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://accounts.google.com/gsi/style; font-src https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net https://challenges.cloudflare.com https://accounts.google.com/gsi/client; frame-src https://challenges.cloudflare.com https://accounts.google.com/gsi/; connect-src 'self' https://ibhlhuvlcepxrhoykzzg.supabase.co wss://ibhlhuvlcepxrhoykzzg.supabase.co https://accounts.google.com/gsi/; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; worker-src 'self'; manifest-src 'self'; img-src 'self' data: blob: https://ibhlhuvlcepxrhoykzzg.supabase.co; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://accounts.google.com/gsi/style; font-src https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net https://challenges.cloudflare.com https://accounts.google.com/gsi/client; frame-src https://challenges.cloudflare.com https://accounts.google.com/gsi/; connect-src 'self' https://ibhlhuvlcepxrhoykzzg.supabase.co wss://ibhlhuvlcepxrhoykzzg.supabase.co https://accounts.google.com/gsi/; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'
 
 
 /config.js
@@ -17,3 +17,8 @@
   Cache-Control: no-cache
 /
   Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+/manifest.webmanifest
+  Content-Type: application/manifest+json

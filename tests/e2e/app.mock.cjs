@@ -8,7 +8,7 @@ function q(table){const st={table};const api={select(){return api},eq(){return a
  update(p){__calls.push(['update',table,p]);if(table==='profiles')Object.assign(db.profiles,p);return {eq:()=>Promise.resolve({error:null})}},
  insert(p){__calls.push(['insert',table,p]);return Promise.resolve({error:null})},
  then(r){return Promise.resolve({data:table==='skills'?[{id:'s1',name_ar:'خط عربي',name_en:'Calligraphy'}]:[],error:null}).then(r)}};return api}
-let cb=null,sess=null;const storage={from(){return{createSignedUrls(p){return Promise.resolve({data:p.map(x=>({path:x,signedUrl:'data:image/gif;base64,R0lGODlhAQABAAAAACw='})),error:null})},upload(p){__calls.push(['upload',p]);return Promise.resolve({error:null})},remove(){return Promise.resolve({error:null})}}}};const functions={invoke(n,o){__calls.push(['fn',n,o.body]);if(o.body.password==='right'){return Promise.resolve({data:{access_token:'a',refresh_token:'r'},error:null})}return Promise.resolve({data:null,error:{message:'Edge Function returned a non-2xx status code',context:{json:()=>Promise.resolve({error:'Invalid login credentials'})}}})}};window.supabase={createClient(){return{from:q,storage,functions,rpc(n,a){__calls.push(['rpc',n,a]);if(n==='confirm_age_and_account_type'){db.profiles.age_confirmed_at='now';if(a.terms)db.profiles.terms_accepted_at='now'}if(n==='get_my_account')return Promise.resolve({data:[{status:'active',age_confirmed_at:db.profiles.age_confirmed_at,terms_accepted_at:db.profiles.terms_accepted_at||null}],error:null});return Promise.resolve({error:null})},
+let cb=null,sess=null;const storage={from(){return{createSignedUrls(p){return Promise.resolve({data:p.map(x=>({path:x,signedUrl:'data:image/gif;base64,R0lGODlhAQABAAAAACw='})),error:null})},upload(p){__calls.push(['upload',p]);return Promise.resolve({error:null})},remove(){return Promise.resolve({error:null})}}}};const functions={invoke(n,o){__calls.push(['fn',n,o.body]);if(o.body.password==='right'){return Promise.resolve({data:{access_token:'a',refresh_token:'r'},error:null})}return Promise.resolve({data:null,error:{message:'Edge Function returned a non-2xx status code',context:{json:()=>Promise.resolve({error:'Invalid login credentials'})}}})}};window.supabase={createClient(){return{from:q,storage,functions,channel(){const c={on(){return c},subscribe(){return c}};return c},removeChannel(){},rpc(n,a){__calls.push(['rpc',n,a]);if(n==='confirm_age_and_account_type'){db.profiles.age_confirmed_at='now';if(a.terms)db.profiles.terms_accepted_at='now'}if(n==='profile_stats')return Promise.resolve({data:[{followers:0,following:0,works:0,is_following:false,can_message:true}],error:null});if(n==='unread_message_count')return Promise.resolve({data:0,error:null});if(n==='my_conversations')return Promise.resolve({data:[],error:null});if(n==='search_people')return Promise.resolve({data:[{id:'u2',username:'salman',display_name:'سلمان',headline:null,avatar_key:null}],error:null});if(n==='get_my_account')return Promise.resolve({data:[{status:'active',age_confirmed_at:db.profiles.age_confirmed_at,terms_accepted_at:db.profiles.terms_accepted_at||null}],error:null});return Promise.resolve({error:null})},
  auth:{onAuthStateChange(f){cb=f},getSession(){return Promise.resolve({data:{session:sess}})},
  signInWithPassword(c){__calls.push(['login',c.email,c.options&&c.options.captchaToken]);sess={user:{id:'u1'}};setTimeout(()=>cb('SIGNED_IN',sess));return Promise.resolve({error:null})},
  signInWithOAuth(o){__calls.push(['oauth',o.provider]);return Promise.resolve({error:null})},signUp(o){__calls.push(['signup',o.options.data,o.options.captchaToken]);return Promise.resolve({error:null})},
@@ -55,17 +55,21 @@ const srv = http.createServer((req, res) => {
   await p.fill('#email', 'r@test.com'); await p.fill('#pw', 'x'); if (process.env.CAPTCHA) { await p.waitForSelector('.captcha:has-text("[turnstile]")'); await p.evaluate(() => { window.__tok = 'tok-login'; }); } await p.click('#go');
   await p.waitForSelector('text=خطوة أخيرة');
   if (process.env.CAPTCHA) ok((await p.evaluate(() => __calls)).find(c => c[0] === 'login')[2] === 'tok-login', 'login sends captcha token to Supabase'); ok(true, 'unconfirmed account routed to onboarding');
-  await p.check('#age'); await p.check('#terms'); await p.click('#go'); await p.waitForSelector('.navbar');
+  await p.check('#age'); await p.check('#terms'); await p.click('#go'); await p.waitForSelector('#tabbar:not([hidden])');
   ok((await p.evaluate(() => __calls)).find(c => c[0] === 'rpc' && c[1] === 'confirm_age_and_account_type')[2].terms, 'onboarding records terms acceptance');
   ok(await p.isVisible('text=لا توجد أعمال منشورة بعد'), 'home feed with empty state after onboarding');
-  await p.click('.navi[href="/app.html?me=1"]'); await p.waitForSelector('#edit');
+  await p.click('.tab[href="/app.html?me=1"]'); await p.waitForSelector('#edit');
   ok((await p.evaluate(() => __calls)).some(c => c[0] === 'rpc' && c[1] === 'confirm_age_and_account_type'), 'onboarding calls confirm_age RPC');
   await p.selectOption('#sk', 's1'); await p.click('#addb');
   ok((await p.evaluate(() => __calls)).some(c => c[0] === 'insert' && c[1] === 'user_skills'), 'add skill inserts user_skills');
-  await p.click('.navi[href="/app.html?new=1"]'); await p.waitForSelector('#ti'); await p.click('#go');
+  await p.click('.tab[href="/app.html?new=1"]'); await p.waitForSelector('#ti'); await p.click('#go');
   ok(await p.isVisible('text=اختر صورة للعمل'), 'publish requires an image');
   ok(!(await p.evaluate(() => __calls)).some(c => c[0] === 'upload'), 'nothing uploaded when validation fails');
-  await p.goBack(); await p.waitForSelector('#edit'); ok(true, 'browser back button returns to profile');
+  await p.click('.backb'); await p.waitForSelector('#edit'); ok(true, 'in-app Back button returns to profile');
+  await p.click('.tab[href="/app.html?explore=1"]'); await p.fill('#q', '@salman'); await p.waitForSelector('text=سلمان');
+  ok((await p.evaluate(() => __calls)).some(c => c[0] === 'rpc' && c[1] === 'search_people' && c[2].q === '@salman'), 'search uses parameterised RPC');
+  await p.click('.tab[href="/app.html?messages=1"]'); await p.waitForSelector('text=لا توجد محادثات بعد'); ok(true, 'messages inbox empty state reachable from tab bar');
+  await p.click('.tab[href="/app.html?me=1"]'); await p.waitForSelector('#edit');
   await p.click('#langBtn'); ok(await p.evaluate(() => document.documentElement.dir) === 'ltr' && await p.isVisible('text=Edit profile'), 'English LTR switch');
   const small = await p.evaluate(() => [...document.querySelectorAll('button,a.btn,input,select')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 44 && e.type !== 'checkbox' && e.type !== 'radio').map(e => e.outerHTML.slice(0, 60)));
   ok(small.length === 0, 'touch targets >= 44px ' + JSON.stringify(small));

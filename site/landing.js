@@ -21,7 +21,7 @@ function wall(){const t=T[L];return wallSpec.map(([k,c,r,i],n)=>{const st=`grid-
 function render(){const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=t[e.dataset.h]);
  document.getElementById('discover').innerHTML=wall();
- document.getElementById('lang').textContent=L=='ar'?'English':'العربية';}
+ document.querySelector('#lang .lc').textContent=L=='ar'?'EN':'ع';}
 document.getElementById('lang').onclick=()=>{L=L=='ar'?'en':'ar';render()};render();
 
 // ---- Live showcase: real public works from WAHAJ creators (falls back to the generated art) ----
@@ -57,10 +57,8 @@ function applyViewer(){
   if (!viewer) return;
   const u = UI[L], acts = document.querySelector('.top .acts'); if (!acts) return;
   const name = escH(viewer.display_name || viewer.username || '');
-  acts.innerHTML = `<button class="btn" id="lang" type="button">${L === 'ar' ? 'English' : 'العربية'}</button>`
-    + `<a class="btn p" href="/app.html?new=1">${u.addWork}</a>`
+  acts.innerHTML = `<a class="btn p" href="/app.html?new=1">${u.addWork}</a>`
     + `<a class="btn me" href="/app.html?me=1" aria-label="${u.myProfile}: ${name}"><span class="mono" aria-hidden="true">${escH((viewer.display_name || '?')[0])}</span><span class="nm">${name}</span></a>`;
-  document.getElementById('lang').onclick = () => { L = L == 'ar' ? 'en' : 'ar'; render(); };
   // signed-in: every 'Join' call-to-action becomes 'Add work' (drop data-t so re-renders never restore 'Join')
   document.querySelectorAll('[data-t="join"], [data-v="join"]').forEach(a => { a.removeAttribute('data-t'); a.setAttribute('data-v', 'join'); a.href = '/app.html?new=1'; a.textContent = u.addWork; });
   document.querySelectorAll('[data-t="login"]').forEach(a => { a.hidden = true; });

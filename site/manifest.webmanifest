@@ -1,0 +1,22 @@
+{
+  "name": "وهج | WAHAJ",
+  "short_name": "وهج",
+  "description": "منصة لعرض المواهب والمهارات والأعمال الأصلية — WAHAJ talent & skills network",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/app.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#6B0F2B",
+  "categories": ["social", "lifestyle", "productivity"],
+  "icons": [
+    { "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "أضف عملًا", "url": "/app.html?new=1" },
+    { "name": "الرسائل", "url": "/app.html?messages=1" }
+  ]
+}

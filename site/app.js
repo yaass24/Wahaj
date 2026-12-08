@@ -21,7 +21,10 @@ const I18N = {
     blockConfirm:'حظر هذا المستخدم؟ لن يرى أحدكما ملف الآخر أو أعماله.', blocked:'تم الحظر', reportTitle:'الإبلاغ عن محتوى', reason:'السبب', details:'تفاصيل', send2:'إرسال البلاغ', reported:'وصلنا بلاغك وسيراجعه فريق الإشراف.', e_dup_report:'سبق أن أبلغت عن هذا، والبلاغ قيد المراجعة.', e_quota:'وصلت للحد اليومي. حاول غدًا.',
     r_sexual_content:'محتوى جنسي', r_harassment:'تحرش أو إساءة', r_threats:'تهديد', r_impersonation:'انتحال شخصية', r_spam:'إزعاج أو سبام', r_fraud:'احتيال', r_copyright:'انتهاك حقوق ملكية', r_illegal_content:'محتوى غير قانوني', r_privacy_violation:'انتهاك خصوصية', r_exploitative_content:'استغلال', r_other:'أخرى', protectNote:'لا يتوفر تنزيل للأعمال الأصلية.', settings:'الإعدادات', terms:'أوافق على <a href="/terms.html" target="_blank" rel="noopener">شروط الاستخدام</a> و<a href="/privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>', termsReq:'يجب الموافقة على الشروط وسياسة الخصوصية', termsTitle:'تحديث الشروط', termsSub:'قبل المتابعة، راجع شروط الاستخدام وسياسة الخصوصية ووافق عليها.', agree:'موافق ومتابعة',
     edit2:'تعديل', editWork:'تعديل العمل', blockedList:'الحسابات المحظورة', noBlocked:'لم تحظر أي حساب.', unblocked:'تم إلغاء الحظر', account:'الحساب', deleteAccount:'حذف الحساب',
-    deleteInfo:'يحذف حسابك وملفك ومهاراتك وأعمالك وصورها وبلاغاتك نهائيًا. لا يمكن التراجع.', reauthPw:'أدخل كلمة المرور للتأكيد', reauthGoogle:'تأكيد هويتي عبر Google', typeDelete:'اكتب DELETE للتأكيد', deleteNow:'حذف حسابي نهائيًا', deletingFiles:'جارٍ حذف الملفات…', accountDeleted:'تم حذف حسابك. نتمنى أن نراك مجددًا.', e_reauth:'لأمان حسابك، أكّد هويتك ثم حاول خلال 15 دقيقة.', removeSkillQ:'إزالة هذه المهارة من ملفك؟', unsaved:'لديك تغييرات غير محفوظة. هل تريد المغادرة؟'},
+    deleteInfo:'يحذف حسابك وملفك ومهاراتك وأعمالك وصورها وبلاغاتك نهائيًا. لا يمكن التراجع.', reauthPw:'أدخل كلمة المرور للتأكيد', reauthGoogle:'تأكيد هويتي عبر Google', typeDelete:'اكتب DELETE للتأكيد', deleteNow:'حذف حسابي نهائيًا', deletingFiles:'جارٍ حذف الملفات…', accountDeleted:'تم حذف حسابك. نتمنى أن نراك مجددًا.', e_reauth:'لأمان حسابك، أكّد هويتك ثم حاول خلال 15 دقيقة.', removeSkillQ:'إزالة هذه المهارة من ملفك؟', unsaved:'لديك تغييرات غير محفوظة. هل تريد المغادرة؟', back:'رجوع', messages:'الرسائل', searchLabel:'بحث', searchPh:'ابحث عن شخص أو @اسم_مستخدم أو عمل', people:'الأشخاص', searchHint:'اكتب اسمًا أو اسم مستخدم للبحث.', noResults:'لا توجد نتائج. جرّب كلمة أخرى.', followers:'متابِع', following:'يتابع', follow:'متابعة', unfollow:'إلغاء المتابعة', message:'رسالة',
+    changePhoto:'تغيير الصورة', removePhoto:'إزالة الصورة', removePhotoQ:'إزالة صورتك الشخصية؟', preview:'معاينة', zoom:'تكبير', posX:'الموضع الأفقي', posY:'الموضع العمودي', unreadLbl:'غير مقروءة', searchConv:'ابحث في المحادثات', retry:'إعادة المحاولة',
+    blockedConv:'لا يمكن المراسلة في هذه المحادثة.', you:'أنت', noMessagesYet:'لا رسائل بعد', inboxEmpty:'لا توجد محادثات بعد', inboxHint:'افتح ملف أي شخص واضغط «رسالة» لبدء محادثة.', findPeople:'ابحث عن أشخاص', cantMessage:'هذا الحساب لا يستقبل رسائل منك حاليًا.',
+    typeMessage:'اكتب رسالة…', send:'إرسال', sending:'جارٍ الإرسال…', failed:'لم تُرسل', sayHello:'ابدأ المحادثة بتحية 👋', msgPerm:'من يمكنه مراسلتي', msgEveryone:'الجميع', msgFollowing:'من أتابعهم فقط', msgNobody:'لا أحد', forYou:'لك', followingFeed:'المتابَعون', followingEmpty:'لم تتابع أحدًا بعد، أو لم ينشر من تتابعهم أعمالًا.', privacy:'الخصوصية'},
   en: {lang:'العربية', logout:'Log out', loading:'Loading…',
     welcome:'Welcome!', welcomeSub:'Log in or create an account', emailOrUser:'Email or username', e_userlogin_off:'Username login is not available yet. Please use your email.', e_ident:'Enter a valid email or username.', email:'Email', password:'Password', login:'Log in',
     google:'Continue with Google', or:'or', noAccount:'No account?', createAccount:'Create account', haveAccount:'Have an account?', forgot:'Forgot password?',
@@ -44,7 +47,10 @@ const I18N = {
     blockConfirm:'Block this user? Neither of you will see the other\'s profile or works.', blocked:'Blocked', reportTitle:'Report content', reason:'Reason', details:'Details', send2:'Send report', reported:'Report received. Our moderation team will review it.', e_dup_report:'You already reported this; it is under review.', e_quota:'Daily limit reached. Try again tomorrow.',
     r_sexual_content:'Sexual content', r_harassment:'Harassment or abuse', r_threats:'Threats', r_impersonation:'Impersonation', r_spam:'Spam', r_fraud:'Fraud', r_copyright:'Copyright infringement', r_illegal_content:'Illegal content', r_privacy_violation:'Privacy violation', r_exploitative_content:'Exploitation', r_other:'Other', protectNote:'Original works cannot be downloaded.', settings:'Settings', terms:'I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms of Use</a> and <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>', termsReq:'You must accept the Terms and Privacy Policy', termsTitle:'Terms update', termsSub:'Before continuing, please review and accept the Terms of Use and Privacy Policy.', agree:'Agree and continue',
     edit2:'Edit', editWork:'Edit work', blockedList:'Blocked accounts', noBlocked:'You have not blocked anyone.', unblocked:'Unblocked', account:'Account', deleteAccount:'Delete account',
-    deleteInfo:'Permanently deletes your account, profile, skills, works and their images, and your reports. This cannot be undone.', reauthPw:'Enter your password to confirm', reauthGoogle:'Confirm my identity with Google', typeDelete:'Type DELETE to confirm', deleteNow:'Permanently delete my account', deletingFiles:'Deleting files…', accountDeleted:'Your account has been deleted.', e_reauth:'For your security, confirm your identity and try again within 15 minutes.', removeSkillQ:'Remove this skill from your profile?', unsaved:'You have unsaved changes. Leave anyway?'}
+    deleteInfo:'Permanently deletes your account, profile, skills, works and their images, and your reports. This cannot be undone.', reauthPw:'Enter your password to confirm', reauthGoogle:'Confirm my identity with Google', typeDelete:'Type DELETE to confirm', deleteNow:'Permanently delete my account', deletingFiles:'Deleting files…', accountDeleted:'Your account has been deleted.', e_reauth:'For your security, confirm your identity and try again within 15 minutes.', removeSkillQ:'Remove this skill from your profile?', unsaved:'You have unsaved changes. Leave anyway?', back:'Back', messages:'Messages', searchLabel:'Search', searchPh:'Search people, @username or works', people:'People', searchHint:'Type a name or username to search.', noResults:'No results. Try another word.', followers:'Followers', following:'Following', follow:'Follow', unfollow:'Unfollow', message:'Message',
+    changePhoto:'Change photo', removePhoto:'Remove photo', removePhotoQ:'Remove your profile photo?', preview:'Preview', zoom:'Zoom', posX:'Horizontal position', posY:'Vertical position', unreadLbl:'unread', searchConv:'Search conversations', retry:'Retry',
+    blockedConv:'Messaging is not available in this conversation.', you:'You', noMessagesYet:'No messages yet', inboxEmpty:'No conversations yet', inboxHint:'Open anyone\'s profile and tap “Message” to start.', findPeople:'Find people', cantMessage:'This account is not accepting messages from you right now.',
+    typeMessage:'Write a message…', send:'Send', sending:'Sending…', failed:'Not sent', sayHello:'Say hello 👋', msgPerm:'Who can message me', msgEveryone:'Everyone', msgFollowing:'Only people I follow', msgNobody:'Nobody', forYou:'For you', followingFeed:'Following', followingEmpty:'You are not following anyone yet, or they have not published works.', privacy:'Privacy'}
 };
 let L = localStorage.getItem('wj_lang') || 'ar';
 const t = k => I18N[L][k] ?? k;
@@ -55,7 +61,7 @@ const USERNAME_RE = /^[a-z0-9_]{3,30}$/;
 const TERMS_VERSION = '2026-12-08';
 
 
-function applyLang(){ document.documentElement.lang = L; document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr'; $('#langBtn').textContent = t('lang'); $('#outBtn').textContent = t('logout'); }
+function applyLang(){ document.documentElement.lang = L; document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr'; $('#langBtn .lc').textContent = L === 'ar' ? 'EN' : 'ع'; $('#outBtn').textContent = t('logout'); }
 function toast(msg, bad){ document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast' + (bad ? ' bad' : ''); d.setAttribute('role', bad ? 'alert' : 'status'); d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
 function errMsg(e){
   const m = (e && (e.message || e.error_description || '')).toLowerCase();
@@ -292,13 +298,15 @@ async function vMe(){
   let skills = [];
   try { skills = me.account_type === 'individual' ? await loadSkills(me.id) : []; } catch (e) { toast(errMsg(e), true); }
   const link = location.origin + '/app.html?u=' + encodeURIComponent(me.username);
-  view.innerHTML = navBar('me') + `
-    <div class="profile-head"><div class="av" aria-hidden="true">${esc((me.display_name || '?')[0])}</div>
-      <div><h1 style="margin:0">${esc(me.display_name)}</h1><div class="muted" dir="ltr" style="text-align:start">@${esc(me.username)}</div></div></div>
+  const st = await loadStats(me.id);
+  view.innerHTML = navBar('me') + topBar(t('myProfile'), { back: false, action: `<a class="iconb" href="/app.html?settings=1" aria-label="${t('settings')}">${svgI('gear')}</a>` }) + `
+    <div class="profile-head">${avatarHtml(me, 72)}
+      <div><h2 style="margin:0;font-size:22px;font-weight:700">${esc(me.display_name)}</h2><div class="muted" dir="ltr" style="text-align:start">@${esc(me.username)}</div></div></div>
     ${me.headline ? `<p>${esc(me.headline)}</p>` : ''}${me.bio ? `<p class="muted" style="margin-top:6px" dir="auto">${esc(me.bio)}</p>` : ''}
     ${me.open_to_opportunities ? `<p class="chip v" style="margin-top:10px">${t('openOpp')}</p>` : ''}
     ${me.account_type === 'company' ? `<div class="banner" style="margin-top:14px">${t('companyNote')}</div>` : ''}
-    <button class="btn" id="edit" style="margin-top:16px">${t('edit')}</button>
+    ${statsHtml(st)}
+    <button class="btn" id="edit" style="margin-top:12px">${t('edit')}</button>
     ${me.account_type === 'individual' ? `<h2>${t('skills')}</h2>
       <div class="chips" id="skills">${skills.length ? skills.map(s => `<span class="chip ${s.verification_status === 'verified' ? 'v' : ''}">${s.verification_status === 'verified' ? '✓ ' : ''}${esc(skillName(s.skills))} <small>· ${t(s.level)}</small><button type="button" data-rm="${esc(s.id)}" aria-label="${t('remove')} ${esc(skillName(s.skills))}">×</button></span>`).join('') : `<p class="muted">${t('noSkills')}</p>`}</div>
       <p class="muted" style="font-size:12px;margin-top:8px">${t('selfReported')}</p>
@@ -321,13 +329,14 @@ async function vMe(){
 }
 
 function vEdit(){
-  view.innerHTML = `<h1>${t('edit')}</h1><form id="f" novalidate style="margin-top:16px">
+  view.innerHTML = topBar(t('edit'), { fallback: '/app.html?me=1' }) + `<div id="avbox"></div><form id="f" novalidate style="margin-top:16px">
     <label class="f">${t('displayName')}<input id="dn" maxlength="80" value="${esc(me.display_name)}"></label>
     <label class="f">${t('username')}<input id="un" dir="ltr" maxlength="30" value="${esc(me.username)}"><span class="hint">${t('usernameHint')}</span></label>
     <label class="f">${t('headline')} <span class="opt"></span><input id="hl" maxlength="120" value="${esc(me.headline)}" dir="auto"></label>
     <label class="f">${t('bio')}<textarea id="bio" rows="4" maxlength="1000" dir="auto">${esc(me.bio)}</textarea></label>
     <label class="check"><input type="checkbox" id="open" ${me.open_to_opportunities ? 'checked' : ''}><span>${t('open')}</span></label>
     <button class="btn p" id="go">${t('save')}</button><button class="btn" type="button" id="cancel">${t('cancel')}</button></form>`;
+  avatarEditor(() => vEdit());
   $('#cancel').onclick = vMe;
   $('#un').oninput = e => { e.target.value = e.target.value.toLowerCase(); };
   $('#f').onsubmit = e => { e.preventDefault(); const dn = $('#dn'), un = $('#un');
@@ -345,20 +354,25 @@ async function vPublic(username){
   view.innerHTML = '<div class="spinner" role="status"></div>';
   username = String(username || '').toLowerCase();
   if (!USERNAME_RE.test(username)) { view.innerHTML = `<p class="banner">${t('notFound')}</p><a class="btn" href="/app.html" style="margin-top:12px;text-decoration:none">${t('home')}</a>`; return; }
-  const { data: p, error } = await sb.from('profiles').select('id,username,display_name,bio,headline,open_to_opportunities,account_type').eq('username', username).maybeSingle();
+  const { data: p, error } = await sb.from('profiles').select('id,username,display_name,bio,headline,open_to_opportunities,account_type,avatar_key').eq('username', username).maybeSingle();
   if (error) { view.innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`; return; }
   if (!p) { view.innerHTML = `<p class="banner">${t('notFound')}</p><a class="btn" href="/app.html" style="margin-top:12px;text-decoration:none">${t('home')}</a>`; return; }
   let skills = []; try { skills = await loadSkills(p.id); } catch {}
   const self = session && session.user.id === p.id;
-  view.innerHTML = navBar('') + `<p class="muted" style="margin-bottom:12px">${t('publicProfile')}</p>
-    <div class="profile-head"><div class="av" aria-hidden="true">${esc((p.display_name || '?')[0])}</div><div><h1 style="margin:0">${esc(p.display_name)}</h1><div class="muted" dir="ltr" style="text-align:start">@${esc(p.username)}</div></div></div>
+  const st = await loadStats(p.id);
+  view.innerHTML = navBar('') + topBar(p.display_name, { fallback: '/app.html?explore=1' }) + `
+    <div class="profile-head">${avatarHtml(p, 72)}<div><h2 style="margin:0;font-size:22px;font-weight:700" dir="auto">${esc(p.display_name)}</h2><div class="muted" dir="ltr" style="text-align:start">@${esc(p.username)}</div></div></div>
+    ${statsHtml(st)}
+    ${!self && isLoggedIn() ? `<div class="row pacts"><button class="btn ${st.is_following ? '' : 'p'}" id="folb">${st.is_following ? t('unfollow') : t('follow')}</button><button class="btn" id="msgb">${svgI('msg', 'class="bi"')}${t('message')}</button></div>` : ''}
+    ${self ? `<a class="btn" href="/app.html?me=1" style="text-decoration:none;margin-top:12px">${t('myProfile')}</a>` : ''}
     ${p.headline ? `<p dir="auto">${esc(p.headline)}</p>` : ''}${p.bio ? `<p class="muted" style="margin-top:6px" dir="auto">${esc(p.bio)}</p>` : ''}
     ${p.open_to_opportunities ? `<p class="chip v" style="margin-top:10px">${t('openOpp')}</p>` : ''}
     ${skills.length ? `<h2>${t('skills')}</h2><div class="chips">${skills.map(s => `<span class="chip ${s.verification_status === 'verified' ? 'v' : ''}" style="padding:6px 12px">${s.verification_status === 'verified' ? '✓ ' : ''}${esc(skillName(s.skills))} <small>· ${t(s.level)}</small></span>`).join('')}</div><p class="muted" style="font-size:12px;margin-top:8px">${t('selfReported')}</p>` : ''}
     <h2>${t('works')}</h2><div id="pw"><div class="spinner" role="status"></div></div>
     ${!self && isLoggedIn() ? `<div class="row" style="margin-top:20px"><button class="btn" id="repp">${t('report')}</button><button class="btn" id="blkp">${t('block')}</button></div><div id="repbox"></div>` : ''}`;
   renderWorks($('#pw'), sb.from('works').select('id,title,image_path,visibility,owner_id,created_at').eq('owner_id', p.id).eq('visibility', 'public').order('created_at', { ascending: false }).limit(60), 'noWorks');
-  if (!self && isLoggedIn()) { $('#repp').onclick = () => reportForm({ profile_id: p.id }); $('#blkp').onclick = () => blockUser(p.id); }
+  if (!self && isLoggedIn()) { $('#repp').onclick = () => reportForm({ profile_id: p.id }); $('#blkp').onclick = () => blockUser(p.id);
+    $('#folb').onclick = () => toggleFollow($('#folb'), p.id, st); $('#msgb').onclick = () => openConversationWith(p.id, $('#msgb')); }
 }
 
 function googleSvg(){ return '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>'; }
@@ -367,11 +381,6 @@ function googleSvg(){ return '<svg width="20" height="20" viewBox="0 0 48 48" ar
 // ---------- Works, feed, reporting, blocking ----------
 const PAGE = 24;
 const isLoggedIn = () => !!(session && me && me.age_confirmed_at && me.terms_accepted_at);
-function navBar(active){
-  if (!isLoggedIn()) return '';
-  const item = (k, href, label) => `<a class="navi ${active === k ? 'on' : ''}" href="${href}" ${active === k ? 'aria-current="page"' : ''}>${label}</a>`;
-  return `<nav class="navbar" aria-label="app"><a class="navi" href="/">${t('explore')}</a>${item('home', '/app.html', t('home'))}${me.account_type === 'individual' ? item('new', '/app.html?new=1', t('newWork')) : ''}${item('me', '/app.html?me=1', t('myProfile'))}${item('settings', '/app.html?settings=1', t('settings'))}</nav>`;
-}
 async function signedUrls(paths){
   const list = paths.filter(Boolean); if (!list.length) return {};
   const { data, error } = await sb.storage.from('works').createSignedUrls(list, 3600); // short-lived, RLS-checked
@@ -397,15 +406,22 @@ async function renderWorks(container, query, emptyKey){
   return data;
 }
 async function vHome(){
-  view.innerHTML = navBar('home') + `<h1>${t('works')}</h1><div id="feed"><div class="spinner" role="status"></div></div><button class="btn" id="moreb" hidden>${t('more')}</button>`;
+  const mode = new URLSearchParams(location.search).get('f') === 'following' ? 'following' : 'all';
+  view.innerHTML = navBar('home') + topBar(t('home'), { back: false }) + `<div class="ptabs" role="tablist"><a class="ptab ${mode === 'all' ? 'on' : ''}" role="tab" aria-selected="${mode === 'all'}" href="/app.html">${t('forYou')}</a><a class="ptab ${mode === 'following' ? 'on' : ''}" role="tab" aria-selected="${mode === 'following'}" href="/app.html?f=following">${t('followingFeed')}</a></div><div id="feed"><div class="spinner" role="status"></div></div><button class="btn" id="moreb" hidden>${t('more')}</button>`;
   let page = 0; const all = [];
   const load = async () => {
-    const q = sb.from('works').select('id,title,image_path,visibility,owner_id,created_at,profiles(username,display_name)')
+    let q = sb.from('works').select('id,title,image_path,visibility,owner_id,created_at,profiles(username,display_name)')
       .eq('visibility', 'public').order('created_at', { ascending: false }).range(page * PAGE, page * PAGE + PAGE - 1);
+    if (mode === 'following') {
+      const { data: fl } = await sb.from('user_follows').select('followee_id').eq('follower_id', session.user.id).limit(500);
+      const ids = (fl || []).map(x => x.followee_id);
+      if (!ids.length) { $('#feed').innerHTML = `<div class="empty"><p class="muted">${t('followingEmpty')}</p><a class="btn p" href="/app.html?explore=1" style="text-decoration:none;margin-top:12px">${t('findPeople')}</a></div>`; return; }
+      q = q.in('owner_id', ids);
+    }
     const { data, error } = await q;
     if (error) { $('#feed').innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`; return; }
     all.push(...data);
-    if (!all.length) { $('#feed').innerHTML = `<p class="muted">${t('feedEmpty')}</p>`; return; }
+    if (!all.length) { $('#feed').innerHTML = `<p class="muted">${t(mode === 'following' ? 'followingEmpty' : 'feedEmpty')}</p>`; return; }
     const urls = await signedUrls(all.map(w => w.image_path));
     $('#feed').innerHTML = `<div class="wgrid">${all.map(w => workCard(w, urls)).join('')}</div>`; protectImages($('#feed'));
     $('#moreb').hidden = data.length < PAGE;
@@ -434,7 +450,7 @@ function processImage(file){
 async function vNew(){
   if (me.account_type !== 'individual') return vHome();
   const { data: cats } = await sb.from('categories').select('id,name_ar,name_en').is('parent_id', null).eq('is_active', true).order('position');
-  view.innerHTML = navBar('new') + `<h1>${t('newWork')}</h1><form id="f" novalidate style="margin-top:16px">
+  view.innerHTML = navBar('new') + topBar(t('newWork'), { fallback: '/app.html' }) + `<div></div><form id="f" novalidate style="margin-top:16px">
     <label class="f">${t('wImage')}<input id="img" type="file" accept="image/jpeg,image/png,image/webp"><span class="hint">${t('wImageHint')}</span></label>
     <img id="prev" class="work-img" alt="" hidden style="width:100%;border-radius:14px;margin:-4px 0 14px">
     <label class="f">${t('wTitle')}<input id="ti" maxlength="120" dir="auto" required></label>
@@ -470,7 +486,7 @@ async function vWork(id){
   if (!w) return void (view.innerHTML = navBar('') + `<p class="banner">${t('notFound')}</p><a class="btn" href="/app.html" style="margin-top:12px;text-decoration:none">${t('home')}</a>`);
   const urls = await signedUrls([w.image_path]); const owner = w.profiles || {}; const mine = session && w.owner_id === session.user.id;
   const date = new Intl.DateTimeFormat(L === 'ar' ? 'ar-SA' : 'en-GB', { dateStyle: 'medium' }).format(new Date(w.created_at));
-  view.innerHTML = navBar('') + `
+  view.innerHTML = navBar('') + topBar(t('works'), { fallback: '/app.html' }) + `
     ${urls[w.image_path] ? `<img class="work-img" src="${esc(urls[w.image_path])}" alt="${esc(w.title)}" style="width:100%;border-radius:16px">` : ''}
     <h1 style="margin-top:16px" dir="auto">${esc(w.title)} ${w.visibility === 'private' ? `<small class="badge">${t('privateBadge')}</small>` : ''}</h1>
     <p class="muted">${t('by')} <a href="/app.html?u=${encodeURIComponent(owner.username || '')}">${esc(owner.display_name || '')}</a> · ${esc(date)}</p>
@@ -516,10 +532,13 @@ function vTerms(){
 const jwtIat = () => { try { return JSON.parse(atob(session.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).iat || 0; } catch { return 0; } };
 const recentlyAuthed = () => jwtIat() > Date.now() / 1000 - 840;
 async function vSettings(){
-  view.innerHTML = navBar('settings') + `<h1>${t('settings')}</h1>
+  const { data: ps } = await sb.from('profile_settings').select('message_permission').eq('user_id', session.user.id).maybeSingle();
+  view.innerHTML = navBar('me') + topBar(t('settings'), { fallback: '/app.html?me=1' }) + `<h2>${t('privacy')}</h2><label class="f">${t('msgPerm')}<select id="mperm"><option value="everyone">${t('msgEveryone')}</option><option value="following">${t('msgFollowing')}</option><option value="nobody">${t('msgNobody')}</option></select></label>
     <h2>${t('blockedList')}</h2><div id="bl"><div class="spinner" role="status"></div></div>
     <h2>${t('account')}</h2><div class="card" style="margin-top:0"><p class="muted" dir="ltr" style="text-align:start">${esc(session.user.email || '')}</p><button class="btn" id="out2" style="margin-top:10px">${t('logout')}</button></div>
     <h2 id="delete">${t('deleteAccount')}</h2><div class="card" style="margin-top:0;border-color:#F4C7C3"><p style="margin-bottom:12px">${t('deleteInfo')}</p><div id="delbox"></div></div>`;
+  $('#mperm').value = (ps && ps.message_permission) || 'everyone';
+  $('#mperm').onchange = async e => { const { error } = await sb.from('profile_settings').update({ message_permission: e.target.value }).eq('user_id', session.user.id); toast(error ? errMsg(error) : t('saved'), !!error); };
   $('#out2').onclick = () => sb.auth.signOut();
   const { data: bl, error } = await sb.rpc('my_blocked_users');
   $('#bl').innerHTML = error ? `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>` : (!bl.length ? `<p class="muted">${t('noBlocked')}</p>` :
@@ -571,7 +590,7 @@ async function vEditWork(id){
     sb.from('works').select('id,title,description,category_id,visibility,owner_id').eq('id', id).maybeSingle(),
     sb.from('categories').select('id,name_ar,name_en').is('parent_id', null).eq('is_active', true).order('position')]);
   if (!w || w.owner_id !== session.user.id) return void (view.innerHTML = navBar('') + `<p class="banner">${t('notFound')}</p>`);
-  view.innerHTML = navBar('') + `<h1>${t('editWork')}</h1><form id="f" novalidate style="margin-top:16px">
+  view.innerHTML = navBar('') + topBar(t('editWork'), { fallback: '/app.html?w=' + w.id }) + `<div></div><form id="f" novalidate style="margin-top:16px">
     <label class="f">${t('wTitle')}<input id="ti" maxlength="120" dir="auto" value="${esc(w.title)}"></label>
     <label class="f">${t('wDesc')}<textarea id="de" rows="4" maxlength="2000" dir="auto">${esc(w.description || '')}</textarea></label>
     <label class="f">${t('category')}<select id="ca"><option value="">—</option>${(cats || []).map(c => `<option value="${esc(c.id)}" ${c.id === w.category_id ? 'selected' : ''}>${esc(L === 'ar' ? c.name_ar : c.name_en)}</option>`).join('')}</select></label>
@@ -584,6 +603,220 @@ async function vEditWork(id){
       if (error) return toast(errMsg(error), true); dirty = false; toast(t('saved')); history.replaceState(null, '', '/app.html?w=' + w.id); vWork(w.id); }); };
 }
 
+
+// ======================================================================
+// App shell: bottom tab bar (mobile) / top tabs (desktop), top bar with Back,
+// explore & search, follow, profile photo, messaging (realtime), PWA.
+// ======================================================================
+const ICON = {
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  explore: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  msg: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+  back: '<path d="m15 18-6-6 6-6"/>', send: '<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>', more: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'
+};
+const svgI = (k, extra = '') => `<svg viewBox="0 0 24 24" aria-hidden="true" ${extra}>${ICON[k]}</svg>`;
+let navDepth = Number(sessionStorage.getItem('wj_depth') || 0);
+const setDepth = n => { navDepth = Math.max(0, n); sessionStorage.setItem('wj_depth', String(navDepth)); };
+function go(href, replace){ if (replace) history.replaceState(null, '', href); else { history.pushState(null, '', href); setDepth(navDepth + 1); } window.scrollTo(0, 0); return route(); }
+
+function renderTabbar(active){
+  const bar = $('#tabbar'); if (!bar) return;
+  if (!isLoggedIn()) { bar.hidden = true; document.body.classList.remove('has-tabs'); return; }
+  bar.hidden = false; document.body.classList.add('has-tabs');
+  const tab = (k, href, icon, label, extra = '') => `<a class="tab ${active === k ? 'on' : ''} ${k === 'new' ? 'tab-new' : ''}" href="${href}" ${active === k ? 'aria-current="page"' : ''}>${svgI(icon)}<span>${label}</span>${extra}</a>`;
+  bar.innerHTML = tab('home', '/app.html', 'home', t('home'))
+    + tab('explore', '/app.html?explore=1', 'explore', t('explore'))
+    + (me.account_type === 'individual' ? tab('new', '/app.html?new=1', 'plus', t('newWork')) : '')
+    + tab('messages', '/app.html?messages=1', 'msg', t('messages'), `<b class="badge-n" id="unreadBadge" hidden></b>`)
+    + tab('me', '/app.html?me=1', 'user', t('myProfile'));
+  refreshUnread();
+}
+// navBar() is kept for existing views: it now only selects the active tab.
+function navBar(active){ renderTabbar(active || ''); return ''; }
+
+// Top bar with a real Back: returns to the previous in-app screen, or a safe fallback.
+function topBar(title, { back = true, fallback = '/app.html', action = '' } = {}){
+  return `<div class="topbar">${back ? `<button class="iconb backb" type="button" data-back="${esc(fallback)}" aria-label="${t('back')}">${svgI('back')}</button>` : '<span class="iconb-ph"></span>'}
+    <h1 class="tb-title" dir="auto">${esc(title)}</h1>${action || '<span class="iconb-ph"></span>'}</div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-back]'); if (!b) return;
+  if (navDepth > 0) history.back(); else go(b.dataset.back, true); // popstate restores the previous screen
+});
+
+const avatarUrl = key => key ? `${cfg.supabaseUrl}/storage/v1/object/public/avatars/${key.split('/').map(encodeURIComponent).join('/')}` : '';
+function avatarHtml(p, size = 64, cls = ''){
+  const name = (p && (p.display_name || p.username)) || '?';
+  return p && p.avatar_key ? `<img class="av ${cls}" src="${esc(avatarUrl(p.avatar_key))}" alt="" width="${size}" height="${size}" style="width:${size}px;height:${size}px">`
+    : `<div class="av ${cls}" aria-hidden="true" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.4)}px">${esc(name[0])}</div>`;
+}
+
+// ---------- Explore & search ----------
+async function vExplore(){
+  renderTabbar('explore');
+  const qs = new URLSearchParams(location.search); const q0 = qs.get('q') || ''; const kind0 = qs.get('k') === 'works' ? 'works' : 'people';
+  view.innerHTML = topBar(t('explore'), { back: false }) + `
+    <form id="sf" role="search" class="searchbox"><label class="sr" for="q">${t('searchLabel')}</label>
+      <input id="q" type="search" dir="auto" maxlength="60" placeholder="${t('searchPh')}" value="${esc(q0)}" autocomplete="off" enterkeyhint="search"></form>
+    <div class="ptabs" role="tablist"><button type="button" role="tab" class="ptab ${kind0 === 'people' ? 'on' : ''}" data-k="people" aria-selected="${kind0 === 'people'}">${t('people')}</button><button type="button" role="tab" class="ptab ${kind0 === 'works' ? 'on' : ''}" data-k="works" aria-selected="${kind0 === 'works'}">${t('works')}</button></div>
+    <div id="sr" aria-live="polite"></div>`;
+  let kind = kind0, timer = null, seq = 0;
+  const run = async () => {
+    const q = $('#q').value.trim(); const my = ++seq;
+    history.replaceState(null, '', '/app.html?explore=1' + (q ? '&q=' + encodeURIComponent(q) : '') + (kind === 'works' ? '&k=works' : ''));
+    const box = $('#sr');
+    if (!q) { box.innerHTML = `<p class="muted">${t('searchHint')}</p>`; if (kind === 'works') renderWorks(box, sb.from('works').select('id,title,image_path,visibility,owner_id,created_at,profiles(username,display_name)').eq('visibility', 'public').order('created_at', { ascending: false }).limit(24), 'feedEmpty'); return; }
+    box.innerHTML = '<div class="spinner" role="status"></div>';
+    if (kind === 'people') {
+      const { data, error } = await sb.rpc('search_people', { q, max_rows: 30 }); if (my !== seq) return;
+      if (error) return void (box.innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`);
+      box.innerHTML = data.length ? `<ul class="plist">${data.map(p => `<li><a class="prow" href="/app.html?u=${encodeURIComponent(p.username)}">${avatarHtml(p, 44)}<span><b dir="auto">${esc(p.display_name)}</b><small dir="ltr">@${esc(p.username)}</small>${p.headline ? `<small dir="auto">${esc(p.headline)}</small>` : ''}</span></a></li>`).join('')}</ul>` : `<p class="muted">${t('noResults')}</p>`;
+    } else {
+      const { data, error } = await sb.rpc('search_works', { q, max_rows: 30 }); if (my !== seq) return;
+      if (error) return void (box.innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`);
+      if (!data.length) return void (box.innerHTML = `<p class="muted">${t('noResults')}</p>`);
+      const urls = await signedUrls(data.map(w => w.image_path)); if (my !== seq) return;
+      box.innerHTML = `<div class="wgrid">${data.map(w => workCard(w, urls)).join('')}</div>`; protectImages(box);
+    }
+  };
+  $('#q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 300); });
+  $('#sf').onsubmit = e => { e.preventDefault(); clearTimeout(timer); run(); $('#q').blur(); };
+  view.querySelectorAll('.ptab').forEach(b => b.onclick = () => { kind = b.dataset.k; view.querySelectorAll('.ptab').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); }); run(); });
+  run();
+}
+
+// ---------- Follow ----------
+async function loadStats(id){ const { data } = await sb.rpc('profile_stats', { target: id }); return (data && data[0]) || { followers: 0, following: 0, works: 0, is_following: false, can_message: false }; }
+const statsHtml = s => `<div class="stats"><div><b>${s.works}</b><span>${t('works')}</span></div><div><b id="fcount">${s.followers}</b><span>${t('followers')}</span></div><div><b>${s.following}</b><span>${t('following')}</span></div></div>`;
+async function toggleFollow(btn, target, stats){
+  await busy(btn, async () => {
+    const res = stats.is_following
+      ? await sb.from('user_follows').delete().eq('follower_id', session.user.id).eq('followee_id', target)
+      : await sb.from('user_follows').insert({ follower_id: session.user.id, followee_id: target });
+    if (res.error && res.error.code !== '23505') return toast(errMsg(res.error), true);
+    const fresh = await loadStats(target); Object.assign(stats, fresh); // confirm against the database
+  });
+  btn.textContent = stats.is_following ? t('unfollow') : t('follow'); btn.classList.toggle('p', !stats.is_following);
+  const c = $('#fcount'); if (c) c.textContent = stats.followers;
+}
+
+// ---------- Profile photo: pick → crop/position → upload 512px (EXIF stripped) ----------
+function avatarEditor(onDone){
+  const box = $('#avbox');
+  box.innerHTML = `<div class="avrow">${avatarHtml(me, 72)}<div class="avbtns"><label class="btn" style="cursor:pointer">${t('changePhoto')}<input id="avfile" type="file" accept="image/jpeg,image/png,image/webp" class="sr"></label>${me.avatar_key ? `<button class="btn" type="button" id="avrm">${t('removePhoto')}</button>` : ''}</div></div><div id="crop"></div>`;
+  if ($('#avrm')) $('#avrm').onclick = () => confirm(t('removePhotoQ')) && busy($('#avrm'), async () => {
+    const old = me.avatar_key; const { error } = await sb.from('profiles').update({ avatar_key: null }).eq('id', me.id);
+    if (error) return toast(errMsg(error), true); if (old) await sb.storage.from('avatars').remove([old]); me.avatar_key = null; toast(t('saved')); onDone(); });
+  $('#avfile').onchange = e => { const f = e.target.files[0]; if (!f) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size > 15 * 1024 * 1024) return toast(t('imgBad'), true);
+    const img = new Image(); const url = URL.createObjectURL(f);
+    img.onload = () => {
+      const S = 260; let z = 1, ox = 0, oy = 0;
+      $('#crop').innerHTML = `<div class="card"><canvas id="cv" width="${S}" height="${S}" class="cropcv" aria-label="${t('preview')}"></canvas>
+        <label class="f">${t('zoom')}<input id="cz" type="range" min="1" max="3" step="0.01" value="1"></label>
+        <div class="row"><label class="f">↔<input id="cx" type="range" min="-1" max="1" step="0.01" value="0" aria-label="${t('posX')}"></label><label class="f">↕<input id="cy" type="range" min="-1" max="1" step="0.01" value="0" aria-label="${t('posY')}"></label></div>
+        <button class="btn p" id="csave">${t('save')}</button><button class="btn" type="button" id="ccancel">${t('cancel')}</button></div>`;
+      const draw = (c, size) => { const ctx = c.getContext('2d'); const base = Math.min(img.width, img.height) / z;
+        const sx = (img.width - base) / 2 * (1 + ox), sy = (img.height - base) / 2 * (1 + oy);
+        ctx.clearRect(0, 0, size, size); ctx.drawImage(img, Math.max(0, Math.min(img.width - base, sx)), Math.max(0, Math.min(img.height - base, sy)), base, base, 0, 0, size, size); };
+      const cv = $('#cv'); draw(cv, S);
+      ['cz', 'cx', 'cy'].forEach(id => $('#' + id).oninput = () => { z = +$('#cz').value; ox = +$('#cx').value; oy = +$('#cy').value; draw(cv, S); });
+      $('#ccancel').onclick = () => { URL.revokeObjectURL(url); $('#crop').innerHTML = ''; };
+      $('#csave').onclick = () => busy($('#csave'), async () => {
+        const out = document.createElement('canvas'); out.width = out.height = 512; draw(out, 512); URL.revokeObjectURL(url);
+        const blob = await new Promise(r => out.toBlob(b => b && b.type === 'image/webp' ? r(b) : out.toBlob(r, 'image/jpeg', 0.88), 'image/webp', 0.88));
+        if (!blob) return toast(t('imgBad'), true);
+        const ext = blob.type === 'image/webp' ? 'webp' : 'jpg'; const path = `${me.id}/avatar-${Date.now()}.${ext}`;
+        const up = await sb.storage.from('avatars').upload(path, blob, { contentType: blob.type, upsert: false });
+        if (up.error) return toast(errMsg(up.error), true);
+        const old = me.avatar_key; const { error } = await sb.from('profiles').update({ avatar_key: path }).eq('id', me.id);
+        if (error) { await sb.storage.from('avatars').remove([path]); return toast(errMsg(error), true); }
+        if (old) await sb.storage.from('avatars').remove([old]); // no orphaned files
+        me.avatar_key = path; toast(t('saved')); onDone();
+      });
+    };
+    img.onerror = () => toast(t('imgBad'), true); img.src = url; };
+}
+
+// ---------- Messaging ----------
+let unreadTimer = null;
+async function refreshUnread(){
+  if (!isLoggedIn()) return; const b = $('#unreadBadge');
+  const { data } = await sb.rpc('unread_message_count'); const n = Number(data || 0);
+  if (b) { b.hidden = !n; b.textContent = n > 99 ? '99+' : String(n); }
+  const tab = document.querySelector('.tab[href="/app.html?messages=1"]'); if (tab) tab.setAttribute('aria-label', `${t('messages')}${n ? ' — ' + n + ' ' + t('unreadLbl') : ''}`);
+}
+let liveChannel = null, inboxChannel = null;
+function stopLive(){ if (liveChannel) { sb.removeChannel(liveChannel); liveChannel = null; } }
+function watchInbox(){ // badge updates in real time on any screen
+  if (inboxChannel || !isLoggedIn() || !sb.channel) return;
+  inboxChannel = sb.channel('inbox:' + session.user.id).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, () => { refreshUnread(); if (new URLSearchParams(location.search).get('messages')) vInbox(); }).subscribe();
+}
+const fmtTime = iso => { const d = new Date(iso), now = new Date(); const same = d.toDateString() === now.toDateString();
+  return new Intl.DateTimeFormat(L === 'ar' ? 'ar-SA' : 'en-GB', same ? { hour: 'numeric', minute: '2-digit' } : { day: 'numeric', month: 'short' }).format(d); };
+async function vInbox(){
+  renderTabbar('messages'); stopLive();
+  view.innerHTML = topBar(t('messages'), { back: false }) + `<label class="sr" for="cf">${t('searchConv')}</label><input id="cf" class="cfilter" type="search" dir="auto" placeholder="${t('searchConv')}"><div id="il"><div class="spinner" role="status"></div></div>`;
+  const { data, error } = await sb.rpc('my_conversations');
+  if (error) return void ($('#il').innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div><a class="btn" href="/app.html?messages=1" style="margin-top:10px;text-decoration:none">${t('retry')}</a>`);
+  const draw = list => { $('#il').innerHTML = list.length ? `<ul class="clist">${list.map(c => `<li><a class="crow ${c.unread ? 'unread' : ''}" href="/app.html?c=${esc(c.conversation_id)}">${avatarHtml({ display_name: c.other_display_name, avatar_key: c.other_avatar_key }, 48)}
+      <span class="cmain"><span class="ctop"><b dir="auto">${esc(c.other_display_name)}</b><time>${esc(fmtTime(c.last_at))}</time></span>
+      <span class="cprev" dir="auto">${c.blocked ? t('blockedConv') : c.last_body ? (c.last_from_me ? t('you') + ': ' : '') + esc(c.last_body) : t('noMessagesYet')}</span></span>
+      ${c.unread ? `<b class="badge-n" aria-label="${c.unread} ${t('unreadLbl')}">${c.unread}</b>` : ''}</a></li>`).join('')}</ul>`
+    : `<div class="empty"><p><b>${t('inboxEmpty')}</b></p><p class="muted">${t('inboxHint')}</p><a class="btn p" href="/app.html?explore=1" style="text-decoration:none;margin-top:12px">${t('findPeople')}</a></div>`; };
+  draw(data);
+  $('#cf').oninput = e => { const q = e.target.value.trim().toLowerCase(); draw(q ? data.filter(c => (c.other_display_name + ' ' + c.other_username).toLowerCase().includes(q)) : data); };
+  watchInbox();
+}
+async function openConversationWith(userId, btn){
+  await busy(btn, async () => { const { data, error } = await sb.rpc('start_conversation', { other: userId });
+    if (error) return toast(/not allowed/.test(error.message || '') ? t('cantMessage') : errMsg(error), true); go('/app.html?c=' + data); });
+}
+async function vConversation(id){
+  renderTabbar('messages'); stopLive();
+  if (!/^[0-9a-f-]{36}$/.test(id)) return vInbox();
+  const [{ data: conv }, { data: msgs, error }] = await Promise.all([
+    sb.rpc('my_conversations'),
+    sb.from('messages').select('id,sender_id,body,created_at,client_id').eq('conversation_id', id).order('created_at', { ascending: true }).limit(300)]);
+  const c = (conv || []).find(x => x.conversation_id === id);
+  if (error || !c) return void (view.innerHTML = topBar(t('messages'), { fallback: '/app.html?messages=1' }) + `<p class="banner">${t('notFound')}</p>`);
+  const head = `<a class="tb-title tb-user" href="/app.html?u=${encodeURIComponent(c.other_username)}">${avatarHtml({ display_name: c.other_display_name, avatar_key: c.other_avatar_key }, 32)}<span dir="auto">${esc(c.other_display_name)}</span></a>`;
+  view.innerHTML = `<div class="topbar"><button class="iconb backb" type="button" data-back="/app.html?messages=1" aria-label="${t('back')}">${svgI('back')}</button>${head}<span class="iconb-ph"></span></div>
+    <div id="thread" class="thread" role="log" aria-live="polite"></div>
+    ${c.blocked ? `<div class="banner">${t('blockedConv')}</div>` : `<form id="mf" class="composer" novalidate><label class="sr" for="mb">${t('typeMessage')}</label><textarea id="mb" rows="1" maxlength="2000" dir="auto" placeholder="${t('typeMessage')}" enterkeyhint="send"></textarea><button class="iconb sendb" id="ms" aria-label="${t('send')}">${svgI('send')}</button></form>`}`;
+  const thread = $('#thread'); const seen = new Set();
+  const bubble = m => { const mine = m.sender_id === session.user.id;
+    return `<div class="msg ${mine ? 'me' : 'them'} ${m.state || ''}" data-cid="${esc(m.client_id || '')}"><p dir="auto">${esc(m.body)}</p><time>${m.state === 'sending' ? t('sending') : m.state === 'failed' ? `${t('failed')} · <button type="button" class="link retry">${t('retry')}</button>` : esc(fmtTime(m.created_at))}</time></div>`; };
+  const add = (m, scroll = true) => { if (m.id && seen.has(m.id)) return; if (m.id) seen.add(m.id);
+    const ex = m.client_id && thread.querySelector(`[data-cid="${CSS.escape(m.client_id)}"]`);
+    if (ex) ex.outerHTML = bubble(m); else thread.insertAdjacentHTML('beforeend', bubble(m));
+    if (scroll) thread.lastElementChild && thread.lastElementChild.scrollIntoView({ block: 'end' }); };
+  if (!msgs.length) thread.innerHTML = `<p class="muted center" id="noMsg">${t('sayHello')}</p>`;
+  msgs.forEach(m => add(m, false)); requestAnimationFrame(() => thread.lastElementChild && thread.lastElementChild.scrollIntoView({ block: 'end' }));
+  sb.rpc('mark_conversation_read', { conv: id }).then(refreshUnread);
+  if (sb.channel) liveChannel = sb.channel('conv:' + id).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `conversation_id=eq.${id}` },
+    p => { const n = $('#noMsg'); if (n) n.remove(); add(p.new); if (p.new.sender_id !== session.user.id) sb.rpc('mark_conversation_read', { conv: id }).then(refreshUnread); }).subscribe();
+  if (c.blocked) return;
+  const send = async (body, client_id) => {
+    const n = $('#noMsg'); if (n) n.remove();
+    add({ body, client_id, sender_id: session.user.id, state: 'sending', created_at: new Date().toISOString() });
+    const { data, error } = await sb.from('messages').insert({ conversation_id: id, sender_id: session.user.id, body, client_id }).select('id,sender_id,body,created_at,client_id').single();
+    if (error && error.code !== '23505') { add({ body, client_id, sender_id: session.user.id, state: 'failed' }); toast(/limit/.test(error.message || '') ? t('e_quota') : errMsg(error), true); return; }
+    if (data) add(data);
+  };
+  thread.addEventListener('click', e => { const r = e.target.closest('.retry'); if (!r) return; const el = r.closest('.msg'); send(el.querySelector('p').textContent, el.dataset.cid); }); // same client_id → never duplicated
+  const mb = $('#mb');
+  mb.addEventListener('input', () => { mb.style.height = 'auto'; mb.style.height = Math.min(140, mb.scrollHeight) + 'px'; });
+  mb.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && window.matchMedia('(hover:hover)').matches) { e.preventDefault(); $('#mf').requestSubmit(); } });
+  $('#mf').onsubmit = e => { e.preventDefault(); const body = mb.value.trim(); if (!body) return; mb.value = ''; mb.style.height = 'auto'; send(body, crypto.randomUUID()); mb.focus(); };
+}
+
+// ---------- PWA ----------
+if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+
 // ---------- Router ----------
 let recovering = false;
 async function route(){
@@ -593,22 +826,27 @@ async function route(){
   const u = qs.get('u');
   if (session && !me) { try { await loadMe(); } catch {} }
   if (u) return vPublic(u);
+  stopLive && stopLive();
   if (qs.get('w')) return vWork(qs.get('w'));
-  $('#outBtn').hidden = !session;
+  $('#outBtn').hidden = true;
   if (recovering) return vNewPassword();
-  if (!session) return vLogin();
+  if (!session) { renderTabbar(''); return vLogin(); }
   try { await loadMe(); } catch (e) { view.innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(e))}</div>`; return; }
   if (!me.age_confirmed_at) return vOnboarding();
   if (!me.terms_accepted_at) return vTerms();
+  watchInbox();
   if (qs.get('new')) return vNew();
   if (qs.get('edit')) return vEditWork(qs.get('edit'));
   if (qs.get('settings')) return vSettings();
+  if (qs.get('explore')) return vExplore();
+  if (qs.get('messages')) return vInbox();
+  if (qs.get('c')) return vConversation(qs.get('c'));
   if (qs.get('me')) return vMe();
   vHome();
 }
 const scrollMem = {};
 // Back/forward: restore the previous screen and its scroll position
-window.addEventListener('popstate', async () => { dirty = false; const key = location.pathname + location.search; await route(); if (scrollMem[key]) window.scrollTo(0, scrollMem[key]); });
+window.addEventListener('popstate', async () => { dirty = false; setDepth(navDepth - 1); const key = location.pathname + location.search; await route(); if (scrollMem[key]) window.scrollTo(0, scrollMem[key]); });
 // In-app navigation without full reloads (keeps state, faster on mobile)
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="/app.html"]');
@@ -616,7 +854,7 @@ document.addEventListener('click', e => {
   e.preventDefault();
   if (dirty && !confirm(t('unsaved'))) return;
   dirty = false; scrollMem[location.pathname + location.search] = window.scrollY;
-  if (a.getAttribute('href') !== location.pathname + location.search) history.pushState(null, '', a.getAttribute('href'));
+  if (a.getAttribute('href') !== location.pathname + location.search) { history.pushState(null, '', a.getAttribute('href')); setDepth(navDepth + 1); }
   window.scrollTo(0, 0); route();
 });
 $('#langBtn').onclick = () => { L = L === 'ar' ? 'en' : 'ar'; localStorage.setItem('wj_lang', L); route(); };
