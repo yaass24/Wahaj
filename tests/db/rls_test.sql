@@ -199,6 +199,49 @@ select pg_temp.check((select count(*) from works) = 0, 'blocked user cannot see 
 reset role;
 
 
+
+-- ===== Messaging, avatars, follows (0009) =====
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select start_conversation('55555555-5555-5555-5555-555555555555') as conv \gset
+select pg_temp.check((select start_conversation('55555555-5555-5555-5555-555555555555')) = :'conv'::uuid, 'existing conversation reused (no duplicates)');
+insert into messages (conversation_id, sender_id, body, client_id) values (:'conv', auth.uid(), 'مرحبا <script>x</script>', 'c0000000-0000-0000-0000-000000000001');
+select pg_temp.expect_fail($$insert into messages (conversation_id, sender_id, body, client_id) values ((select id from conversations limit 1), auth.uid(), 'dup', 'c0000000-0000-0000-0000-000000000001')$$, 'retry with same client_id cannot duplicate');
+select pg_temp.expect_fail($$insert into messages (conversation_id, sender_id, body, client_id) values ((select id from conversations limit 1), '55555555-5555-5555-5555-555555555555', 'spoof', gen_random_uuid())$$, 'cannot send as another user');
+select pg_temp.expect_fail($$insert into messages (conversation_id, sender_id, body, client_id) values ((select id from conversations limit 1), auth.uid(), '   ', gen_random_uuid())$$, 'empty message rejected');
+select pg_temp.expect_fail($$select start_conversation('22222222-2222-2222-2222-222222222222')$$, 'cannot message a user who blocked you');
+select pg_temp.expect_fail($$update profiles set avatar_key = '22222222-2222-2222-2222-222222222222/avatar-1700000000000.webp' where id = auth.uid()$$, 'avatar must live in own folder');
+update profiles set avatar_key = '11111111-1111-1111-1111-111111111111/avatar-1700000000000.webp' where id = auth.uid();
+select pg_temp.expect_fail($$insert into storage.objects (bucket_id, name) values ('avatars', '55555555-5555-5555-5555-555555555555/avatar-1.webp')$$, 'cannot upload avatar into another users folder');
+reset role;
+select pg_temp.as_user('55555555-5555-5555-5555-555555555555');
+select pg_temp.check((select count(*) from messages) = 1, 'recipient reads the message');
+select pg_temp.check((select unread from my_conversations() limit 1) = 1 and unread_message_count() = 1, 'unread count correct');
+select mark_conversation_read(:'conv');
+select pg_temp.check(unread_message_count() = 0, 'mark as read clears unread');
+insert into messages (conversation_id, sender_id, body, client_id) values (:'conv', auth.uid(), 'أهلًا Noura', gen_random_uuid());
+update profile_settings set message_permission = 'nobody' where user_id = auth.uid();
+reset role;
+select pg_temp.as_user('66666666-6666-6666-6666-666666666666');
+select pg_temp.check((select count(*) from messages) = 0 and (select count(*) from conversations) = 0, 'non-participant cannot read conversations or messages');
+select pg_temp.expect_fail($$insert into messages (conversation_id, sender_id, body, client_id) values ((select id from conversations limit 1), auth.uid(), 'intrude', gen_random_uuid())$$, 'non-participant cannot post');
+select pg_temp.expect_fail($$select start_conversation('55555555-5555-5555-5555-555555555555')$$, 'recipient setting "nobody" enforced server-side');
+reset role;
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+insert into messages (conversation_id, sender_id, body, client_id) values (:'conv', auth.uid(), 'reply allowed in existing thread', gen_random_uuid());
+select pg_temp.check((select followers from profile_stats('11111111-1111-1111-1111-111111111111')) >= 0, 'profile stats available');
+reset role;
+insert into blocks values ('55555555-5555-5555-5555-555555555555', '11111111-1111-1111-1111-111111111111');
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select pg_temp.expect_fail($$insert into messages (conversation_id, sender_id, body, client_id) values ((select id from conversations limit 1), auth.uid(), 'after block', gen_random_uuid())$$, 'blocking stops messaging');
+select pg_temp.check(not (select can_message from profile_stats('55555555-5555-5555-5555-555555555555') union all select false limit 1), 'blocked profile not messageable');
+reset role;
+delete from blocks where blocker_id = '55555555-5555-5555-5555-555555555555';
+select pg_temp.as_user(null);
+select pg_temp.expect_fail($$select count(*) from messages$$, 'anon cannot read messages');
+select pg_temp.expect_fail($$select * from my_conversations()$$, 'anon cannot list conversations');
+reset role;
+select pg_temp.check(exists (select 1 from pg_publication_tables where pubname='supabase_realtime' and tablename='messages'), 'messages published for realtime');
+
 -- ===== Terms, blocked list, account deletion (0008) =====
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');

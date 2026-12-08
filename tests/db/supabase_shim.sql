@@ -23,3 +23,5 @@ create or replace function auth.jwt() returns jsonb language sql stable as $$
   select coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb,
                   jsonb_build_object('sub', auth.uid(), 'iat', extract(epoch from now())::bigint)) $$;
 grant execute on function auth.jwt() to anon, authenticated;
+
+do $$ begin if not exists (select 1 from pg_publication where pubname='supabase_realtime') then create publication supabase_realtime; end if; end $$;
