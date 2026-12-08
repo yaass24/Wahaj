@@ -185,6 +185,11 @@ h1.big em{color:var(--wine)}.kick{color:var(--wine)}
  .join{padding:36px 16px;margin:8px 0 28px;border-radius:22px}.join h2{font-size:28px}.join .btn{margin-top:18px}
  footer{font-size:12px}
 }
+
+/* posts first on mobile; signed-in users see posts only (2026-12-09) */
+@media(max-width:860px){.hero2{display:none}#discover{padding-top:4px}}
+body.signed .hero2,body.signed .how,body.signed .join{display:none}
+.loadmore{display:flex;justify-content:center;margin:0 0 28px}
 </style></head><body>
 
 
@@ -196,7 +201,7 @@ h1.big em{color:var(--wine)}.kick{color:var(--wine)}
  <section id="discover"><div class="shead"><h2 data-t="latest"></h2><a href="/app.html?explore=1&amp;k=works" class="more" data-t="seeAll"></a></div>
  <div class="feed" id="feed" aria-live="polite" aria-busy="true"></div>
  <div id="feedState" class="fstate"><span class="spin" role="status" aria-label="…"></span></div>
- <div id="more" aria-hidden="true"></div></section>
+ <div class="loadmore"><button class="btn" id="moreBtn" type="button" hidden></button></div></section>
  <section class="how" id="how"><h2 data-t="s1h"></h2>
   <div class="feat">
    <div><span class="fi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><h3 data-t="f1h"></h3><p data-t="f1p"></p></div>

@@ -33,3 +33,4 @@
 - Follow-up (owner): **navy #001D3E is now the primary colour** (buttons, primary actions, text, borders) and **burgundy #6B0F2B is secondary** (badges, active tab, avatars, hero accent, join band). Logo unchanged (navy + gold), so the UI now matches it. Recolouring the logo to burgundy was the alternative; not done because the logo is a protected asset.
 - Refinement (owner-approved 2026-12-09): Bold theme lightened — form fields 1.5px light border, no shadow until focus; app frame and header thinner, no frame shadow; hard shadow kept for buttons, cards and works.
 - Back button on every screen: login, signup, reset, onboarding, terms, public profile/work (signed out → home), error states, and all static pages (returns to the previous WAHAJ page, otherwise home).
+- Mobile home (≤860px) opens straight on the works feed (hero hidden); signed-in users see the feed only at every width, with a 'Show more' button (owner 2026-12-09).
