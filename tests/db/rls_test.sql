@@ -457,6 +457,25 @@ select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
 select pg_temp.check((select count(*) from works where id = 'b0000000-0000-0000-0000-000000000009') = 1, 'published draft becomes visible');
 reset role;
 
+
+-- ===== Media kinds, cover, talent discovery (0018) =====
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+insert into works (owner_id, title, kind, description) values (auth.uid(), 'Short story', 'text', 'Once upon a time in the old souq of Riyadh...');
+insert into works (owner_id, title, kind, link_url) values (auth.uid(), 'My film', 'link', 'https://youtube.com/watch?v=abc');
+select pg_temp.expect_fail($$insert into works (owner_id, title, kind, link_url) values (auth.uid(), 'Bad link', 'link', 'javascript:alert(1)')$$, 'link works require https');
+select pg_temp.expect_fail($$insert into works (owner_id, title, kind) values (auth.uid(), 'Empty text', 'text')$$, 'text works need content');
+select pg_temp.expect_fail($$update profiles set cover_key = 'd1000000-0000-0000-0000-000000000001/cover-d1000000-0000-0000-0000-000000000001.webp' where id = auth.uid()$$, 'cover must be in own folder');
+select pg_temp.expect_fail($$insert into saved_candidates (company_id, candidate_id) values (auth.uid(), 'd3000000-0000-0000-0000-000000000003')$$, 'individuals cannot save candidates');
+reset role;
+select pg_temp.as_user('c1000000-0000-0000-0000-000000000001');
+select pg_temp.check((select count(*) from search_talent(null, 'fan_i')) = 1 and (select verified from search_talent(null, 'fan_i')), 'company finds talent with verified skill');
+insert into saved_candidates (company_id, candidate_id) values (auth.uid(), 'd2000000-0000-0000-0000-000000000002');
+select pg_temp.check((select count(*) from saved_candidates) = 1, 'company saved candidate');
+reset role;
+select pg_temp.as_user('d3000000-0000-0000-0000-000000000003');
+select pg_temp.check((select count(*) from saved_candidates) = 0, 'saved candidates private to company');
+reset role;
+
 -- ===== Terms, blocked list, account deletion (0008) =====
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');

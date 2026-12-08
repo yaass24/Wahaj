@@ -16,8 +16,10 @@ Branch: product-completion. main = production: no merge without owner approval.
 
 - [x] 2.11 drafts (owner-only until published; DB) · 2.08 links (https only) + achievements/certificates · 1.07/2.04 location (public toggle), languages, interests · 2.02 categories browse/follow + category pages · 2.01 For You uses interests/followed categories with fallback · 2.22 password change — PASS: DB 186, E2E 55 (+CAPTCHA), CRAWL. Migration 20261209000500; patch 2026-12-09-drafts.sql.
 
+- [x] 2.10 text + link works (https only; image as before) · 2.05 cover image (≤1 MB, own folder) · 3.04 talent discovery (skill, verified-only, blocks respected) · 3.05 saved candidates (private) — PASS: DB 193, E2E 59 (+CAPTCHA), CRAWL. Migration 20261209000600; patch 2026-12-09-media-talent.sql. Video/audio/document uploads: DECISION NEEDED (free-tier storage + moderation); link works cover them for now.
+
 ## Remaining (ordered)
-2.19 notification events (like/comment/verification/application) · 3.04/3.05 talent discovery + saved candidates · 2.05 cover image · 2.09 archive · 2.10 more media types · 2.16 reviews · 2.06 templates · 1.10 system routes
+2.19 notification events (like/comment/verification/application) · 2.09 archive · 2.16 reviews · 2.06 templates · 1.10 system routes
 
 ## Blockers
 - Native iOS/Android (Expo): environment has no package installs and no macOS/Xcode → needs new environment + owner developer accounts.
