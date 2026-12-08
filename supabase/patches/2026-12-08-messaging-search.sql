@@ -1,4 +1,5 @@
--- WAHAJ patch: messaging, profile photos, follows, search, username protection (0009 + 0010). Run ONCE in Supabase → SQL Editor.
+-- WAHAJ patch: messaging, profile photos, follows, search, username protection (0009 + 0010).
+-- SAFE TO RE-RUN: existing objects are replaced or skipped. Paste into Supabase → SQL Editor → Run.
 
 -- ===== supabase/migrations/20261208000900_messaging_avatars_follows.sql
 -- WAHAJ — 0009: profile photos, follow stats, and private 1:1 text messaging (BR-21, BR-22).
@@ -7,6 +8,7 @@
 -- ---------------------------------------------------------------------------
 -- Profile photos (public, processed 512px images; originals never stored)
 -- ---------------------------------------------------------------------------
+alter table public.profiles drop constraint if exists profiles_avatar_owner;
 alter table public.profiles add constraint profiles_avatar_owner
   check (avatar_key is null or avatar_key ~ ('^' || id::text || '/avatar-[0-9]{10,16}\.(webp|jpg)$'));
 
@@ -14,8 +16,10 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
 values ('avatars', 'avatars', true, 1048576, array['image/jpeg', 'image/webp'])
 on conflict (id) do update set public = true, file_size_limit = 1048576, allowed_mime_types = array['image/jpeg', 'image/webp'];
 
+drop policy if exists avatars_upload on storage.objects;
 create policy avatars_upload on storage.objects for insert to authenticated
   with check (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text and public.is_active_user());
+drop policy if exists avatars_delete on storage.objects;
 create policy avatars_delete on storage.objects for delete to authenticated
   using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
 -- No SELECT policy: public bucket files are served by URL; the API cannot list all users' avatars.
@@ -23,22 +27,22 @@ create policy avatars_delete on storage.objects for delete to authenticated
 -- ---------------------------------------------------------------------------
 -- Messaging
 -- ---------------------------------------------------------------------------
-create table public.conversations (
+create table if not exists public.conversations (
   id uuid primary key default gen_random_uuid(),
   pair_key text not null unique,            -- least(uuid)||':'||greatest(uuid): one conversation per pair
   created_at timestamptz not null default now(),
   last_message_at timestamptz not null default now()
 );
 
-create table public.conversation_members (
+create table if not exists public.conversation_members (
   conversation_id uuid not null references public.conversations (id) on delete cascade,
   user_id uuid not null references public.profiles (id) on delete cascade,
   last_read_at timestamptz not null default now(),
   primary key (conversation_id, user_id)
 );
-create index conversation_members_user_idx on public.conversation_members (user_id);
+create index if not exists conversation_members_user_idx on public.conversation_members (user_id);
 
-create table public.messages (
+create table if not exists public.messages (
   id uuid primary key default gen_random_uuid(),
   conversation_id uuid not null references public.conversations (id) on delete cascade,
   sender_id uuid not null references public.profiles (id) on delete cascade,
@@ -47,7 +51,7 @@ create table public.messages (
   created_at timestamptz not null default now(),
   unique (sender_id, client_id)
 );
-create index messages_conv_idx on public.messages (conversation_id, created_at);
+create index if not exists messages_conv_idx on public.messages (conversation_id, created_at);
 
 create or replace function public.is_conversation_member(conv uuid)
 returns boolean language sql stable security definer set search_path = public as $$
@@ -137,6 +141,7 @@ begin
   new.created_at := now();
   return new;
 end $$;
+drop trigger if exists messages_before_insert on public.messages;
 create trigger messages_before_insert before insert on public.messages for each row execute function public.messages_before_insert();
 
 create or replace function public.messages_after_insert()
@@ -146,6 +151,7 @@ begin
   update conversation_members set last_read_at = new.created_at where conversation_id = new.conversation_id and user_id = new.sender_id;
   return null;
 end $$;
+drop trigger if exists messages_after_insert on public.messages;
 create trigger messages_after_insert after insert on public.messages for each row execute function public.messages_after_insert();
 
 create or replace function public.mark_conversation_read(conv uuid)
@@ -181,15 +187,20 @@ alter table public.conversations enable row level security;
 alter table public.conversation_members enable row level security;
 alter table public.messages enable row level security;
 
+drop policy if exists conversations_member on public.conversations;
 create policy conversations_member on public.conversations for select to authenticated using (public.is_conversation_member(id));
+drop policy if exists members_member on public.conversation_members;
 create policy members_member on public.conversation_members for select to authenticated using (public.is_conversation_member(conversation_id));
+drop policy if exists messages_member_read on public.messages;
 create policy messages_member_read on public.messages for select to authenticated using (public.is_conversation_member(conversation_id));
+drop policy if exists messages_send on public.messages;
 create policy messages_send on public.messages for insert to authenticated
   with check (sender_id = auth.uid() and public.can_send(conversation_id));
 
 -- Realtime: deliver new messages to participants (Supabase applies RLS to postgres_changes).
 do $$ begin
-  if exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
+  if exists (select 1 from pg_publication where pubname = 'supabase_realtime')
+     and not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'messages') then
     alter publication supabase_realtime add table public.messages;
   end if;
 end $$;
@@ -236,8 +247,8 @@ grant execute on function public.normalize_search(text), public.search_people(te
 -- 2) Reserved names cannot be taken. 3) Username changes are limited to once per 7 days.
 
 alter table public.profiles
-  add column requested_username citext,
-  add column username_changed_at timestamptz;
+  add column if not exists requested_username citext,
+  add column if not exists username_changed_at timestamptz;
 
 create or replace function public.is_reserved_username(u text)
 returns boolean language sql immutable as $$
@@ -283,6 +294,7 @@ begin
   end if;
   return new;
 end $$;
+drop trigger if exists on_auth_user_confirmed on auth.users;
 create trigger on_auth_user_confirmed after update of email_confirmed_at on auth.users
   for each row execute function public.handle_email_confirmed();
 
@@ -303,6 +315,7 @@ begin
   end if;
   return new;
 end $$;
+drop trigger if exists profiles_username_guard on public.profiles;
 create trigger profiles_username_guard before update of username on public.profiles
   for each row execute function public.profiles_username_guard();
 
