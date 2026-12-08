@@ -501,7 +501,7 @@ async function vWork(id){
     <p class="muted">${t('by')} <a href="/app.html?u=${encodeURIComponent(owner.username || '')}">${esc(owner.display_name || '')}</a> · ${esc(date)}</p>
     ${w.description ? `<p style="margin-top:12px;white-space:pre-wrap" dir="auto">${esc(w.description)}</p>` : ''}
     <p class="muted" style="font-size:12px;margin-top:12px">${t('protectNote')}</p>
-    <div class="row" style="margin-top:16px">${mine ? `<a class="btn" href="/app.html?edit=${esc(w.id)}" style="text-decoration:none">${t('edit2')}</a><button class="btn" id="delw">${t('del')}</button>` : (isLoggedIn() ? `<button class="btn" id="repw">${t('report')}</button><button class="btn" id="blku">${t('block')}</button>` : '')}</div>
+    <div class="row" style="margin-top:16px">${mine ? `<a class="btn" href="/app.html?edit=${esc(w.id)}" style="text-decoration:none">${t('edit2')}</a><button class="btn danger" id="delw">${t('del')}</button>` : (isLoggedIn() ? `<button class="btn" id="repw">${t('report')}</button><button class="btn" id="blku">${t('block')}</button>` : '')}</div>
     <div id="repbox"></div>`;
   protectImages(view);
   if (mine) $('#delw').onclick = () => { if (!confirm(t('delConfirm'))) return; busy($('#delw'), async () => {

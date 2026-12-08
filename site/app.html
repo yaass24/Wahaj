@@ -210,6 +210,15 @@ header{border-bottom:1.5px solid var(--ink)}
 .topbar .backb{border:0!important;background:transparent!important;box-shadow:none!important;width:auto;padding:0 8px 0 4px;gap:2px;display:inline-flex;align-items:center;font-size:15px;font-weight:500;color:var(--t)}.topbar .backb:hover{background:var(--g)!important}.topbar .backb svg{width:24px;height:24px}.topbar .backb span{font-size:15px}
 @media(max-width:699px){.wgrid{columns:1}}
 header .langb,header .tbtn{box-shadow:none!important;border:1.5px solid var(--ink)}
+/* button consistency */
+a.btn,#view a.btn{color:var(--t);text-decoration:none}
+a.btn.p,#view a.btn.p{color:#fff}
+.row{align-items:stretch}.row>.btn,.row .btn+.btn{margin:0}
+.btn{min-height:48px}
+.btn.danger{color:var(--danger);border-color:var(--danger)}
+.btn.danger:not(:disabled){box-shadow:var(--sh-sm)}
+html[dir=rtl] .btn.danger:not(:disabled){box-shadow:-2px 2px 0 var(--danger)}
+html[dir=ltr] .btn.danger:not(:disabled){box-shadow:2px 2px 0 var(--danger)}
 </style>
 </head>
 <body>
