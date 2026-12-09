@@ -438,10 +438,12 @@ async function vHome(){
   if (consumeNext()) return;
   const mode = new URLSearchParams(location.search).get('f') === 'following' ? 'following' : 'all';
   view.innerHTML = navBar('home') + topBar(t('home'), { back: false }) + `<div class="ptabs" role="tablist"><a class="ptab ${mode === 'all' ? 'on' : ''}" role="tab" aria-selected="${mode === 'all'}" href="/app.html">${t('forYou')}</a><a class="ptab ${mode === 'following' ? 'on' : ''}" role="tab" aria-selected="${mode === 'following'}" href="/app.html?f=following">${t('followingFeed')}</a></div><div id="feed"><div class="spinner" role="status"></div></div><button class="btn" id="moreb" hidden>${t('more')}</button>`;
-  let page = 0; const all = []; let forYouCats = null, forYouAll = false;
+  let page = 0; const all = []; let forYouCats = null, forYouAll = false, legacyFeed = false;
   const load = async () => {
-    let q = sb.from('works').select('id,title,image_path,kind,description,visibility,owner_id,created_at,profiles(username,display_name)')
-      .eq('visibility', 'public').eq('status', 'published').order('created_at', { ascending: false }).range(page * PAGE, page * PAGE + PAGE - 1);
+    // legacyFeed: if the live database has not received the 2026-12-09 patch yet (no status/kind columns), keep the feed working.
+    let q = (legacyFeed ? sb.from('works').select('id,title,image_path,visibility,owner_id,created_at,profiles(username,display_name)').eq('visibility', 'public')
+      : sb.from('works').select('id,title,image_path,kind,description,visibility,owner_id,created_at,profiles(username,display_name)').eq('visibility', 'public').eq('status', 'published'))
+      .order('created_at', { ascending: false }).range(page * PAGE, page * PAGE + PAGE - 1);
     if (mode === 'all' && page === 0 && forYouCats === null) { const [a1, a2] = await Promise.all([sb.from('category_follows').select('category_id').eq('user_id', session.user.id), sb.from('user_interests').select('category_id').eq('user_id', session.user.id)]);
       forYouCats = [...new Set([...(a1.data || []), ...(a2.data || [])].map(x => x.category_id))]; }
     if (mode === 'all' && forYouCats && forYouCats.length && !forYouAll) q = q.in('category_id', forYouCats);
@@ -452,7 +454,8 @@ async function vHome(){
       q = q.in('owner_id', ids);
     }
     const { data, error } = await q;
-    if (error) { $('#feed').innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`; return; }
+    if (error && !legacyFeed && (error.code === '42703' || /column|schema cache/i.test(error.message || ''))) { console.warn('[wahaj] feed: database patch missing, using legacy query', error.code); legacyFeed = true; forYouAll = true; return load(); }
+    if (error) { console.warn('[wahaj] feed error', error.code); $('#feed').innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div><button class="btn" type="button" id="feedRetry" style="margin-top:10px">${t('retry')}</button>`; $('#feedRetry').onclick = () => vHome(); return; }
     if (mode === 'all' && page === 0 && !forYouAll && forYouCats && forYouCats.length && !data.length) { forYouAll = true; return load(); } // nothing in my interests yet → show everything
     all.push(...data);
     if (!all.length) { $('#feed').innerHTML = `<p class="muted">${t(mode === 'following' ? 'followingEmpty' : 'feedEmpty')}</p>`; return; }
@@ -695,6 +698,7 @@ const setDepth = n => { navDepth = Math.max(0, n); sessionStorage.setItem('wj_de
 function go(href, replace){ if (replace) history.replaceState(null, '', href); else { history.pushState(null, '', href); setDepth(navDepth + 1); } window.scrollTo(0, 0); return route(); }
 
 function renderTabbar(active){
+  { const sh = document.querySelector('.shell'); if (sh) sh.classList.toggle('navd', isLoggedIn()); }
   const logo = document.querySelector('.brand a'); if (logo) logo.setAttribute('href', isLoggedIn() ? '/app.html' : '/');
   const bar = $('#tabbar'); if (!bar) return;
   if (!isLoggedIn()) { bar.hidden = true; document.body.classList.remove('has-tabs'); refreshNotif(); return; }

@@ -253,6 +253,23 @@ html[dir=ltr] .btn.danger:not(:disabled){box-shadow:2px 2px 0 var(--danger)}
 .netb{position:sticky;top:0;z-index:40;background:var(--goldt);border-bottom:var(--bd);padding:10px 16px;text-align:center;font-weight:500}
 button.chip,a.chip,label.chip{min-height:44px;cursor:pointer;font:inherit;font-size:13px;font-weight:500}
 .ptabs{max-width:100%;overflow-x:auto;scrollbar-width:none}.ptabs::-webkit-scrollbar{display:none}.ptab{white-space:nowrap;flex:1 0 auto}
+/* ===== Website layout (desktop ≥1024px): full-width site with side navigation; phones/PWA keep the app shell ===== */
+@media(min-width:1024px){
+  body{background:var(--cream)}
+  .shell{max-width:1280px;width:100%;margin:0 auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent;display:grid;grid-template-columns:248px minmax(0,1fr);grid-template-areas:"head head" "nav main";grid-template-rows:auto 1fr;align-items:start;min-height:100vh;overflow:visible}
+  .shell>header{grid-area:head;background:#fff;border-bottom:1.5px solid var(--ink);padding-inline:32px}
+  .shell>.tabbar{grid-area:nav;position:sticky;top:16px;align-self:start;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;max-width:none;margin:24px 16px 0;padding:10px;border:1.5px solid var(--ink)!important;border-radius:20px;background:#fff}
+  .shell>.tabbar .tab{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;padding:0 14px;font-size:15px;border-radius:14px}
+  .shell>.tabbar .tab:hover{background:var(--g)}
+  .shell>.tabbar .tab.on{background:var(--tint)}
+  .shell>.tabbar .tab.on svg{background:transparent;border:0;box-shadow:none;width:24px;height:24px;padding:0}
+  .shell>.tabbar .tab-new svg{width:36px;height:28px;padding:3px 8px}
+  .shell>main{grid-area:main;max-width:1000px;width:auto;margin-block:24px 48px;margin-inline:0 24px;min-height:70vh;padding:28px 32px;background:#fff;border:1.5px solid var(--ink);border-radius:24px;box-sizing:border-box}
+  .shell:not(.navd)>main{grid-column:1 / -1;max-width:560px;margin:40px auto}
+  .wgrid{columns:4 200px}
+  .topbar{margin-top:0}
+}
+@media(min-width:1400px){.wgrid{columns:5 200px}}
 </style>
 </head>
 <body>

@@ -36,3 +36,4 @@
 - Mobile home (≤860px) opens straight on the works feed (hero hidden); signed-in users see the feed only at every width, with a 'Show more' button (owner 2026-12-09).
 - Work images: kept at up to 2560px (was 1600) with high-quality WebP/JPEG, stepping down only to fit the 5 MB bucket limit; phone feeds show one column so images keep their real size (owner 2026-12-09).
 - One home (owner 2026-12-09): signed-in users opening / go straight to /app.html (feed + bottom tab bar); / is the visitors' page. App logo → /app.html when signed in; logging out returns to /.
+- 2026-12-09 (owner): website (≥1024px) gets its own layout — full-width header, side navigation, wide content card, 4–5 column works grid; phones/PWA keep the app shell with bottom tab bar.
