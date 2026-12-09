@@ -544,6 +544,19 @@ select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
 select pg_temp.check(has_admin_permission('moderation.manage') and not admin_membership_pending_mfa(), 'admin with MFA (aal2) keeps permissions');
 reset role;
 
+
+-- ===== Reposts + rich media (0022) =====
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+insert into work_reposts (work_id, user_id) values ('b0000000-0000-0000-0000-000000000001', auth.uid());
+select pg_temp.expect_fail($$insert into work_reposts (work_id, user_id) values ('b0000000-0000-0000-0000-000000000002', auth.uid())$$, 'cannot repost a private work');
+select pg_temp.expect_fail($$insert into work_reposts (work_id, user_id) values ('b0000000-0000-0000-0000-000000000003', auth.uid())$$, 'cannot repost own work');
+select pg_temp.check((select reposts from work_stats('b0000000-0000-0000-0000-000000000001')) = 1, 'repost counted');
+insert into works (owner_id, title, kind, media_path) values (auth.uid(), 'My track', 'audio', 'd2000000-0000-0000-0000-000000000002/d2000000-0000-0000-0000-00000000000a.mp3');
+select pg_temp.expect_fail($$insert into works (owner_id, title, kind, media_path) values (auth.uid(), 'Bad', 'video', 'd2000000-0000-0000-0000-000000000002/d2000000-0000-0000-0000-00000000000b.exe')$$, 'media must be an allowed type');
+select pg_temp.expect_fail($$insert into works (owner_id, title, kind, media_path) values (auth.uid(), 'Other folder', 'document', 'd1000000-0000-0000-0000-000000000001/d1000000-0000-0000-0000-00000000000c.pdf')$$, 'media must be in own folder');
+reset role;
+select pg_temp.check((select count(*) from notifications where user_id = 'd1000000-0000-0000-0000-000000000001' and kind = 'repost') = 1, 'owner notified of repost');
+
 -- ===== Terms, blocked list, account deletion (0008) =====
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');
