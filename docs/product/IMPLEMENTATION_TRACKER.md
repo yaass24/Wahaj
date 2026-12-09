@@ -25,8 +25,10 @@ Branch: product-completion. main = production: no merge without owner approval.
 
 - [x] QA hardening: signed-in crawler (`tests/e2e/qa.app.crawl.cjs`, 248 views: overflow, JS errors, names, 44px targets, raw keys, exit path, dir) clean · i18n checker (`scripts/check-i18n.mjs`) · both added to `scripts/security-check.sh` · QA docs updated (S30–S42, D12–D16).
 
+- [x] 1.10 maintenance screen: `maintenance: true` in site/config.js (redeploy) — verified renders (ar) with back + support link.
+
 ## Remaining (ordered)
-Maintenance page (needs owner decision on how to toggle) · video/audio/document uploads (DECISION: storage cost/moderation) · native iOS/Android (BLOCKED) · Apple sign-in (BLOCKED) · admin MFA enforcement (owner enables Supabase MFA) · push notifications (BLOCKED: native + credentials)
+video/audio/document uploads (DECISION: storage cost/moderation) · native iOS/Android (BLOCKED) · Apple sign-in (BLOCKED) · admin MFA enforcement (owner enables Supabase MFA) · push notifications (BLOCKED: native + credentials)
 
 ## Blockers
 - Native iOS/Android (Expo): environment has no package installs and no macOS/Xcode → needs new environment + owner developer accounts.
