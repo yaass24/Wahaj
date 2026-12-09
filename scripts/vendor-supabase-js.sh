@@ -14,6 +14,6 @@ cp "$tmp/package/LICENSE" site/vendor/supabase-js.LICENSE 2>/dev/null || true
 sri="sha384-$(openssl dgst -sha384 -binary site/vendor/supabase-js.umd.js | openssl base64 -A)"
 integrity=$(npm view "@supabase/supabase-js@$ver" dist.integrity)
 printf 'package=@supabase/supabase-js\nversion=%s\nnpm_integrity=%s\nfile_sha384=%s\n' "$ver" "$integrity" "$sri" > site/vendor/supabase-js.VERSION
-sed -i -E "s#<script src=\"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@[^\"]*\"></script>#<script src=\"/vendor/supabase-js.umd.js\" integrity=\"$sri\"></script>#" site/app.html
+for f in site/app.html site/index.html; do sed -i -E "s#<script src=\"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@[^\"]*\"></script>#<script src=\"/vendor/supabase-js.umd.js\" integrity=\"$sri\"></script>#" "$f"; done
 sed -i -E "s# https://cdn.jsdelivr.net( https://challenges)#\1#" site/_headers   # script-src no longer needs jsDelivr
 echo "vendored supabase-js $ver ($sri)"

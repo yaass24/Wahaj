@@ -22,6 +22,6 @@ jobs:
           v=$(grep '^version=' site/vendor/supabase-js.VERSION | cut -d= -f2)
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
           git checkout -b "vendor/supabase-js-$v"
-          git add site/vendor site/app.html site/_headers
+          git add site/vendor site/app.html site/index.html site/_headers
           git commit -m "chore(security): vendor supabase-js $v with SRI"
           git push origin "vendor/supabase-js-$v"
