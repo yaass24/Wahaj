@@ -124,3 +124,34 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke execute on function public.work_stats(uuid) from public;
 grant execute on function public.work_stats(uuid) to anon, authenticated;
+
+-- ===== Admin: platform statistics (live data) and security events =====
+create or replace function public.admin_platform_stats()
+returns jsonb language sql stable security definer set search_path = public as $$
+  select case when not (public.has_admin_permission('audit.read') or public.has_admin_permission('moderation.manage')) then null else jsonb_build_object(
+    'users', (select count(*) from profiles where account_type = 'individual'),
+    'users_7d', (select count(*) from profiles where account_type = 'individual' and created_at > now() - interval '7 days'),
+    'companies', (select count(*) from profiles where account_type = 'company'),
+    'companies_verified', (select count(*) from company_profiles where verification_status = 'verified'),
+    'works', (select count(*) from works where status = 'published' and moderation = 'active'),
+    'works_7d', (select count(*) from works where created_at > now() - interval '7 days'),
+    'messages_7d', (select count(*) from messages where created_at > now() - interval '7 days'),
+    'opportunities', (select count(*) from opportunities where status = 'published' and moderation = 'active'),
+    'applications_7d', (select count(*) from applications where created_at > now() - interval '7 days'),
+    'open_reports', (select count(*) from reports where status in ('open', 'in_review')),
+    'pending_skill_verifications', (select count(*) from skill_verification_requests where status in ('pending_review', 'under_review')),
+    'pending_company_verifications', (select count(*) from company_verification_requests where status in ('pending', 'under_review')),
+    'suspended', (select count(*) from profiles where status = 'suspended')) end;
+$$;
+create or replace function public.admin_security_events()
+returns jsonb language sql stable security definer set search_path = public as $$
+  select case when not public.has_admin_permission('audit.read') then null else jsonb_build_object(
+    'failed_logins_24h', (select count(*) / 2 from login_attempts where created_at > now() - interval '24 hours'), -- each failure stores a username key and an IP key
+    'reports_24h', (select count(*) from reports where created_at > now() - interval '24 hours'),
+    'suspensions_7d', (select count(*) from moderation_log where action = 'suspend' and created_at > now() - interval '7 days'),
+    'role_changes_7d', (select count(*) from moderation_log where action in ('grant_role', 'revoke_role') and created_at > now() - interval '7 days'),
+    'admins_total', (select count(distinct user_id) from admin_members),
+    'admin_mfa_required', (select require_admin_mfa from security_settings where id)) end;
+$$;
+revoke execute on function public.admin_platform_stats(), public.admin_security_events() from public, anon;
+grant execute on function public.admin_platform_stats(), public.admin_security_events() to authenticated;

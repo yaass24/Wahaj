@@ -557,6 +557,22 @@ select pg_temp.expect_fail($$insert into works (owner_id, title, kind, media_pat
 reset role;
 select pg_temp.check((select count(*) from notifications where user_id = 'd1000000-0000-0000-0000-000000000001' and kind = 'repost') = 1, 'owner notified of repost');
 
+
+-- ===== Admin stats, security events, categories (0022) =====
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+select pg_temp.check(admin_platform_stats() is null and admin_security_events() is null, 'non-admin gets no platform stats or security events');
+select pg_temp.expect_fail($$insert into categories (slug, name_ar, name_en) values ('hack', 'x', 'x')$$, 'non-admin cannot create categories');
+reset role;
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select pg_temp.check((admin_platform_stats() ->> 'users')::int > 0, 'admin sees live platform stats');
+select pg_temp.check(admin_security_events() ? 'failed_logins_24h', 'admin sees security events');
+insert into categories (slug, name_ar, name_en) values ('drone-art', 'فن الدرون', 'Drone art');
+update categories set is_active = false where slug = 'drone-art';
+reset role;
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+select pg_temp.check((select count(*) from categories where slug = 'drone-art') = 0, 'inactive category hidden from users');
+reset role;
+
 -- ===== Terms, blocked list, account deletion (0008) =====
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');
