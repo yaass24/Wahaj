@@ -20,3 +20,8 @@ Implemented: image works (create, validate, upload, publish, view, edit details,
 ## Decision
 **NOT READY for public launch / store submission.** Ready for continued private testing.
 Blocking items: messaging, follow/like/comment/bookmark, search & category browsing, moderator UI, community-guidelines/child-safety/support pages, operator identity in legal pages, real-backend and cross-browser testing.
+
+## 2026-12-09 — Branch `product-completion` (blueprint batches 0013–0020) — NOT deployed
+- DB authorization tests: 204 PASS · Browser (mocked backend): 64 PASS + CAPTCHA run · Public crawl: clean · Signed-in crawl (31 routes × 2 roles × 4 widths × ar/en = 248 views): clean · i18n: 489 keys ar/en paired · secret scan clean · unit 12/12.
+- Release blockers: owner must run `supabase/patches/2026-12-09-ALL.sql` before merging; native iOS/Android BLOCKED (environment); legal review + operator identity pending; admin MFA (owner).
+- Recommendation: GO for web merge after the patch is applied and a live smoke test (sign up, post work, like/comment, message, report) passes on production.

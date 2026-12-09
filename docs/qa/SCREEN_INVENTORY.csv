@@ -29,3 +29,16 @@ F08,الشركات والفرص,Companies & opportunities,—,company,MISSING,�
 F09,لوحة الإدارة والإشراف,Admin & moderation portal,—,admin,MISSING,—,reports are stored but no moderator UI
 F10,إرشادات المجتمع / سلامة الأطفال / الدعم,Community guidelines / child safety / support pages,—,public,MISSING,—,store requirement
 F11,تطبيقا iOS وAndroid,Native apps,—,all,MISSING,—,
+S30,تفاصيل العمل والتفاعل,Work detail + like/comment/save/share,/app.html?w=,public+individual,Complete,PASS (e2e + app crawl),comments report/delete; guest return-to-destination
+S31,المحفوظات واللوحات,Saved + boards,/app.html?saved=1 · ?board=,individual,Complete,PASS (e2e + app crawl),public/private boards
+S32,توثيق المهارات,Skill verification,/app.html?verify=1,individual,Complete,PASS (DB + e2e),private evidence bucket
+S33,تفاصيل الملف,Profile details,/app.html?details=1,individual,Complete,PASS (e2e),location/languages/links/achievements/interests
+S34,التصنيفات,Categories,/app.html?cats=1 · ?cat=,signed-in,Complete,PASS (app crawl),follow categories
+S35,الفرص,Opportunities,/app.html?opps=1 · ?opp=,public+individual,Complete,PASS (DB + e2e),apply/withdraw
+S36,طلباتي,My applications,/app.html?apps=1,individual,Complete,PASS (e2e),
+S37,طلبات التوصيات,Recommendation requests,/app.html?feedback=1,signed-in,Complete,PASS (DB + e2e),consent-based
+S38,المتابعون/المتابَعون,Followers/following,/app.html?followers= · ?following=,public,Complete,PASS (e2e),
+S39,ملف الشركة والتوثيق,Company profile + verification,/app.html?me=1 (company),company,Complete,PASS (DB + e2e),private company docs
+S40,فرصة جديدة/تعديل,Opportunity form,/app.html?newopp=1 · ?editopp=,company,Complete,PASS (DB + e2e),publish only when verified
+S41,اكتشاف المواهب,Talent discovery,/app.html?talent=1 · ?candidates=1,company,Complete,PASS (DB + e2e),
+S42,لوحة الإدارة,Admin portal,/app.html?admin=1&tab=,admin,Complete,PASS (DB + e2e + app crawl),tabs per permission: dash/reports/verify/suggest/companies/users/audit

@@ -23,6 +23,8 @@ Branch: product-completion. main = production: no merge without owner approval.
 - [x] 2.19 notification preferences (follows/likes/comments; decisions always delivered) · 2.06 profile templates (classic/minimal/creative/professional) · 2.09 own-works filter (all/published/drafts/private) · 1.10/5.03 offline banner + session-expired message — PASS: DB 204, E2E 64 (+CAPTCHA), CRAWL. Migration 20261209000800.
 - Owner patch: `supabase/patches/2026-12-09-ALL.sql` (0013→0020), verified twice on a DB at 0012.
 
+- [x] QA hardening: signed-in crawler (`tests/e2e/qa.app.crawl.cjs`, 248 views: overflow, JS errors, names, 44px targets, raw keys, exit path, dir) clean · i18n checker (`scripts/check-i18n.mjs`) · both added to `scripts/security-check.sh` · QA docs updated (S30–S42, D12–D16).
+
 ## Remaining (ordered)
 Maintenance page (needs owner decision on how to toggle) · video/audio/document uploads (DECISION: storage cost/moderation) · native iOS/Android (BLOCKED) · Apple sign-in (BLOCKED) · admin MFA enforcement (owner enables Supabase MFA) · push notifications (BLOCKED: native + credentials)
 

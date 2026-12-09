@@ -13,3 +13,8 @@
 | D09 | My profile | Low | Skill removal without confirmation | confirm dialog | — | FIXED |
 | D10 | Landing nav | Low (a11y) | Nav links < 24px target (WCAG 2.2 2.5.8) | min-height 44px | crawler | FIXED AND RETESTED |
 | D11 | Login | Medium | Username login would show "wrong password" when function not deployed | 404 → clear message | e2e | FIXED AND RETESTED |
+| D12 | Notifications | High | Toasts rendered behind the bottom tab bar (invisible) | z-index + offset above tab bar | e2e screenshot | FIXED AND RETESTED |
+| D13 | Explore | Medium | 4 tabs overflowed horizontally at 320–390px | scrollable tab strip | qa.app.crawl | FIXED AND RETESTED |
+| D14 | Settings | Medium | Blocked list crashed when RPC returned no data | null-safe list | e2e | FIXED AND RETESTED |
+| D15 | My profile | Low (a11y) | Works filter chips < 44px | min-height 44px | e2e target check | FIXED AND RETESTED |
+| D16 | Work detail | Low (HCI) | Like/save/share placed under report/block | primary actions first | screenshot review | FIXED |
