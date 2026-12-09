@@ -8,13 +8,13 @@ const widths = [320, 375, 390, 430, 768, 1024, 1280, 1440];
 const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split('?')[0].split('#')[0]); if (u === '/') u = '/index.html';
   const f = path.join(root, u); const ok = f.startsWith(root) && fs.existsSync(f) && fs.statSync(f).isFile();
   r.statusCode = ok ? 200 : 404; r.setHeader('content-type', /\.html$|^\/does/.test(ok ? f : '.html') ? 'text/html; charset=utf-8' : /\.js$/.test(f) ? 'text/javascript' : 'image/png');
-  r.end(fs.readFileSync(ok ? f : path.join(root, '404.html'))); }).listen(8790, run);
+  { const ff = ok ? f : path.join(root, '404.html'); r.end(/\.html$/.test(ff) ? fs.readFileSync(ff).toString().replace(/ integrity="sha384-[^"]+"/g, '') : fs.readFileSync(ff)); } }).listen(8790, run);
 async function run(){
   const b = await chromium.launch(); const issues = []; let checks = 0; const linkSet = new Set();
   for (const pg of pages) for (const lang of ['ar', 'en']) for (const w of widths) {
     const p = await b.newPage({ viewport: { width: w, height: 800 } }); const errs = [];
     p.on('pageerror', e => errs.push(e.message));
-    await p.route(/cdn\.jsdelivr\.net\/npm\/@supabase/, r => r.fulfill({ contentType: 'text/javascript', body: 'window.supabase={createClient(){return{auth:{onAuthStateChange(){},getSession(){return Promise.resolve({data:{session:null}})}},from(){const a={select(){return a},eq(){return a},not(){return a},order(){return a},limit(){return Promise.resolve({data:[]})}};return a},storage:{from(){return{createSignedUrls(){return Promise.resolve({data:[]})}}}}}}}' }));
+    await p.route(/cdn\.jsdelivr\.net\/npm\/@supabase|\/vendor\/supabase-js\.umd\.js/, r => r.fulfill({ contentType: 'text/javascript', body: 'window.supabase={createClient(){return{auth:{onAuthStateChange(){},getSession(){return Promise.resolve({data:{session:null}})}},from(){const a={select(){return a},eq(){return a},not(){return a},order(){return a},limit(){return Promise.resolve({data:[]})}};return a},storage:{from(){return{createSignedUrls(){return Promise.resolve({data:[]})}}}}}}}' }));
     await p.route(/@fontsource|challenges\.cloudflare|accounts\.google/, r => r.fulfill({ contentType: 'text/css', body: '' }));
     await p.goto('http://localhost:8790' + pg); await p.waitForTimeout(250);
     if (lang === 'en') { const t = await p.$('#lang, #langBtn'); if (t) { await t.click(); await p.waitForTimeout(150); } }

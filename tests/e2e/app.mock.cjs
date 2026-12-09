@@ -17,12 +17,12 @@ const srv = http.createServer((req, res) => {
   const u = req.url.split('?')[0];
   if (u === '/config.js') return res.end("window.WAHAJ_CONFIG={supabaseUrl:'https://test.supabase.co',supabaseAnonKey:'anon',googleClientId:'test.apps.googleusercontent.com',useGoogleButton:true" + (process.env.CAPTCHA ? ",turnstileSiteKey:'1x00000000000000000000AA'" : '') + "}");
   const f = path.join(root, u === '/' ? 'index.html' : u);
-  if (fs.existsSync(f)) { res.setHeader('content-type', f.endsWith('.html') ? 'text/html' : f.endsWith('.png') ? 'image/png' : 'text/javascript'); return res.end(fs.readFileSync(f)); }
+  if (fs.existsSync(f)) { res.setHeader('content-type', f.endsWith('.html') ? 'text/html' : f.endsWith('.png') ? 'image/png' : 'text/javascript'); return res.end(f.endsWith('.html') ? fs.readFileSync(f).toString().replace(/ integrity="sha384-[^"]+"/g, '') : fs.readFileSync(f)); } // test-only: strip SRI so the mocked client can load
   res.statusCode = 404; res.end();
 }).listen(8787, async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 390, height: 844 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.route(/cdn\.jsdelivr\.net\/npm\/@supabase/, r => r.fulfill({ contentType: 'text/javascript', body: mock }));
+  await p.route(/cdn\.jsdelivr\.net\/npm\/@supabase|\/vendor\/supabase-js\.umd\.js/, r => r.fulfill({ contentType: 'text/javascript', body: mock }));
   await p.route(/cdn\.jsdelivr\.net\/npm\/@fontsource/, r => r.fulfill({ contentType: 'text/css', body: '' }));
   await p.route(/challenges\.cloudflare\.com/, r => r.fulfill({ contentType: 'text/javascript', body: "window.turnstile={render(el){el.textContent='[turnstile]';return 'w1'},getResponse(){return window.__tok||''},reset(){window.__resets=(window.__resets||0)+1;window.__tok=''}}" }));
   await p.route(/accounts\.google\.com\/gsi\/client/, r => r.fulfill({ contentType: 'text/javascript', body: "window.google={accounts:{id:{initialize(o){window.__gis=o},renderButton(el){el.innerHTML='<div role=button>Google</div>';window.__gisRendered=1}}}}" }));
@@ -116,7 +116,7 @@ const srv = http.createServer((req, res) => {
   await p.screenshot({ path: '/tmp/app-profile.png' });
   // XSS regression: malicious profile content must render as text
   const p2 = await b.newPage(); p2.on('pageerror', e => errs.push(e.message));
-  await p2.route(/cdn\.jsdelivr\.net\/npm\/@supabase/, r => r.fulfill({ contentType: 'text/javascript', body: mock.replace("display_name:'ريم',bio:null", "display_name:'<img src=x onerror=window.__xss=1>',bio:'<script>window.__xss=2</script>'") }));
+  await p2.route(/cdn\.jsdelivr\.net\/npm\/@supabase|\/vendor\/supabase-js\.umd\.js/, r => r.fulfill({ contentType: 'text/javascript', body: mock.replace("display_name:'ريم',bio:null", "display_name:'<img src=x onerror=window.__xss=1>',bio:'<script>window.__xss=2</script>'") }));
   await p2.route(/@fontsource|challenges\.cloudflare\.com/, r => r.fulfill({ contentType: 'text/css', body: '' }));
   await p2.goto('http://localhost:8787/app.html?u=reem'); await p2.waitForSelector('h1');
   ok(!(await p2.evaluate(() => window.__xss)) && (await p2.textContent('h1')).includes('<img'), 'stored XSS in profile renders as text');
@@ -128,7 +128,7 @@ const srv = http.createServer((req, res) => {
   // Admin portal: tabs gated by server-confirmed permissions
   const p3 = await b.newPage(); p3.on('pageerror', e => errs.push(e.message));
   const adminMock = mock.replace("let cb=null,sess=null;", "let cb=null,sess={user:{id:'u1'}};").replace("age_confirmed_at:null}}", "age_confirmed_at:'now',terms_accepted_at:'now'}}").replace("if(n==='work_stats')", "if(n==='has_admin_permission')return Promise.resolve({data:a.perm!=='audit.read',error:null});if(n==='work_stats')");
-  await p3.route(/cdn\.jsdelivr\.net\/npm\/@supabase/, r => r.fulfill({ contentType: 'text/javascript', body: adminMock }));
+  await p3.route(/cdn\.jsdelivr\.net\/npm\/@supabase|\/vendor\/supabase-js\.umd\.js/, r => r.fulfill({ contentType: 'text/javascript', body: adminMock }));
   await p3.route(/@fontsource|challenges\.cloudflare\.com/, r => r.fulfill({ contentType: 'text/css', body: '' }));
   await p3.goto('http://localhost:8787/app.html?admin=1'); await p3.waitForSelector('.admtabs');
   const tabsTxt = await p3.textContent('.admtabs');
@@ -140,7 +140,7 @@ const srv = http.createServer((req, res) => {
   // Company account: profile, verification gate, draft opportunity
   const p4 = await b.newPage(); p4.on('pageerror', e => errs.push(e.message));
   const coMock = mock.replace("let cb=null,sess=null;", "let cb=null,sess={user:{id:'u1'}};").replace("age_confirmed_at:null}}", "age_confirmed_at:'now',terms_accepted_at:'now'}}").replace("account_type:'individual'", "account_type:'company'");
-  await p4.route(/cdn\.jsdelivr\.net\/npm\/@supabase/, r => r.fulfill({ contentType: 'text/javascript', body: coMock }));
+  await p4.route(/cdn\.jsdelivr\.net\/npm\/@supabase|\/vendor\/supabase-js\.umd\.js/, r => r.fulfill({ contentType: 'text/javascript', body: coMock }));
   await p4.route(/@fontsource|challenges\.cloudflare\.com/, r => r.fulfill({ contentType: 'text/css', body: '' }));
   await p4.goto('http://localhost:8787/app.html?me=1'); await p4.waitForSelector('#cof');
   ok(await p4.isVisible('text=احفظ ملف الشركة أولًا.'), 'company must save profile before verification');

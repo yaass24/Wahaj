@@ -518,6 +518,19 @@ reset role;
 select pg_temp.check((select count(*) from notifications where user_id = 'd1000000-0000-0000-0000-000000000001' and kind = 'like') = 0, 'opted-out like notifications suppressed');
 select pg_temp.check((select profile_template from profiles where id = 'd1000000-0000-0000-0000-000000000001') = 'minimal', 'template saved');
 
+
+-- ===== Security hardening (0021) =====
+select pg_temp.as_user(null);
+select pg_temp.expect_fail($$select can_message('d1000000-0000-0000-0000-000000000001', 'd2000000-0000-0000-0000-000000000002')$$, 'anon cannot probe can_message between third parties');
+reset role;
+select pg_temp.as_user('d3000000-0000-0000-0000-000000000003');
+select pg_temp.check(not can_message('d1000000-0000-0000-0000-000000000001', 'd2000000-0000-0000-0000-000000000002'), 'user cannot evaluate can_message for other senders');
+do $$ begin for i in 1..20 loop insert into profile_links (user_id, label, url, position) values (auth.uid(), 'l' || i, 'https://example.com/' || i, i); end loop; end $$;
+select pg_temp.expect_fail($$insert into profile_links (user_id, label, url, position) values (auth.uid(), 'l21', 'https://example.com/21', 21)$$, 'profile links capped at 20');
+do $$ begin for i in 1..10 loop insert into skill_suggestions (user_id, name) values (auth.uid(), 'suggestion ' || i); end loop; end $$;
+select pg_temp.expect_fail($$insert into skill_suggestions (user_id, name) values (auth.uid(), 'suggestion 11')$$, 'skill suggestions limited per day');
+reset role;
+
 -- ===== Terms, blocked list, account deletion (0008) =====
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');

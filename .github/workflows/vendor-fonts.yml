@@ -1,0 +1,21 @@
+name: Vendor fonts (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Vendor exact font builds
+        run: bash scripts/vendor-fonts.sh
+      - name: Push to a review branch (never main)
+        run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git checkout -b "vendor/fonts-$(date +%Y%m%d%H%M)"
+          git add site/vendor/fonts site/*.html site/_headers
+          git commit -m "chore(security): vendor IBM Plex fonts (no third-party CSS at runtime)"
+          git push origin HEAD

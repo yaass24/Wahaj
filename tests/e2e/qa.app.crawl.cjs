@@ -13,13 +13,13 @@ const routes = { individual: ['/app.html', '/app.html?f=following', '/app.html?e
 const widths = [320, 390, 768, 1280];
 const srv = http.createServer((q, r) => { let u = q.url.split('?')[0]; if (u === '/config.js') return r.end("window.WAHAJ_CONFIG={supabaseUrl:'https://test.supabase.co',supabaseAnonKey:'a'}");
   const f = path.join(root, u); const ok = f.startsWith(root) && fs.existsSync(f) && fs.statSync(f).isFile(); r.statusCode = ok ? 200 : 404;
-  r.setHeader('content-type', /\.html$/.test(f) ? 'text/html; charset=utf-8' : /\.js$/.test(f) ? 'text/javascript' : 'image/png'); r.end(ok ? fs.readFileSync(f) : ''); }).listen(8791, run);
+  r.setHeader('content-type', /\.html$/.test(f) ? 'text/html; charset=utf-8' : /\.js$/.test(f) ? 'text/javascript' : 'image/png'); r.end(ok ? (/\.html$/.test(f) ? fs.readFileSync(f).toString().replace(/ integrity="sha384-[^"]+"/g, '') : fs.readFileSync(f)) : ''); }).listen(8791, run);
 async function run(){
   const b = await chromium.launch(); const issues = []; let checks = 0;
   for (const [role, list] of Object.entries(routes)) for (const rt of list) for (const lang of ['ar', 'en']) for (const w of widths) {
     const p = await b.newPage({ viewport: { width: w, height: 800 } }); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.addInitScript(l => { try { localStorage.setItem('wj_lang', l); } catch {} }, lang);
-    await p.route(/cdn\.jsdelivr\.net\/npm\/@supabase/, r => r.fulfill({ contentType: 'text/javascript', body: roles[role] }));
+    await p.route(/cdn\.jsdelivr\.net\/npm\/@supabase|\/vendor\/supabase-js\.umd\.js/, r => r.fulfill({ contentType: 'text/javascript', body: roles[role] }));
     await p.route(/@fontsource|challenges\.cloudflare|accounts\.google/, r => r.fulfill({ contentType: 'text/css', body: '' }));
     await p.goto('http://localhost:8791' + rt); await p.waitForTimeout(700);
     const r = await p.evaluate(() => {
