@@ -1,4 +1,4 @@
-name: Vendor supabase-js (manual)
+name: Vendor supabase-js + fonts (manual)
 on:
   workflow_dispatch:
     inputs:
@@ -17,11 +17,13 @@ jobs:
       - name: Vendor exact build
         env: { VERSION: '${{ inputs.version }}' }
         run: bash scripts/vendor-supabase-js.sh "$VERSION"
+      - name: Vendor exact font builds
+        run: bash scripts/vendor-fonts.sh
       - name: Push to a review branch (never main)
         run: |
           v=$(grep '^version=' site/vendor/supabase-js.VERSION | cut -d= -f2)
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
-          git checkout -b "vendor/supabase-js-$v"
-          git add site/vendor site/app.html site/index.html site/_headers
-          git commit -m "chore(security): vendor supabase-js $v with SRI"
-          git push origin "vendor/supabase-js-$v"
+          git checkout -b "vendor/assets-$v-$(date +%Y%m%d%H%M)"
+          git add site/vendor site/*.html site/_headers
+          git commit -m "chore(security): vendor supabase-js $v with SRI + IBM Plex fonts"
+          git push origin HEAD
