@@ -26,5 +26,9 @@ jobs:
         run: bash tests/db/run.sh | tee rls.log && grep -q "ALL RLS TESTS PASSED" rls.log
       - name: Secret scan
         run: bash scripts/check-secrets.sh
+      - name: i18n ar/en completeness
+        run: node scripts/check-i18n.mjs
+      - name: No third-party scripts without SRI
+        run: "! grep -nE '<script src=\"https?://' site/*.html"
       - name: No inline scripts in site
         run: "! grep -nE '<script>| on(click|load|error)=' site/*.html"
