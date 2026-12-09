@@ -72,3 +72,6 @@ Not done in this pass: OWASP ASVS traceability matrix (official data download bl
 - Admin: `admin_set_role` (no self-change, audited, least privilege), `admin_search_users`/`admin_audit_log` return nothing without permission; suspended admins lose all permissions (tested).
 - Internal state changes use transaction-local `wahaj.trusted` flag set only inside SECURITY DEFINER functions (not reachable from PostgREST).
 - Evidence: tests/db/rls_test.sql 204 PASS; tests/e2e/app.mock.cjs 64 PASS (+CAPTCHA run); qa.crawl clean.
+
+## 2026-12-09 — Security audit (branch security/comprehensive-hardening)
+F-01..F-07 fixed (see SECURITY_AUDIT_REPORT.md). Evidence: DB 208 PASS, e2e 65 PASS, SRI 3 PASS, crawls clean, i18n OK, secrets clean. Edge Function changes NOT runtime-tested.

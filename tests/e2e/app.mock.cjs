@@ -152,6 +152,9 @@ const srv = http.createServer((req, res) => {
   ok(await p4.isDisabled('#osp') && await p4.isVisible('text=النشر متاح بعد توثيق شركتك'), 'unverified company cannot publish (draft only)');
   await p4.fill('#ot', 'مصور فعاليات'); await p4.fill('#ods', 'نحتاج مصورًا لتغطية مؤتمر لمدة ثلاثة أيام.'); await p4.click('#osd');
   await p4.waitForFunction(() => __calls.some(c => c[0] === 'insert' && c[1] === 'opportunities' && c[2].status === 'draft')); ok(true, 'draft opportunity saved');
+  // A10: server errors never leak SQL/internal details; business-rule errors are bilingual
+  const em = await p3.evaluate(() => [errMsg({ message: 'new row violates row-level security policy for table "works"', code: '42501' }), errMsg({ message: 'duplicate key value violates unique constraint "x_pkey" DETAIL: Key (id)=(1)' }), errMsg({ message: 'only verified companies can publish opportunities' })]);
+  ok(!/row-level|works|pkey|DETAIL/.test(em.join(' ')) && em[0] === 'ليست لديك صلاحية لهذا الإجراء.' && em[2].includes('توثيق'), 'errors mapped to safe bilingual messages (no SQL details)');
   ok(errs.length === 0, 'no JS errors ' + JSON.stringify(errs));
   await b.close(); srv.close();
 });
