@@ -33,6 +33,9 @@ pnpm monorepo: `apps/web` (Next.js + TS + Tailwind, Cloudflare Workers via OpenN
 ## Status
 See `docs/product/IMPLEMENTATION_TRACKER.md` (permanent tracker, blueprint 2026-12-09) and `docs/PROJECT_STATUS.md`. Never mark PASS without test evidence.
 
+## Release candidate (2026-12-10)
+Final docs in `docs/final/`. Admin permissions require MFA (`aal2`) in the DB (`security_settings.require_admin_mfa`). Website (≥1024px) uses side navigation; phones/PWA use the bottom tab bar.
+
 ## Owner overrides (2026-12-09)
 - Visual identity "WAHAJ Bold": navy #001D3E primary (text, buttons, borders), burgundy #6B0F2B secondary, tints #F4E7EC/#FFF1CC, cream #FCF8F5, 2px borders + hard offset shadow (mirrored in RTL). Supersedes the palette section above; blueprint §06 conflict awaiting confirmation.
 - Work on `product-completion`; never push/merge `main` (production) or publish to stores without explicit approval in the current request.

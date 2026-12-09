@@ -27,6 +27,8 @@ Branch: product-completion. main = production: no merge without owner approval.
 
 - [x] 1.10 maintenance screen: `maintenance: true` in site/config.js (redeploy) — verified renders (ar) with back + support link.
 
+- [x] 2026-12-10 RC: admin MFA (aal2 in DB), reposts, video/audio/PDF works with progress/cancel, suspended screen, company onboarding prompt, admin stats/security events/categories — PASS: DB 223, e2e 77, crawl 264 views. Final docs: docs/final/.
+
 ## Remaining (ordered)
 video/audio/document uploads (DECISION: storage cost/moderation) · native iOS/Android (BLOCKED) · Apple sign-in (BLOCKED) · admin MFA enforcement (owner enables Supabase MFA) · push notifications (BLOCKED: native + credentials)
 

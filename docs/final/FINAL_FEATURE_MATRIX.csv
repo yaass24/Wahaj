@@ -1,0 +1,28 @@
+Area,Feature,Implementation,Testing,Evidence
+Public,Feed-first home / discovery,DONE,PASS,crawl + e2e
+Public,Public work & profile pages,DONE,PASS,e2e guest flow
+Public,Public opportunities & company pages,DONE,PASS,e2e + DB
+Public,"Legal, support, child safety, guidelines",DONE (drafts),PASS,crawl
+Auth,"Email/password, Google, username login",DONE,PASS (mocked); username Edge fn NOT TESTED,e2e
+Auth,Two-step verification (TOTP),DONE,PASS,e2e + DB aal2
+Auth,Sign in with Apple,NOT IMPLEMENTED,BLOCKED,needs Apple account
+Individual,"Profile, avatar crop, cover, templates",DONE,PASS,e2e
+Individual,"Skills, suggestions, verification",DONE,PASS,DB + e2e
+Individual,"Achievements, links, languages, location, interests",DONE,PASS,e2e
+Individual,Works: image/video/audio/PDF/text/link + drafts,DONE,PASS (mocked upload),DB + e2e
+Individual,"Likes, comments, reposts, boards, share",DONE,PASS,DB + e2e
+Individual,"Messaging (realtime, retry, dedupe, block, report)",DONE,PASS (mocked); live 2-account NOT TESTED,DB + e2e
+Individual,Notifications + preferences,DONE,PASS,DB + e2e
+Individual,Recommendations & reviews,DONE,PASS,DB + e2e
+Individual,Opportunities & applications,DONE,PASS,DB + e2e
+Individual,"Privacy, blocking, reporting, deletion",DONE,PASS,DB + e2e
+Company,"Profile/logo, onboarding prompt, verification",DONE,PASS,DB + e2e
+Company,"Opportunities lifecycle, applicants",DONE,PASS,DB + e2e
+Company,"Talent search, saved candidates",DONE,PASS,DB + e2e
+Admin,"MFA-gated portal, dashboard stats, security events",DONE,PASS,DB + e2e
+Admin,"Reports, moderation, verification queues, suggestions, categories",DONE,PASS,DB + e2e
+Admin,"Users, suspension, roles, audit log",DONE,PASS,DB + e2e
+System,Loading/empty/error/offline/session/suspended/maintenance states,DONE,PASS,crawl + e2e
+Platform,Native iOS app,NOT IMPLEMENTED,BLOCKED,environment
+Platform,Native Android app,NOT IMPLEMENTED,BLOCKED,environment
+Platform,Web↔mobile sync,NOT IMPLEMENTED,BLOCKED,needs native apps
