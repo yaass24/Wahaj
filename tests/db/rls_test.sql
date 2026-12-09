@@ -531,6 +531,19 @@ do $$ begin for i in 1..10 loop insert into skill_suggestions (user_id, name) va
 select pg_temp.expect_fail($$insert into skill_suggestions (user_id, name) values (auth.uid(), 'suggestion 11')$$, 'skill suggestions limited per day');
 reset role;
 
+
+-- ===== Admin MFA (0022) =====
+select set_config('request.jwt.claims', json_build_object('sub', '44444444-4444-4444-4444-444444444444', 'iat', extract(epoch from now())::bigint, 'aal', 'aal1')::text, false);
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select pg_temp.check(not has_admin_permission('moderation.manage'), 'admin without MFA (aal1) has no admin permissions');
+select pg_temp.check(admin_membership_pending_mfa(), 'UI can detect admin awaiting MFA');
+select pg_temp.expect_fail($$select admin_moderate('suspend', null, 'd3000000-0000-0000-0000-000000000003')$$, 'aal1 admin cannot moderate');
+reset role;
+select set_config('request.jwt.claims', '', false);
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select pg_temp.check(has_admin_permission('moderation.manage') and not admin_membership_pending_mfa(), 'admin with MFA (aal2) keeps permissions');
+reset role;
+
 -- ===== Terms, blocked list, account deletion (0008) =====
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');
