@@ -32,3 +32,4 @@ Lets users log in with username + password without exposing emails to the browse
 Deploy (owner, once): Supabase → Edge Functions → Deploy a new function → Via Editor → name `login-username` → paste `index.ts` → **turn OFF "Verify JWT"** (public login endpoint) → Deploy.
 It uses SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY / SUPABASE_ANON_KEY injected by Supabase (never in the repo). CORS allows only https://wahaj.platformy.workers.dev.
 Note: Auth rate limits see the function's IP for these logins; keep CAPTCHA enabled (token is forwarded).
+
