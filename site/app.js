@@ -537,7 +537,7 @@ async function vNew(){
       if (path) { toast(t('uploading'));
         const up = await sb.storage.from('works').upload(path, processed.blob, { contentType: processed.type, upsert: false });
         if (up.error) return toast(errMsg(up.error), true); }
-      const { error } = await sb.from('works').insert({ id, owner_id: me.id, title: ti.value.trim(), description: $('#de').value.trim() || null, category_id: $('#ca').value || null, visibility: $('#vi').value, image_path: path, media_path: mpath, status: wantSt, kind, link_url: kind === 'link' ? $('#lnk').value.trim() : null });
+      const { error } = await sb.from('works').insert({ id, owner_id: me.id, title: ti.value.trim(), description: $('#de').value.trim() || null, category_id: $('#ca').value || null, visibility: $('#vi').value, image_path: path, status: wantSt, kind, ...(mpath ? { media_path: mpath } : {}), ...(kind === 'link' ? { link_url: $('#lnk').value.trim() } : {}) });
       if (error) { const orphan = [path, mpath].filter(Boolean); if (orphan.length) await sb.storage.from('works').remove(orphan); return toast(errMsg(error), true); } // no orphaned files
       dirty = false; toast(t(wantSt === 'draft' ? 'draftSaved' : 'published')); history.pushState(null, '', '/app.html?w=' + id); vWork(id);
     });
@@ -546,7 +546,9 @@ async function vNew(){
 async function vWork(id){
   view.innerHTML = navBar('') + '<div class="spinner" role="status"></div>';
   if (!/^[0-9a-f-]{36}$/.test(id)) return void (view.innerHTML = navBar('') + backRow(isLoggedIn() ? '/app.html' : '/') + `<p class="banner">${t('notFound')}</p>`);
-  const { data: w, error } = await sb.from('works').select('id,title,description,image_path,media_path,visibility,status,kind,link_url,owner_id,created_at,profiles(username,display_name)').eq('id', id).maybeSingle();
+  let { data: w, error } = await sb.from('works').select('id,title,description,image_path,media_path,visibility,status,kind,link_url,owner_id,created_at,profiles(username,display_name)').eq('id', id).maybeSingle();
+  if (error && (error.code === '42703' || /column|schema cache/i.test(error.message || ''))) // database not yet patched: fall back to the older column set
+    ({ data: w, error } = await sb.from('works').select('id,title,description,image_path,visibility,owner_id,created_at,profiles(username,display_name)').eq('id', id).maybeSingle());
   if (error) return void (view.innerHTML = navBar('') + backRow(isLoggedIn() ? '/app.html' : '/') + `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`);
   if (!w) return void (view.innerHTML = navBar('') + backRow(isLoggedIn() ? '/app.html' : '/') + `<p class="banner">${t('notFound')}</p><a class="btn" href="/app.html" style="margin-top:12px;text-decoration:none">${t('home')}</a>`);
   const urls = await signedUrls([w.image_path, w.media_path].filter(Boolean)); const owner = w.profiles || {}; const mine = session && w.owner_id === session.user.id;
