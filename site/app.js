@@ -496,12 +496,15 @@ async function vHome(){
 }
 // Resize + re-encode in the browser: strips EXIF/GPS metadata and bounds size.
 // High-quality image pipeline: multi-step downscaling (sharper than one big resize), full rendition ≤2560 px
-// (WebP/JPEG ≤4.8 MB) + feed thumbnail ≤900 px, intrinsic size and an average colour for instant placeholders.
+// (WebP/JPEG ≤4.8 MB, quality 0.95 first) + feed thumbnail ≤1280 px (sharp on 3x phones in one column), intrinsic size and an average colour for instant placeholders.
+// Wide-gamut canvases keep iPhone/Android P3 photo colours (browsers embed the ICC profile when encoding).
+const P3 = (() => { try { const g = document.createElement('canvas').getContext('2d', { colorSpace: 'display-p3' }); return !!(g && g.getContextAttributes && g.getContextAttributes().colorSpace === 'display-p3'); } catch { return false; } })();
+const ctx2d = c => c.getContext('2d', P3 ? { colorSpace: 'display-p3' } : undefined);
 function stepDown(src, sw, sh, tw, th){
   let c = document.createElement('canvas'), w = sw, h = sh, cur = src;
   while (w / 2 >= tw && h / 2 >= th) { const n = document.createElement('canvas'); n.width = Math.round(w / 2); n.height = Math.round(h / 2);
-    const g = n.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(cur, 0, 0, n.width, n.height); cur = n; w = n.width; h = n.height; }
-  c.width = tw; c.height = th; const g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(cur, 0, 0, tw, th); return c;
+    const g = ctx2d(n); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(cur, 0, 0, n.width, n.height); cur = n; w = n.width; h = n.height; }
+  c.width = tw; c.height = th; const g = ctx2d(c); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(cur, 0, 0, tw, th); return c;
 }
 function processImage(file){
   return new Promise((res, rej) => {
@@ -514,14 +517,14 @@ function processImage(file){
         let full = null, fc = null;
         outer: for (const max of [2560, 2048, 1600]) {
           const [tw, th] = fit(max); fc = stepDown(img, img.naturalWidth, img.naturalHeight, tw, th);
-          for (const q of [0.92, 0.86, 0.8]) {
+          for (const q of [0.95, 0.9, 0.85]) {
             const w = await enc(fc, 'image/webp', q); if (w && w.type === 'image/webp' && w.size <= LIMIT) { full = { blob: w, ext: 'webp', type: 'image/webp' }; break outer; }
             const j = await enc(fc, 'image/jpeg', q); if (j && j.size <= LIMIT) { full = { blob: j, ext: 'jpg', type: 'image/jpeg' }; break outer; }
           }
         }
         if (!full) throw new Error('bad image');
-        const k = Math.min(1, 900 / Math.max(fc.width, fc.height)); const tc = stepDown(fc, fc.width, fc.height, Math.max(1, Math.round(fc.width * k)), Math.max(1, Math.round(fc.height * k)));
-        const tb = await enc(tc, full.type, 0.82);
+        const k = Math.min(1, 1280 / Math.max(fc.width, fc.height)); const tc = stepDown(fc, fc.width, fc.height, Math.max(1, Math.round(fc.width * k)), Math.max(1, Math.round(fc.height * k)));
+        const tb = await enc(tc, full.type, 0.88);
         const px = document.createElement('canvas'); px.width = px.height = 1; px.getContext('2d').drawImage(tc, 0, 0, 1, 1);
         const [r, g, bl] = px.getContext('2d').getImageData(0, 0, 1, 1).data; const color = '#' + [r, g, bl].map(v => v.toString(16).padStart(2, '0')).join('');
         URL.revokeObjectURL(url);
