@@ -182,7 +182,7 @@ async function setupGoogle(){
 function authWrap(html){
   const sp = '<path d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z"/>';
   view.classList.add('v-auth');
-  return `<aside class="auth-art" aria-hidden="true"><svg class="aa-shapes" viewBox="0 0 400 260"><circle cx="300" cy="150" r="70" fill="#6B0F2B"/><path d="M200 230 Q290 140 390 210" fill="none" stroke="#F4E7EC" stroke-width="22" stroke-linecap="round"/><path d="M40 70 Q90 40 150 66" fill="none" stroke="#E8641B" stroke-width="13" stroke-linecap="round"/><g fill="#FFBD24" transform="translate(255 40) scale(.75)">${sp}</g><rect x="50" y="120" width="80" height="80" rx="16" fill="none" stroke="#FFF1CC" stroke-width="5" transform="rotate(-10 90 160)"/></svg>
+  return `<aside class="auth-art" aria-hidden="true"><svg class="aa-shapes" viewBox="0 0 400 260"><circle cx="300" cy="150" r="70" fill="#6B0F2B"/><path d="M200 185 Q290 290 390 195" fill="none" stroke="#F4E7EC" stroke-width="22" stroke-linecap="round"/><path d="M40 70 Q90 40 150 66" fill="none" stroke="#E8641B" stroke-width="13" stroke-linecap="round"/><g fill="#FFBD24" transform="translate(255 40) scale(.75)">${sp}</g><rect x="50" y="120" width="80" height="80" rx="16" fill="none" stroke="#FFF1CC" stroke-width="5" transform="rotate(-10 90 160)"/></svg>
   <h2 class="pc on-dark">${t('authArtH')}</h2><ul><li>${esc(t('authArt1'))}</li><li>${esc(t('authArt2'))}</li><li>${esc(t('authArt3'))}</li></ul><small>${esc(t('authArtFoot'))}</small></aside><div class="auth-form">${html}</div>`;
 }
 

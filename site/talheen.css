@@ -3,3 +3,7 @@
 @font-face{font-family:'Talheen';src:url(/vendor/fonts/talheen/talheen.woff) format('woff'),url(/vendor/fonts/talheen/talheen.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
 body,button,h1,h2,h3,h4{font-family:'Talheen','IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif}
 input,select,textarea,[dir=ltr],code,pre{font-family:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif}
+
+/* Talheen has deep descenders (ج ي ع): give the clipped text fill room so letters are not cut */
+.pc,.art-h1 #view h1:not(.tb-title),.art-h1 #view .tb-title .tt,.art-h1>main>h1,h1.big,.about h2,.art-join h2{padding-block:.12em .32em;line-height:1.45}
+.pc em,h1.big em,.art-join h2 em{display:inline-block;padding:0 .04em .32em;margin-bottom:-.32em;line-height:inherit}
