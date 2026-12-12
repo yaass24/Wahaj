@@ -66,3 +66,9 @@ Gradients, glassmorphism, neon, heavy shadows, paper textures, pastel or rainbow
 
 ## WAHAJ Bold (2026-12-09)
 Neo-brutalist structure in the WAHAJ palette: 2px navy (#001D3E) borders, hard offset shadows (`shadow.hard`, mirrored in RTL), pill segmented tabs, bordered stat boxes (burgundy tint / gold tint / white), cream page background. See DECISION_LOG 2026-12-09.
+
+## Typography rule (owner, 2026-12-13)
+Two roles, no exceptions:
+- **Display: Talheen** (Regular, at least 22px). Used only for the single title of each screen (the page title, the sign-in or sign-up title, the static page h1) and for the landing page's display headings (hero, section headings, «هل أنت…», join band, sign-in art panel title).
+- **Text: IBM Plex Sans Arabic / IBM Plex Sans** for everything else: body, buttons, navigation, tabs, labels, inputs, in-page h2/h3, cards, numbers and all English.
+- Display titles carry the coloured-pencil texture and the orange underline (page titles). Never use Talheen in UI controls or running text.
