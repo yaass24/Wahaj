@@ -44,3 +44,4 @@ html.js-rv .rv.in{opacity:1;transform:none}
 .jr-line img{width:100%;height:100%;object-fit:cover;display:block}
 .jr-tx{display:flex;align-items:center;justify-content:center;height:100%;padding:8px;font-size:12px;text-align:center;line-height:1.4;overflow:hidden}
 .jr-line small{font-size:12px;color:var(--t);opacity:.75}
+.ttf{margin:10px 0 4px}.ttf select{margin-top:6px}.ttchip{display:inline-flex;margin-top:8px;text-decoration:none}

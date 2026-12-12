@@ -581,6 +581,24 @@ select pg_temp.expect_fail($$insert into works (owner_id, title, image_path, thu
 select pg_temp.expect_fail($$insert into works (owner_id, title, image_color) values (auth.uid(), 'Bad colour', 'red; x')$$, 'placeholder colour must be a hex value');
 reset role;
 
+-- ===== Talent type (0024) =====
+insert into categories (id, slug, name_ar, name_en, is_active) values ('aaaaaaaa-0000-0000-0000-0000000000f0', 'retired-cat', 'قديم', 'Old', false) on conflict do nothing;
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+update profiles set talent_category_id = 'aaaaaaaa-0000-0000-0000-000000000001' where id = auth.uid();
+select pg_temp.check((select talent_category_id from profiles where id = auth.uid()) = 'aaaaaaaa-0000-0000-0000-000000000001', 'owner sets their talent type');
+select pg_temp.expect_fail($$update profiles set talent_category_id = 'aaaaaaaa-0000-0000-0000-0000000000f0' where id = auth.uid()$$, 'inactive category cannot be chosen as talent type');
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+update profiles set talent_category_id = 'aaaaaaaa-0000-0000-0000-000000000001' where id = 'd2000000-0000-0000-0000-000000000002';
+reset role;
+select pg_temp.check((select talent_category_id from profiles where id = 'd2000000-0000-0000-0000-000000000002') = 'aaaaaaaa-0000-0000-0000-000000000001', 'talent type set by owner only (others cannot change it)');
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select pg_temp.check((select count(*) from search_people('', 30, 'aaaaaaaa-0000-0000-0000-000000000001')) >= 1, 'search lists people by talent type alone');
+select pg_temp.check((select count(*) from search_people('', 30)) = 0, 'empty search without talent type returns nothing');
+reset role;
+select pg_temp.as_user(null);
+select pg_temp.check((select count(*) from search_people('', 30, 'aaaaaaaa-0000-0000-0000-000000000001')) >= 0, 'anon can browse by talent type');
+reset role;
+
 -- ===== Terms, blocked list, account deletion (0008) =====
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');

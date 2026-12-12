@@ -2,7 +2,7 @@ const I18N = {
   ar: {lang:'English', logout:'خروج', loading:'جارٍ التحميل…',
     welcome:'أهلًا بك!', welcomeSub:'سجّل دخولك أو أنشئ حسابًا', emailOrUser:'البريد الإلكتروني أو اسم المستخدم', e_userlogin_off:'الدخول باسم المستخدم غير متاح حاليًا. استخدم بريدك الإلكتروني.', e_ident:'أدخل بريدًا صحيحًا أو اسم مستخدم.', email:'البريد الإلكتروني', password:'كلمة المرور', login:'تسجيل الدخول',
     google:'المتابعة مع Google', or:'أو', noAccount:'ليس لديك حساب؟', createAccount:'إنشاء حساب', haveAccount:'لديك حساب؟', forgot:'نسيت كلمة المرور؟',
-    signupTitle:'انضم إلى وهج', wSkills:'المهارات اللي يثبتها هالعمل', wSkillsHint:'اختر من مهاراتك. يظهر العمل في رحلة المهارة على ملفك.', wSkillsNone:'أضف مهاراتك من ملفك الشخصي عشان تربطها بأعمالك.', journey:'رحلة المهارات', journeyHint:'كيف تطوّرت كل مهارة عبر الأعمال، من الأقدم للأحدث', journeyWorks:'أعمال', journeyFrom:'من', journeyTo:'إلى', authArtH:'لكل موهبة <em>وهج</em>', authArt1:'اعرض أعمالك الأصلية: صور، فيديو، صوت وملفات', authArt2:'اربط مهاراتك بأدلة وتوصيات حقيقية', authArt3:'خلّ الناس والشركات يكتشفونك', authArtFoot:'مجاني · للأعمار 18 سنة فأكثر', signupSub:'اعرض مهاراتك وأعمالك الأصلية', displayName:'الاسم', username:'اسم المستخدم', usernameHint:'أحرف إنجليزية صغيرة وأرقام و _ (3–30)',
+    signupTitle:'انضم إلى وهج', talentType:'نوع الموهبة', talentTypeHint:'اختر مجالك الأساسي عشان الناس يلقونك في البحث', anyTalent:'كل المواهب', wSkills:'المهارات اللي يثبتها هالعمل', wSkillsHint:'اختر من مهاراتك. يظهر العمل في رحلة المهارة على ملفك.', wSkillsNone:'أضف مهاراتك من ملفك الشخصي عشان تربطها بأعمالك.', journey:'رحلة المهارات', journeyHint:'كيف تطوّرت كل مهارة عبر الأعمال، من الأقدم للأحدث', journeyWorks:'أعمال', journeyFrom:'من', journeyTo:'إلى', authArtH:'لكل موهبة <em>وهج</em>', authArt1:'اعرض أعمالك الأصلية: صور، فيديو، صوت وملفات', authArt2:'اربط مهاراتك بأدلة وتوصيات حقيقية', authArt3:'خلّ الناس والشركات يكتشفونك', authArtFoot:'مجاني · للأعمار 18 سنة فأكثر', signupSub:'اعرض مهاراتك وأعمالك الأصلية', displayName:'الاسم', username:'اسم المستخدم', usernameHint:'أحرف إنجليزية صغيرة وأرقام و _ (3–30)',
     pwHint:'8 أحرف على الأقل', accountType:'نوع الحساب', individual:'فرد', company:'شركة', age:'أؤكد أن عمري 18 سنة أو أكثر', ageReq:'يجب تأكيد العمر للمتابعة',
     checkEmail:'أرسلنا رابط تأكيد إلى بريدك. افتحه ثم سجّل الدخول.', resetSent:'إن كان البريد مسجّلًا، ستصلك رسالة لإعادة تعيين كلمة المرور.', resetTitle:'إعادة تعيين كلمة المرور', send:'إرسال', back:'رجوع',
     newPw:'كلمة المرور الجديدة', savePw:'حفظ كلمة المرور', pwSaved:'تم تحديث كلمة المرور',
@@ -28,7 +28,7 @@ const I18N = {
   en: {lang:'العربية', logout:'Log out', loading:'Loading…',
     welcome:'Welcome!', welcomeSub:'Log in or create an account', emailOrUser:'Email or username', e_userlogin_off:'Username login is not available yet. Please use your email.', e_ident:'Enter a valid email or username.', email:'Email', password:'Password', login:'Log in',
     google:'Continue with Google', or:'or', noAccount:'No account?', createAccount:'Create account', haveAccount:'Have an account?', forgot:'Forgot password?',
-    signupTitle:'Join WAHAJ', wSkills:'Skills this work shows', wSkillsHint:'Pick from your skills. The work joins that skill\'s journey on your profile.', wSkillsNone:'Add skills on your profile to link them to your work.', journey:'Skill journey', journeyHint:'How each skill grew through the work, oldest to newest', journeyWorks:'works', journeyFrom:'from', journeyTo:'to', authArtH:'Every talent has a <em>spark</em>', authArt1:'Show your original work: images, video, audio and files', authArt2:'Back your skills with real evidence and recommendations', authArt3:'Get discovered by people and companies', authArtFoot:'Free · Ages 18+', signupSub:'Show your skills and original work', displayName:'Name', username:'Username', usernameHint:'Lowercase letters, numbers and _ (3–30)',
+    signupTitle:'Join WAHAJ', talentType:'Talent type', talentTypeHint:'Pick your main field so people can find you in search', anyTalent:'All talents', wSkills:'Skills this work shows', wSkillsHint:'Pick from your skills. The work joins that skill\'s journey on your profile.', wSkillsNone:'Add skills on your profile to link them to your work.', journey:'Skill journey', journeyHint:'How each skill grew through the work, oldest to newest', journeyWorks:'works', journeyFrom:'from', journeyTo:'to', authArtH:'Every talent has a <em>spark</em>', authArt1:'Show your original work: images, video, audio and files', authArt2:'Back your skills with real evidence and recommendations', authArt3:'Get discovered by people and companies', authArtFoot:'Free · Ages 18+', signupSub:'Show your skills and original work', displayName:'Name', username:'Username', usernameHint:'Lowercase letters, numbers and _ (3–30)',
     pwHint:'At least 8 characters', accountType:'Account type', individual:'Individual', company:'Company', age:'I confirm I am 18 or older', ageReq:'Age confirmation is required',
     checkEmail:'We sent a confirmation link to your email. Open it, then log in.', resetSent:'If that email is registered, you will receive a reset link.', resetTitle:'Reset password', send:'Send', back:'Back',
     newPw:'New password', savePw:'Save password', pwSaved:'Password updated',
@@ -136,7 +136,8 @@ function captchaToken(){
 function resetCaptcha(){ if (captchaKey && captchaId !== null && window.turnstile) window.turnstile.reset(captchaId); }
 
 async function loadMe(){
-  const { data, error } = await sb.from('profiles').select('id,username,display_name,bio,headline,open_to_opportunities,account_type').eq('id', session.user.id).single();
+  let { data, error } = await sb.from('profiles').select('id,username,display_name,bio,headline,open_to_opportunities,account_type,talent_category_id').eq('id', session.user.id).single();
+  if (error && (error.code === '42703' || /column|schema cache/i.test(error.message || ''))) ({ data, error } = await sb.from('profiles').select('id,username,display_name,bio,headline,open_to_opportunities,account_type').eq('id', session.user.id).single()); // before 0024
   if (error) throw error;
   let priv = await sb.rpc('get_my_account'); // private fields: owner-only
   if (priv.error && (priv.error.code === 'PGRST202' || /get_my_account/.test(priv.error.message || ''))) {
@@ -364,10 +365,12 @@ function vEdit(){
     <label class="f">${t('displayName')}<input id="dn" maxlength="80" value="${esc(me.display_name)}"></label>
     <label class="f">${t('username')}<input id="un" dir="ltr" maxlength="30" value="${esc(me.username)}"><span class="hint">${t('usernameHint')}</span></label>
     <label class="f">${t('headline')} <span class="opt"></span><input id="hl" maxlength="120" value="${esc(me.headline)}" dir="auto"></label>
+    ${'talent_category_id' in me ? `<label class="f">${t('talentType')}<select id="tt"><option value="">—</option></select><span class="hint">${t('talentTypeHint')}</span></label>` : ''}
     <label class="f">${t('bio')}<textarea id="bio" rows="4" maxlength="1000" dir="auto">${esc(me.bio)}</textarea></label>
     <label class="check"><input type="checkbox" id="open" ${me.open_to_opportunities ? 'checked' : ''}><span>${t('open')}</span></label>
     <fieldset class="seg3 tplpick"><legend class="f">${t('profileTemplate')}</legend>${['classic', 'minimal', 'creative', 'professional'].map(k => `<label><input type="radio" name="tpl" value="${k}"> ${t('tpl_' + k)}</label>`).join('')}</fieldset>
     <button class="btn p" id="go">${t('save')}</button><button class="btn" type="button" id="cancel">${t('cancel')}</button></form>`;
+  if ($('#tt')) categories().then(cs => { const sel = $('#tt'); if (!sel) return; sel.insertAdjacentHTML('beforeend', cs.map(c => `<option value="${esc(c.id)}" ${c.id === me.talent_category_id ? 'selected' : ''}>${esc(catName(c))}</option>`).join('')); });
   avatarEditor(() => vEdit()); coverEditor();
   sb.from('profiles').select('profile_template').eq('id', me.id).maybeSingle().then(({ data }) => { const r = view.querySelector(`input[name=tpl][value="${(data && data.profile_template) || 'classic'}"]`); if (r) r.checked = true; }, () => {});
   view.querySelectorAll('input[name=tpl]').forEach(r => r.onchange = async () => { const { error } = await sb.from('profiles').update({ profile_template: r.value }).eq('id', me.id); toast(error ? errMsg(error) : t('saved'), !!error); });
@@ -377,6 +380,7 @@ function vEdit(){
     let ok = fieldError(dn, dn.value.trim() ? '' : t('e_required')); ok = fieldError(un, USERNAME_RE.test(un.value) ? '' : t('e_username')) && ok; if (!ok) return;
     busy($('#go'), async () => {
       const patch = { display_name: dn.value.trim(), username: un.value, headline: $('#hl').value.trim() || null, bio: $('#bio').value.trim() || null, open_to_opportunities: $('#open').checked };
+      if ($('#tt')) patch.talent_category_id = $('#tt').value || null;
       const { error } = await sb.from('profiles').update(patch).eq('id', me.id);
       if (error) return toast(errMsg(error), true);   // form values stay in place on error
       Object.assign(me, patch); toast(t('saved')); vMe();
@@ -388,7 +392,8 @@ async function vPublic(username){
   view.innerHTML = '<div class="spinner" role="status"></div>';
   username = String(username || '').toLowerCase();
   if (!USERNAME_RE.test(username)) { view.innerHTML = backRow(isLoggedIn() ? '/app.html' : '/') + `<p class="banner">${t('notFound')}</p><a class="btn" href="/app.html" style="margin-top:12px;text-decoration:none">${t('home')}</a>`; return; }
-  const { data: p, error } = await sb.from('profiles').select('id,username,display_name,bio,headline,open_to_opportunities,account_type,avatar_key').eq('username', username).maybeSingle();
+  let { data: p, error } = await sb.from('profiles').select('id,username,display_name,bio,headline,open_to_opportunities,account_type,avatar_key,talent_category_id').eq('username', username).maybeSingle();
+  if (error && (error.code === '42703' || /column|schema cache/i.test(error.message || ''))) ({ data: p, error } = await sb.from('profiles').select('id,username,display_name,bio,headline,open_to_opportunities,account_type,avatar_key').eq('username', username).maybeSingle());
   if (error) { view.innerHTML = backRow(isLoggedIn() ? '/app.html' : '/') + `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`; return; }
   if (!p) { view.innerHTML = backRow(isLoggedIn() ? '/app.html' : '/') + `<p class="banner">${t('notFound')}</p><a class="btn" href="/app.html" style="margin-top:12px;text-decoration:none">${t('home')}</a>`; return; }
   let skills = []; try { skills = await loadSkills(p.id); } catch {}
@@ -400,11 +405,13 @@ async function vPublic(username){
     ${!self && isLoggedIn() ? `<div class="row pacts"><button class="btn ${st.is_following ? '' : 'p'}" id="folb">${st.is_following ? t('unfollow') : t('follow')}</button><button class="btn" id="msgb">${svgI('msg', 'class="bi"')}${t('message')}</button></div>` : (!self ? `<a class="btn p" data-next href="/app.html" style="margin-top:12px">${t('loginToFollow')}</a>` : '')}
     ${self ? `<a class="btn" href="/app.html?me=1" style="text-decoration:none;margin-top:12px">${t('myProfile')}</a>` : ''}
     ${p.headline ? `<p dir="auto">${esc(p.headline)}</p>` : ''}${p.bio ? `<p class="muted" style="margin-top:6px" dir="auto">${esc(p.bio)}</p>` : ''}
+    <div id="ttchip"></div>
     ${p.open_to_opportunities ? `<p class="chip v" style="margin-top:10px">${t('openOpp')}</p>` : ''}
     ${skills.length ? `<h2>${t('skills')}</h2><div class="chips">${skills.map(s => `<span class="chip ${s.verification_status === 'verified' ? 'v' : ''}" style="padding:6px 12px">${s.verification_status === 'verified' ? '✓ ' : ''}${esc(skillName(s.skills))} <small>· ${t(s.level)}</small></span>`).join('')}</div><p class="muted" style="font-size:12px;margin-top:8px">${t('selfReported')}</p>` : ''}
     ${p.account_type === 'company' ? `<div id="copub"></div><h2>${t('opps')}</h2><div id="coopps"><div class="spinner" role="status"></div></div>` : `<div id="journey"></div><h2>${t('works')}</h2><div id="pw"><div class="spinner" role="status"></div></div>`}
     ${!self && isLoggedIn() ? `<div class="row" style="margin-top:20px"><button class="btn" id="repp">${t('report')}</button><button class="btn" id="blkp">${t('block')}</button></div><div id="repbox"></div>` : ''}`;
   { const h = view.querySelector('.profile-head'); if (h) { const c = document.createElement('div'); c.className = 'coverwrap'; c.hidden = true; h.before(c); showCover(p.id, c); } }
+  if (p.talent_category_id) categories().then(cs => { const c = cs.find(x => x.id === p.talent_category_id); if (c && $('#ttchip')) $('#ttchip').innerHTML = `<a class="chip v ttchip" href="/app.html?explore=1&tc=${encodeURIComponent(c.id)}">${esc(catName(c))}</a>`; });
   feedbackSection($('#pfb'), p, self);
   loadProfileExtras(p.id).then(x => { if ($('#pextras')) $('#pextras').innerHTML = extrasHtml(x); }).catch(() => {});
   if (p.account_type === 'company') { companyPublic(p); return; }
@@ -818,6 +825,7 @@ async function vExplore(){
   view.innerHTML = topBar(t('explore'), { back: false }) + `
     <form id="sf" role="search" class="searchbox"><label class="sr" for="q">${t('searchLabel')}</label>
       <input id="q" type="search" dir="auto" maxlength="60" placeholder="${t('searchPh')}" value="${esc(q0)}" autocomplete="off" enterkeyhint="search"></form>
+    <label class="f ttf" id="ttwrap">${t('talentType')}<select id="ttsel"><option value="">${t('anyTalent')}</option></select></label>
     <div class="ptabs" role="tablist"><button type="button" role="tab" class="ptab ${kind0 === 'people' ? 'on' : ''}" data-k="people" aria-selected="${kind0 === 'people'}">${t('people')}</button><button type="button" role="tab" class="ptab ${kind0 === 'works' ? 'on' : ''}" data-k="works" aria-selected="${kind0 === 'works'}">${t('works')}</button><a class="ptab" href="/app.html?opps=1">${t('opps')}</a><a class="ptab" href="/app.html?cats=1">${t('categoriesT')}</a></div>
     <div id="sr" aria-live="polite"></div>`;
   let kind = kind0, timer = null, seq = 0;
@@ -825,10 +833,13 @@ async function vExplore(){
     const q = $('#q').value.trim(); const my = ++seq;
     history.replaceState(null, '', '/app.html?explore=1' + (q ? '&q=' + encodeURIComponent(q) : '') + (kind === 'works' ? '&k=works' : ''));
     const box = $('#sr');
-    if (!q) { box.innerHTML = `<p class="muted">${t('searchHint')}</p>`; if (kind === 'works') renderWorks(box, sb.from('works').select('id,title,image_path,kind,description,visibility,owner_id,created_at,profiles!works_owner_id_fkey(username,display_name)').eq('visibility', 'public').order('created_at', { ascending: false }).limit(24), 'feedEmpty'); return; }
+    const tcv = $('#ttsel') ? $('#ttsel').value : '';
+    if (!q && !(kind === 'people' && tcv)) { box.innerHTML = `<p class="muted">${t('searchHint')}</p>`; if (kind === 'works') renderWorks(box, sb.from('works').select('id,title,image_path,kind,description,visibility,owner_id,created_at,profiles!works_owner_id_fkey(username,display_name)').eq('visibility', 'public').order('created_at', { ascending: false }).limit(24), 'feedEmpty'); return; }
     box.innerHTML = '<div class="spinner" role="status"></div>';
     if (kind === 'people') {
-      const { data, error } = await sb.rpc('search_people', { q, max_rows: 30 }); if (my !== seq) return;
+      const tc = $('#ttsel') ? $('#ttsel').value : '';
+      let { data, error } = await sb.rpc('search_people', tc ? { q, max_rows: 30, category: tc } : { q, max_rows: 30 }); if (my !== seq) return;
+      if (error && tc && (error.code === 'PGRST202' || /function|schema cache/i.test(error.message || ''))) ({ data, error } = await sb.rpc('search_people', { q, max_rows: 30 })); // before 0024
       if (error) return void (box.innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}</div>`);
       box.innerHTML = data.length ? `<ul class="plist">${data.map(p => `<li><a class="prow" href="/app.html?u=${encodeURIComponent(p.username)}">${avatarHtml(p, 44)}<span><b dir="auto">${esc(p.display_name)}</b><small dir="ltr">@${esc(p.username)}</small>${p.headline ? `<small dir="auto">${esc(p.headline)}</small>` : ''}</span></a></li>`).join('')}</ul>` : `<p class="muted">${t('noResults')}</p>`;
     } else {
