@@ -496,7 +496,7 @@ async function vHome(){
 }
 // Resize + re-encode in the browser: strips EXIF/GPS metadata and bounds size.
 // High-quality image pipeline: multi-step downscaling (sharper than one big resize), full rendition ≤2560 px
-// (WebP/JPEG ≤4.8 MB, quality 0.95 first) + feed thumbnail ≤1280 px (sharp on 3x phones in one column), intrinsic size and an average colour for instant placeholders.
+// (largest of 4096/3200/2560/2048/1600 px that fits WebP/JPEG ≤4.8 MB, quality 0.95 first) + feed thumbnail ≤1280 px (sharp on 3x phones in one column), intrinsic size and an average colour for instant placeholders.
 // Wide-gamut canvases keep iPhone/Android P3 photo colours (browsers embed the ICC profile when encoding).
 const P3 = (() => { try { const g = document.createElement('canvas').getContext('2d', { colorSpace: 'display-p3' }); return !!(g && g.getContextAttributes && g.getContextAttributes().colorSpace === 'display-p3'); } catch { return false; } })();
 const ctx2d = c => c.getContext('2d', P3 ? { colorSpace: 'display-p3' } : undefined);
@@ -515,7 +515,7 @@ function processImage(file){
       const fit = max => { const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)); return [Math.max(1, Math.round(img.naturalWidth * k)), Math.max(1, Math.round(img.naturalHeight * k))]; };
       try {
         let full = null, fc = null;
-        outer: for (const max of [2560, 2048, 1600]) {
+        outer: for (const max of [4096, 3200, 2560, 2048, 1600]) {
           const [tw, th] = fit(max); fc = stepDown(img, img.naturalWidth, img.naturalHeight, tw, th);
           for (const q of [0.95, 0.9, 0.85]) {
             const w = await enc(fc, 'image/webp', q); if (w && w.type === 'image/webp' && w.size <= LIMIT) { full = { blob: w, ext: 'webp', type: 'image/webp' }; break outer; }
