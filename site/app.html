@@ -357,8 +357,8 @@ button.chip,a.chip,label.chip{min-height:44px;cursor:pointer;font:inherit;font-s
   .v-auth fieldset{margin:0 0 6px}
   .v-auth .auth-art{justify-content:center}
 }
-@media(min-width:1024px){.v-auth #f:has(#dn)>label.check{grid-column:auto;font-size:13px}.v-auth .seg{margin:4px 0 6px}.v-auth legend{margin-bottom:2px}}
-@media(min-width:1024px) and (max-height:820px){.v-auth .aa-shapes{max-width:150px}.v-auth .auth-form .sub{display:none}.v-auth .or{margin:4px 0}}
+@media(min-width:1024px){.v-auth #f:has(#dn)>label.check{grid-column:auto;font-size:13px;margin:0;min-height:40px;align-items:center;white-space:nowrap}.v-auth .seg{margin:4px 0 6px}.v-auth legend{margin-bottom:2px}}
+@media(min-width:1024px) and (max-height:900px){.v-auth .aa-shapes{max-width:150px}.v-auth .auth-form .sub{display:none}.v-auth .or{margin:4px 0}}
 
 /* Decorations stay on every screen size (owner: "ليش مافي زخارف") */
 .v-auth .auth-art{overflow:hidden}
@@ -366,6 +366,21 @@ button.chip,a.chip,label.chip{min-height:44px;cursor:pointer;font:inherit;font-s
 .v-auth .auth-art::before{top:22px;inset-inline-end:26px;width:120px;height:90px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 180'%3E%3Cg transform='translate(150 10) scale(.6)'%3E%3Cpath fill='%23FFBD24' d='M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z'/%3E%3C/g%3E%3Cg transform='translate(40 90) scale(.3)'%3E%3Cpath fill='%23FFBD24' d='M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z'/%3E%3C/g%3E%3Cpath d='M20 40 Q60 10 100 40 T180 40' fill='none' stroke='%23E8641B' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/contain;opacity:.9}
 .v-auth .auth-art::after{bottom:-30px;inset-inline-start:-30px;width:220px;height:160px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 160'%3E%3Ccircle cx='70' cy='100' r='70' fill='%236B0F2B'/%3E%3Cpath d='M10 150 Q90 60 210 120' fill='none' stroke='%23F4E7EC' stroke-width='16' stroke-linecap='round'/%3E%3Ccircle cx='170' cy='40' r='14' fill='%23FFBD24'/%3E%3C/svg%3E") no-repeat center/contain}
 .v-auth .auth-art>*{position:relative;z-index:1}
+/* tidy sign-up (owner: "غير مرتب"): no inner scrollbar, centred choice cards, aligned rows */
+@media(min-width:1024px){
+  .shell:not(.navd)>main.v-auth{height:auto;min-height:calc(100vh - 110px);max-height:none}
+  .v-auth .auth-form{overflow:visible;max-height:none}
+  .v-auth .seg label{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px}
+  .v-auth .seg input{margin:0}
+  .v-auth .hint{min-height:18px}
+  .shell:not(.navd)>main.v-auth{max-width:1180px!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important}
+  .v-auth .auth-form{max-width:620px}
+  .v-auth fieldset:has(.seg){display:flex;align-items:center;gap:14px}
+  .v-auth fieldset:has(.seg) legend{float:inline-start;margin:0;white-space:nowrap}
+  .v-auth fieldset:has(.seg) .seg{flex:1;margin:0}
+  .v-auth #f:has(#dn)>label.f:has(#dn){align-self:start}
+  .v-auth #f .cf-turnstile,.v-auth #f [id*=captcha]{margin:6px 0}
+}
 </style>
 <link rel="stylesheet" href="/art.css"><link rel="stylesheet" href="/talheen.css">
 </head>
