@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<link rel="preconnect" href="https://ibhlhuvlcepxrhoykzzg.supabase.co" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وهج | WAHAJ</title><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="وهج"><meta name="theme-color" content="#6B0F2B">
 <link rel="stylesheet" href="/vendor/fonts/ibm-plex-sans-arabic/400.css">
@@ -272,12 +273,41 @@ button.chip,a.chip,label.chip{min-height:44px;cursor:pointer;font:inherit;font-s
 @media(min-width:1400px){.wgrid{columns:5 200px}}
 .stiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:8px}.stile{border:1.5px solid var(--ink);border-radius:14px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--t)!important;min-height:44px}.stile b{font-size:22px}.stile span{font-size:13px;color:var(--m)}a.stile{box-shadow:var(--sh-sm);background:var(--goldt)}
 .work-media{width:100%;border-radius:16px;border:var(--bd);background:#000;margin-top:4px}audio.work-media{background:#fff}
+/* media performance + quick actions (2026-12-13) */
+.wimg{display:block;width:100%;border-radius:16px;overflow:hidden;background:var(--g);border:var(--bd);box-shadow:var(--sh)}
+.wimg .work-img{display:block;width:100%;height:auto;border:0!important;box-shadow:none!important;border-radius:0!important;opacity:0;transition:opacity .25s}
+.wimg .work-img.ld{opacity:1}
+.wdet{box-shadow:var(--sh-sm)}
+.wwrap{position:relative;break-inside:avoid;margin-bottom:16px}.wwrap>.wcard{margin-bottom:0}
+.qsave{position:absolute;top:10px;inset-inline-end:10px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:var(--bd);border-radius:999px;background:#fff;color:var(--t);font:inherit;font-size:13px;font-weight:600;cursor:pointer;box-shadow:var(--sh-sm);opacity:.95}
+.qsave svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}.qsave.on{background:var(--wine);color:#fff}.qsave.on svg{fill:currentColor}
+@media(hover:hover){.qsave{opacity:0;transition:opacity .15s}.wwrap:hover .qsave,.qsave:focus-visible,.qsave.on{opacity:1}}
+.sk{pointer-events:none}.sk-b{animation:skp 1.2s ease-in-out infinite;background:#EEE9E4;box-shadow:none!important}.sk-l{display:block;height:12px;width:60%;margin:10px 4px;border-radius:6px;background:#EEE9E4;animation:skp 1.2s ease-in-out infinite}
+@keyframes skp{50%{opacity:.55}}
+.more{margin-top:28px;border-top:1.5px solid var(--ink);padding-top:8px}
+@media(prefers-reduced-motion:reduce){.sk-b,.sk-l{animation:none}.wimg .work-img{transition:none}}
+/* Website (≥1024px): search + "Add work" in the header; side nav without the + item; content-first feed without a heavy frame */
+.hdrx{display:none}
+@media(min-width:1024px){
+  .shell>header{display:flex;align-items:center;gap:16px}
+  .hdrx{display:flex;flex:1;align-items:center;gap:12px;max-width:760px;margin-inline:auto}
+  .hsearch{flex:1}.hsearch input{width:100%;min-height:44px;border:1.5px solid #C9CFD8;border-radius:999px;padding:0 18px;font:inherit;background:var(--g)}
+  .hsearch input:focus{outline:none;border-color:var(--ink);background:#fff;box-shadow:var(--sh-sm)}
+  .hnew{width:auto!important;margin:0!important;white-space:nowrap;padding:0 18px;min-height:44px;display:inline-flex;align-items:center}
+  .shell>.tabbar .tab-new{display:none}
+  .shell.navd>main{background:transparent;border:0;box-shadow:none;padding:8px 8px 32px;max-width:none}
+  .shell.navd>main .topbar h1{font-size:22px;text-align:start}
+  .v-home>.topbar{display:none}
+  .v-home>.ptabs{margin-top:8px}
+  .shell.navd>main .ptabs{max-width:420px}
+}
 </style>
 </head>
 <body>
 <div class="shell">
   <header>
     <div class="brand"><a href="/" aria-label="WAHAJ — الصفحة الرئيسية / Home"><img src="/logo-dark.png" alt="وهج | WAHAJ"></a></div>
+    <div class="hdrx" id="hdrx"></div>
     <div style="display:flex;gap:8px;align-items:center"><button class="tbtn" id="outBtn" type="button" hidden></button><a class="langb bell" id="bellBtn" href="/app.html?notifications=1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><b class="badge-n" id="notifBadge" hidden></b></a><button class="langb" id="langBtn" type="button" aria-label="Switch language / تغيير اللغة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lc">EN</span></button></div>
   </header>
   <main id="view" aria-live="polite"><div class="spinner" role="status"><span class="sr">…</span></div></main>

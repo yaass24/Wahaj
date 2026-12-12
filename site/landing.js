@@ -18,7 +18,8 @@ const feed=document.getElementById('feed'),state=document.getElementById('feedSt
 
 function card(w){const o=w.profiles||{};const name=o.display_name||o.username||'';
  const av=o.avatar_key?`<img class="av2" src="${esc(avatarUrl(o.avatar_key))}" alt="" loading="lazy">`:`<span class="av2" aria-hidden="true">${esc((name||'?')[0])}</span>`;
- const body=w.url?`<div class="ph"><img class="w" src="${esc(w.url)}" alt="${esc(w.title)}" loading="lazy" draggable="false"></div>`
+ const ar=w.image_w&&w.image_h?`aspect-ratio:${+w.image_w}/${+w.image_h};`:'',bg=/^#[0-9a-f]{6}$/.test(w.image_color||'')?`background:${w.image_color}`:'';
+ const body=w.url?`<div class="ph" style="${ar}${bg}"><img class="w" src="${esc(w.url)}" alt="${esc(w.title)}" loading="lazy" decoding="async" draggable="false"${w.image_w&&w.image_h?` width="${+w.image_w}" height="${+w.image_h}"`:''}></div>`
   :`<div class="tx" dir="auto">${esc(w.title)}${w.description?`<div style="font-weight:400;font-size:.9em;color:#737373;margin-top:6px">${esc(String(w.description).slice(0,180))}</div>`:''}</div>`;
  return `<a class="card" href="/app.html?w=${encodeURIComponent(w.id)}">${body}<span class="meta">${av}<span class="t"><b dir="auto">${esc(w.title)}</b><small dir="auto">${esc(name)}</small></span></span></a>`}
 
@@ -30,11 +31,12 @@ function paintState(){const t=T[L];feed.setAttribute('aria-busy',loading?'true':
 
 async function load(){if(!sb||loading||done)return;loading=true;failed=false;paintState();
  try{const from=page*PAGE;
-  const{data,error}=await sb.from('works').select('id,title,description,image_path,created_at,profiles(username,display_name,avatar_key)').eq('visibility','public').order('created_at',{ascending:false}).range(from,from+PAGE-1);
+  let{data,error}=await sb.from('works').select('id,title,description,image_path,thumb_path,image_w,image_h,image_color,created_at,profiles!works_owner_id_fkey(username,display_name,avatar_key)').eq('visibility','public').eq('status','published').order('created_at',{ascending:false}).range(from,from+PAGE-1);
+  if(error&&(error.code==='42703'||/column|schema cache/i.test(error.message||'')))({data,error}=await sb.from('works').select('id,title,description,image_path,created_at,profiles!works_owner_id_fkey(username,display_name,avatar_key)').eq('visibility','public').order('created_at',{ascending:false}).range(from,from+PAGE-1));
   if(error)throw error;
-  const paths=data.filter(w=>w.image_path).map(w=>w.image_path);let map={};
+  const paths=data.filter(w=>w.image_path).map(w=>w.thumb_path||w.image_path);let map={};
   if(paths.length){const{data:signed}=await sb.storage.from('works').createSignedUrls(paths,3600);map=Object.fromEntries((signed||[]).filter(x=>x.signedUrl).map(x=>[x.path,x.signedUrl]))}
-  const fresh=data.map(w=>({...w,url:w.image_path?map[w.image_path]:null})).filter(w=>!w.image_path||w.url);
+  const fresh=data.map(w=>({...w,url:w.image_path?(map[w.thumb_path]||map[w.image_path]):null})).filter(w=>!w.image_path||w.url);
   items=items.concat(fresh);feed.insertAdjacentHTML('beforeend',fresh.map(card).join(''));
   page++;if(data.length<PAGE)done=true}
  catch{failed=true}

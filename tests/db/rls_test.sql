@@ -573,6 +573,14 @@ select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
 select pg_temp.check((select count(*) from categories where slug = 'drone-art') = 0, 'inactive category hidden from users');
 reset role;
 
+
+-- ===== Image renditions (0023) =====
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+insert into works (owner_id, title, image_path, thumb_path, image_w, image_h, image_color) values (auth.uid(), 'Rendition', 'd2000000-0000-0000-0000-000000000002/d2000000-0000-0000-0000-0000000000e1.webp', 'd2000000-0000-0000-0000-000000000002/d2000000-0000-0000-0000-0000000000e1_t.webp', 2560, 1707, '#a07850');
+select pg_temp.expect_fail($$insert into works (owner_id, title, image_path, thumb_path) values (auth.uid(), 'Bad thumb', 'd2000000-0000-0000-0000-000000000002/d2000000-0000-0000-0000-0000000000e2.webp', 'd1000000-0000-0000-0000-000000000001/d1000000-0000-0000-0000-0000000000e2_t.webp')$$, 'thumbnail must be in own folder');
+select pg_temp.expect_fail($$insert into works (owner_id, title, image_color) values (auth.uid(), 'Bad colour', 'red; x')$$, 'placeholder colour must be a hex value');
+reset role;
+
 -- ===== Terms, blocked list, account deletion (0008) =====
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');
