@@ -2,7 +2,7 @@ const I18N = {
   ar: {lang:'English', logout:'خروج', loading:'جارٍ التحميل…',
     welcome:'أهلًا بك!', welcomeSub:'سجّل دخولك أو أنشئ حسابًا', emailOrUser:'البريد الإلكتروني أو اسم المستخدم', e_userlogin_off:'الدخول باسم المستخدم غير متاح حاليًا. استخدم بريدك الإلكتروني.', e_ident:'أدخل بريدًا صحيحًا أو اسم مستخدم.', email:'البريد الإلكتروني', password:'كلمة المرور', login:'تسجيل الدخول',
     google:'المتابعة مع Google', or:'أو', noAccount:'ليس لديك حساب؟', createAccount:'إنشاء حساب', haveAccount:'لديك حساب؟', forgot:'نسيت كلمة المرور؟',
-    signupTitle:'انضم إلى وهج', talentType:'نوع الموهبة', talentTypeHint:'اختر مجالك الأساسي عشان الناس يلقونك في البحث', anyTalent:'كل المواهب', wSkills:'المهارات اللي يثبتها هالعمل', wSkillsHint:'اختر من مهاراتك. يظهر العمل في رحلة المهارة على ملفك.', wSkillsNone:'أضف مهاراتك من ملفك الشخصي عشان تربطها بأعمالك.', journey:'رحلة المهارات', journeyHint:'كيف تطوّرت كل مهارة عبر الأعمال، من الأقدم للأحدث', journeyWorks:'أعمال', journeyFrom:'من', journeyTo:'إلى', authArtH:'لكل موهبة <em>وهج</em>', authArt1:'اعرض أعمالك الأصلية: صور، فيديو، صوت وملفات', authArt2:'اربط مهاراتك بأدلة وتوصيات حقيقية', authArt3:'خلّ الناس والشركات يكتشفونك', authArtFoot:'مجاني · للأعمار 18 سنة فأكثر', signupSub:'اعرض مهاراتك وأعمالك الأصلية', displayName:'الاسم', username:'اسم المستخدم', usernameHint:'أحرف إنجليزية صغيرة وأرقام و _ (3–30)',
+    adm_works:'الأعمال', adm_opps:'الفرص', adm_settings:'إعدادات المنصة', admSearch:'ابحث بالعنوان أو @اسم المستخدم', st_all:'الكل', st_active:'ظاهر', st_removed:'محذوف', st_reported:'عليه بلاغات', st_published:'منشورة', st_draft:'مسودة', st_closed:'مغلقة', admRemove:'إخفاء', admRestore:'إرجاع', admReason:'السبب (يظهر في السجل)', admReasonReq:'اكتب السبب أولًا', admOpenReports:'بلاغات مفتوحة', admApps:'طلبات', admPending:'بانتظار الرد', admNone:'ما فيه نتائج', trend30:'آخر 30 يوم', tr_signups:'تسجيلات', tr_works:'أعمال جديدة', tr_reports:'بلاغات', tr_applications:'طلبات توظيف', setAnn:'إعلان عام', setAnnOn:'إظهار الإعلان لكل المستخدمين', setAnnAr:'نص الإعلان (عربي)', setAnnEn:'نص الإعلان (إنجليزي)', setMaint:'وضع الصيانة', setMaintOn:'إيقاف الموقع مؤقتًا للصيانة (المشرفون يقدرون يدخلون)', setFeat:'تشغيل وإيقاف المزايا', ft_signups:'التسجيل الجديد', ft_messaging:'الرسائل', ft_opportunities:'الفرص', ft_uploads:'رفع الأعمال', setSave:'حفظ', setNeedsPatch:'هالقسم يحتاج تحديث قاعدة البيانات (2026-12-13-admin.sql).', featOff:'هالميزة موقفة مؤقتًا من الإدارة.', signupTitle:'انضم إلى وهج', talentType:'نوع الموهبة', talentTypeHint:'اختر مجالك الأساسي عشان الناس يلقونك في البحث', anyTalent:'كل المواهب', wSkills:'المهارات اللي يثبتها هالعمل', wSkillsHint:'اختر من مهاراتك. يظهر العمل في رحلة المهارة على ملفك.', wSkillsNone:'أضف مهاراتك من ملفك الشخصي عشان تربطها بأعمالك.', journey:'رحلة المهارات', journeyHint:'كيف تطوّرت كل مهارة عبر الأعمال، من الأقدم للأحدث', journeyWorks:'أعمال', journeyFrom:'من', journeyTo:'إلى', authArtH:'لكل موهبة <em>وهج</em>', authArt1:'اعرض أعمالك الأصلية: صور، فيديو، صوت وملفات', authArt2:'اربط مهاراتك بأدلة وتوصيات حقيقية', authArt3:'خلّ الناس والشركات يكتشفونك', authArtFoot:'مجاني · للأعمار 18 سنة فأكثر', signupSub:'اعرض مهاراتك وأعمالك الأصلية', displayName:'الاسم', username:'اسم المستخدم', usernameHint:'أحرف إنجليزية صغيرة وأرقام و _ (3–30)',
     pwHint:'8 أحرف على الأقل', accountType:'نوع الحساب', individual:'فرد', company:'شركة', age:'أؤكد أن عمري 18 سنة أو أكثر', ageReq:'يجب تأكيد العمر للمتابعة',
     checkEmail:'أرسلنا رابط تأكيد إلى بريدك. افتحه ثم سجّل الدخول.', resetSent:'إن كان البريد مسجّلًا، ستصلك رسالة لإعادة تعيين كلمة المرور.', resetTitle:'إعادة تعيين كلمة المرور', send:'إرسال', back:'رجوع',
     newPw:'كلمة المرور الجديدة', savePw:'حفظ كلمة المرور', pwSaved:'تم تحديث كلمة المرور',
@@ -28,7 +28,7 @@ const I18N = {
   en: {lang:'العربية', logout:'Log out', loading:'Loading…',
     welcome:'Welcome!', welcomeSub:'Log in or create an account', emailOrUser:'Email or username', e_userlogin_off:'Username login is not available yet. Please use your email.', e_ident:'Enter a valid email or username.', email:'Email', password:'Password', login:'Log in',
     google:'Continue with Google', or:'or', noAccount:'No account?', createAccount:'Create account', haveAccount:'Have an account?', forgot:'Forgot password?',
-    signupTitle:'Join WAHAJ', talentType:'Talent type', talentTypeHint:'Pick your main field so people can find you in search', anyTalent:'All talents', wSkills:'Skills this work shows', wSkillsHint:'Pick from your skills. The work joins that skill\'s journey on your profile.', wSkillsNone:'Add skills on your profile to link them to your work.', journey:'Skill journey', journeyHint:'How each skill grew through the work, oldest to newest', journeyWorks:'works', journeyFrom:'from', journeyTo:'to', authArtH:'Every talent has a <em>spark</em>', authArt1:'Show your original work: images, video, audio and files', authArt2:'Back your skills with real evidence and recommendations', authArt3:'Get discovered by people and companies', authArtFoot:'Free · Ages 18+', signupSub:'Show your skills and original work', displayName:'Name', username:'Username', usernameHint:'Lowercase letters, numbers and _ (3–30)',
+    adm_works:'Works', adm_opps:'Opportunities', adm_settings:'Platform settings', admSearch:'Search by title or @username', st_all:'All', st_active:'Visible', st_removed:'Removed', st_reported:'Reported', st_published:'Published', st_draft:'Draft', st_closed:'Closed', admRemove:'Hide', admRestore:'Restore', admReason:'Reason (goes to the audit log)', admReasonReq:'Write a reason first', admOpenReports:'open reports', admApps:'applications', admPending:'awaiting reply', admNone:'No results', trend30:'Last 30 days', tr_signups:'Sign-ups', tr_works:'New works', tr_reports:'Reports', tr_applications:'Applications', setAnn:'Announcement', setAnnOn:'Show the announcement to everyone', setAnnAr:'Announcement text (Arabic)', setAnnEn:'Announcement text (English)', setMaint:'Maintenance mode', setMaintOn:'Pause the site for maintenance (admins can still sign in)', setFeat:'Feature switches', ft_signups:'New sign-ups', ft_messaging:'Messaging', ft_opportunities:'Opportunities', ft_uploads:'Uploading works', setSave:'Save', setNeedsPatch:'This section needs the database update (2026-12-13-admin.sql).', featOff:'This feature is paused by the admins.', signupTitle:'Join WAHAJ', talentType:'Talent type', talentTypeHint:'Pick your main field so people can find you in search', anyTalent:'All talents', wSkills:'Skills this work shows', wSkillsHint:'Pick from your skills. The work joins that skill\'s journey on your profile.', wSkillsNone:'Add skills on your profile to link them to your work.', journey:'Skill journey', journeyHint:'How each skill grew through the work, oldest to newest', journeyWorks:'works', journeyFrom:'from', journeyTo:'to', authArtH:'Every talent has a <em>spark</em>', authArt1:'Show your original work: images, video, audio and files', authArt2:'Back your skills with real evidence and recommendations', authArt3:'Get discovered by people and companies', authArtFoot:'Free · Ages 18+', signupSub:'Show your skills and original work', displayName:'Name', username:'Username', usernameHint:'Lowercase letters, numbers and _ (3–30)',
     pwHint:'At least 8 characters', accountType:'Account type', individual:'Individual', company:'Company', age:'I confirm I am 18 or older', ageReq:'Age confirmation is required',
     checkEmail:'We sent a confirmation link to your email. Open it, then log in.', resetSent:'If that email is registered, you will receive a reset link.', resetTitle:'Reset password', send:'Send', back:'Back',
     newPw:'New password', savePw:'Save password', pwSaved:'Password updated',
@@ -66,6 +66,7 @@ function toast(msg, bad){ document.querySelectorAll('.toast').forEach(x => x.rem
 function errMsg(e){
   const m = (e && (e.message || e.error_description || '')).toLowerCase();
   if (!navigator.onLine || m.includes('failed to fetch')) return t('e_network');
+  if (m.includes('feature paused') || (e && e.hint === 'feature_paused')) return t('featOff');
   if (m.includes('jwt expired') || m.includes('invalid jwt') || m.includes('refresh token')) return t('e_session');
   if (m.includes('invalid login')) return t('e_invalid_login');
   if (m.includes('email not confirmed')) return t('e_email_unconfirmed');
@@ -228,6 +229,7 @@ function vLogin(note){
 }
 
 function vSignup(){
+  if (!featureOn(platformCache, 'signups')) { view.innerHTML = authWrap(backRow('/app.html') + `<h1>${t('signupTitle')}</h1><div class="banner" role="status">${t('featOff')}</div>`); return; }
   view.innerHTML = authWrap(backRow('/app.html') + `<h1>${t('signupTitle')}</h1><p class="sub">${t('signupSub')}</p>
   <button class="btn" id="google" type="button">${googleSvg()}<span>${t('google')}</span></button>
   <div class="or">${t('or')}</div>
@@ -544,6 +546,7 @@ function processImage(file){
 }
 async function vNew(){
   if (me.account_type !== 'individual') return vHome();
+  if (!featureOn(platformCache, 'uploads')) { view.innerHTML = topBar(t('newWork'), { fallback: '/app.html' }) + `<div class="banner" role="status">${t('featOff')}</div>`; return; }
   const [{ data: cats }, { data: mySk }] = await Promise.all([sb.from('categories').select('id,name_ar,name_en').is('parent_id', null).eq('is_active', true).order('position'), sb.from('user_skills').select('skill_id,skills(name_ar,name_en)').eq('user_id', me.id).is('archived_at', null).order('position').then(r => r, () => ({ data: [] }))]);
   view.innerHTML = navBar('new') + topBar(t('newWork'), { fallback: '/app.html' }) + `<div></div><form id="f" novalidate style="margin-top:16px">
     <fieldset class="seg3"><legend class="f">${t('workKind')}</legend>${['image', 'video', 'audio', 'document', 'text', 'link'].map((k, i) => `<label><input type="radio" name="wk" value="${k}" ${i === 0 ? 'checked' : ''}> ${t('wk_' + k)}</label>`).join('')}</fieldset>
@@ -990,7 +993,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEv
 // ---------- Moderation panel (server-enforced: has_admin_permission + admin_moderate RPC) ----------
 async function isModerator(){ const { data } = await sb.rpc('has_admin_permission', { perm: 'moderation.manage' }); return !!data; }
 // Admin portal shell: tabs shown only for permissions the server confirms.
-const ADMIN_TABS = [['dash', null], ['reports', 'moderation.manage'], ['verify', 'verification.skills'], ['suggest', 'taxonomy.manage'], ['cats', 'taxonomy.manage'], ['companies', 'verification.companies'], ['users', 'accounts.manage'], ['audit', 'audit.read']];
+const ADMIN_TABS = [['dash', null], ['reports', 'moderation.manage'], ['works', 'moderation.manage'], ['opps', 'moderation.manage'], ['verify', 'verification.skills'], ['suggest', 'taxonomy.manage'], ['cats', 'taxonomy.manage'], ['companies', 'verification.companies'], ['users', 'accounts.manage'], ['audit', 'audit.read'], ['settings', 'settings.manage']];
 let adminPerms = null;
 async function loadAdminPerms(){
   if (adminPerms) return adminPerms;
@@ -1008,7 +1011,7 @@ async function vAdmin(){
   const tabs = ADMIN_TABS.filter(([, pm]) => !pm || pp[pm]);
   let tab = new URLSearchParams(location.search).get('tab') || 'dash'; if (!tabs.some(x => x[0] === tab)) tab = 'dash';
   $('#admtabs').innerHTML = `<nav class="ptabs admtabs" aria-label="${t('modPanel')}">${tabs.map(([k]) => `<a class="ptab ${k === tab ? 'on' : ''}" ${k === tab ? 'aria-current="page"' : ''} href="/app.html?admin=1&tab=${k}">${t('adm_' + k)}</a>`).join('')}</nav>`;
-  const fn = { cats: adminCategories, dash: adminDash, reports: adminReports, verify: adminVerify, suggest: adminSuggest, companies: window.adminCompanies, users: window.adminUsers, audit: window.adminAudit }[tab];
+  const fn = { works: adminWorks, opps: adminOpps, settings: adminSettings, cats: adminCategories, dash: adminDash, reports: adminReports, verify: adminVerify, suggest: adminSuggest, companies: window.adminCompanies, users: window.adminUsers, audit: window.adminAudit }[tab];
   if (typeof fn !== 'function') return void ($('#adm').innerHTML = `<p class="muted">${t('soon')}</p>`);
   return fn($('#adm'), pp);
 }
@@ -1021,6 +1024,7 @@ async function adminDash(el, pp){
       ${tile('works', st.works)}${tile('works_7d', st.works_7d)}${tile('messages_7d', st.messages_7d)}${tile('opportunities', st.opportunities)}${tile('applications_7d', st.applications_7d)}</div>
     <h2>${t('queues')}</h2><div class="stiles">${tile('open_reports', st.open_reports, pp['moderation.manage'] ? '/app.html?admin=1&tab=reports' : '')}${tile('pending_skill_verifications', st.pending_skill_verifications, pp['verification.skills'] ? '/app.html?admin=1&tab=verify' : '')}${tile('pending_company_verifications', st.pending_company_verifications, pp['verification.companies'] ? '/app.html?admin=1&tab=companies' : '')}${tile('suspended', st.suspended)}</div>
     ${se ? `<h2>${t('securityEvents')}</h2><div class="stiles">${tile('failed_logins_24h', se.failed_logins_24h)}${tile('reports_24h', se.reports_24h)}${tile('suspensions_7d', se.suspensions_7d)}${tile('role_changes_7d', se.role_changes_7d)}${tile('admins_total', se.admins_total)}${tile('admin_mfa', se.admin_mfa_required ? t('on') : t('off'))}</div><p class="hint">${t('securityNote')}</p>` : ''}`;
+  adminTrends(el);
 }
 async function adminCategories(el){
   const { data, error } = await sb.from('categories').select('id,slug,name_ar,name_en,is_active,position').order('position').order('name_en');
@@ -1248,6 +1252,7 @@ async function vOpp(id){
       if (error) return toast(error.code === '23505' ? t('alreadyApplied') : errMsg(error), true); toast(t('appSent')); vOpp(o.id); }); };
 }
 async function vOppForm(id){
+  if (!id && !featureOn(platformCache, 'opportunities')) { view.innerHTML = topBar(t('newOpp'), { fallback: '/app.html?me=1' }) + `<div class="banner" role="status">${t('featOff')}</div>`; return; }
   renderTabbar('me');
   if (me.account_type !== 'company') return void (view.innerHTML = backRow('/app.html') + `<p class="banner">${t('forbidden')}</p>`);
   let o = null;
@@ -1783,6 +1788,8 @@ async function route(){
   const qs = new URLSearchParams(location.search);
   const u = qs.get('u');
   if (session && !me) { try { await loadMe(); } catch {} }
+  const ps = await platformSettings(); showAnnouncement(ps);
+  if (ps.maintenance && ps.maintenance.on && !qs.get('staff') && !(session && isAnyAdmin(await loadAdminPerms()))) { renderTabbar(''); view.innerHTML = backRow('/') + `<div class="empty" role="status"><h1>${t('maintT')}</h1><p class="muted">${t('maintP')}</p><a class="btn" href="/support.html">${t('helpLegal')}</a>${session ? '' : ` <a class="btn" href="/app.html?staff=1">${t('login')}</a>`}</div>`; return; }
   if (u) return vPublic(u);
   stopLive && stopLive();
   if (qs.get('w')) return vWork(qs.get('w'));
@@ -1892,4 +1899,114 @@ async function skillJourney(el, ownerId, self){
   const urls = await signedUrls(groups.flatMap(g => g.works.map(w => w.thumb_path || w.image_path)).filter(Boolean));
   const fmt = d => new Date(d).toLocaleDateString(L === 'ar' ? 'ar' : 'en', { month: 'short', year: 'numeric' });
   el.innerHTML = `<h2>${t('journey')}</h2><p class="muted" style="margin:-4px 0 12px">${t('journeyHint')}</p>` + groups.map(g => `<section class="jr"><div class="jr-h"><b dir="auto">${esc(g.name)}</b><span class="muted">${g.works.length} ${t('journeyWorks')} · ${t('journeyFrom')} ${fmt(g.works[0].created_at)} ${t('journeyTo')} ${fmt(g.works[g.works.length - 1].created_at)}</span></div><ol class="jr-line">${g.works.map(w => { const u = urls[w.thumb_path] || urls[w.image_path]; return `<li><a href="/app.html?w=${encodeURIComponent(w.id)}" aria-label="${esc(w.title)}">${u ? `<img src="${esc(u)}" alt="" loading="lazy" decoding="async">` : `<span class="jr-tx" dir="auto">${esc(w.title)}</span>`}</a><small>${fmt(w.created_at)}</small></li>`; }).join('')}</ol></section>`).join('');
+}
+
+// ---------- Admin: 30-day trends (inline SVG bars; no chart library) ----------
+async function adminTrends(el){
+  const { data, error } = await sb.rpc('admin_timeseries', { days: 30 });
+  if (error || !data || !data.length) return;
+  const box = document.createElement('section'); box.className = 'trends';
+  const series = ['signups', 'works', 'reports', 'applications'];
+  const col = { signups: '#001D3E', works: '#6B0F2B', reports: '#E8641B', applications: '#B07D00' };
+  box.innerHTML = `<h2>${t('trend30')}</h2><div class="trgrid">` + series.map(k => {
+    const vals = data.map(r => Number(r[k]) || 0), max = Math.max(1, ...vals), total = vals.reduce((a, b) => a + b, 0), W = 300, H = 90, bw = W / vals.length;
+    const bars = vals.map((v, i) => `<rect x="${(i * bw + 1).toFixed(1)}" y="${(H - (v / max) * (H - 4)).toFixed(1)}" width="${Math.max(1, bw - 2).toFixed(1)}" height="${((v / max) * (H - 4)).toFixed(1)}" rx="2" fill="${col[k]}"><title>${esc(String(data[i].day))}: ${v}</title></rect>`).join('');
+    return `<figure class="trc"><figcaption><span>${t('tr_' + k)}</span><b>${total}</b></figcaption><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(t('tr_' + k))}: ${total}">${bars}</svg><div class="trax"><span>${esc(String(data[0].day).slice(5))}</span><span>${esc(String(data[data.length - 1].day).slice(5))}</span></div></figure>`;
+  }).join('') + '</div>';
+  const firstH2 = el.querySelector('h2'); if (firstH2 && firstH2.nextElementSibling) firstH2.nextElementSibling.after(box); else el.appendChild(box);
+}
+
+// ---------- Admin: list helpers ----------
+function admListShell(el, states, ph){
+  el.innerHTML = `<form class="searchbox" id="alf" role="search"><label class="sr" for="alq">${t('admSearch')}</label><input id="alq" type="search" dir="auto" maxlength="60" placeholder="${ph}" autocomplete="off"></form>
+    <div class="chips" role="group" id="als" style="margin:10px 0">${states.map((k, i) => `<button type="button" class="chip ${i === 0 ? 'v' : ''}" data-st="${k}" aria-pressed="${i === 0}">${t('st_' + k)}</button>`).join('')}</div><div id="alr" aria-live="polite"><div class="spinner" role="status"></div></div>`;
+}
+function admListWire(el, run){
+  let st = el.querySelector('[data-st]').dataset.st, timer = null;
+  const go = () => run($('#alq').value.trim(), st);
+  $('#alf').onsubmit = e => { e.preventDefault(); go(); };
+  $('#alq').oninput = () => { clearTimeout(timer); timer = setTimeout(go, 300); };
+  el.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { st = b.dataset.st; el.querySelectorAll('[data-st]').forEach(x => { x.classList.toggle('v', x === b); x.setAttribute('aria-pressed', x === b); }); go(); });
+  go();
+}
+const admDate = d => new Date(d).toLocaleDateString(L === 'ar' ? 'ar' : 'en', { day: 'numeric', month: 'short', year: 'numeric' });
+const admNeedsPatch = e => e && (e.code === 'PGRST202' || e.code === '42883' || /function|schema cache/i.test(e.message || ''));
+
+// ---------- Admin: works ----------
+async function adminWorks(el){
+  admListShell(el, ['all', 'reported', 'active', 'removed'], t('admSearch'));
+  admListWire(el, async (q, state) => {
+    const box = $('#alr'); box.innerHTML = '<div class="spinner" role="status"></div>';
+    const { data, error } = await sb.rpc('admin_list_works', { q, state, max_rows: 100 });
+    if (error) return void (box.innerHTML = `<div class="banner bad" role="alert">${esc(admNeedsPatch(error) ? t('setNeedsPatch') : errMsg(error))}</div>`);
+    if (!data.length) return void (box.innerHTML = `<p class="muted">${t('admNone')}</p>`);
+    const urls = await signedUrls(data.map(w => w.thumb_path || w.image_path).filter(Boolean));
+    box.innerHTML = `<ul class="alist">${data.map(w => { const u = urls[w.thumb_path] || urls[w.image_path]; const off = w.moderation === 'removed';
+      return `<li class="arow ${off ? 'off' : ''}"><a class="athumb" href="/app.html?w=${encodeURIComponent(w.id)}" aria-label="${esc(w.title)}">${u ? `<img src="${esc(u)}" alt="" loading="lazy">` : `<span>${esc(t('wk_' + (w.kind || 'text')))}</span>`}</a>
+        <div class="ainfo"><b dir="auto">${esc(w.title)}</b><small><a href="/app.html?u=${encodeURIComponent(w.owner_username)}" dir="ltr">@${esc(w.owner_username)}</a> · ${admDate(w.created_at)} · ${esc(w.visibility)} · ${esc(w.status)}</small>${Number(w.open_reports) ? `<span class="chip warn">${w.open_reports} ${t('admOpenReports')}</span>` : ''}${off ? `<span class="chip">${t('st_removed')}</span>` : ''}</div>
+        <button class="btn ${off ? '' : 'danger'}" type="button" data-wm="${esc(w.id)}" data-act="${off ? 'restore_work' : 'remove_work'}">${t(off ? 'admRestore' : 'admRemove')}</button></li>`; }).join('')}</ul>`;
+    box.querySelectorAll('[data-wm]').forEach(b => b.onclick = () => askReason(b, async reason => {
+      const { error: e2 } = await sb.rpc('admin_moderate', { action: b.dataset.act, target_work: b.dataset.wm, reason }); if (e2) return toast(errMsg(e2), true); toast(t('saved')); $('#alf').requestSubmit(); }));
+  });
+}
+
+// ---------- Admin: opportunities ----------
+async function adminOpps(el){
+  admListShell(el, ['all', 'published', 'draft', 'closed', 'removed'], t('admSearch'));
+  admListWire(el, async (q, state) => {
+    const box = $('#alr'); box.innerHTML = '<div class="spinner" role="status"></div>';
+    const { data, error } = await sb.rpc('admin_list_opportunities', { q, state, max_rows: 100 });
+    if (error) return void (box.innerHTML = `<div class="banner bad" role="alert">${esc(admNeedsPatch(error) ? t('setNeedsPatch') : errMsg(error))}</div>`);
+    if (!data.length) return void (box.innerHTML = `<p class="muted">${t('admNone')}</p>`);
+    box.innerHTML = `<ul class="alist">${data.map(o => { const off = o.moderation === 'removed';
+      return `<li class="arow ${off ? 'off' : ''}"><div class="ainfo"><b dir="auto"><a href="/app.html?opp=${encodeURIComponent(o.id)}">${esc(o.title)}</a></b><small><a href="/app.html?u=${encodeURIComponent(o.company_username)}" dir="auto">${esc(o.company_name || o.company_username)}</a> · ${admDate(o.created_at)} · ${esc(o.status)}${o.deadline ? ` · ⏱ ${esc(o.deadline)}` : ''}</small>
+        <span class="chip">${o.applications} ${t('admApps')}</span>${Number(o.pending) ? `<span class="chip warn">${o.pending} ${t('admPending')}</span>` : ''}${off ? `<span class="chip">${t('st_removed')}</span>` : ''}</div>
+        <button class="btn ${off ? '' : 'danger'}" type="button" data-om="${esc(o.id)}" data-off="${off ? 1 : 0}">${t(off ? 'admRestore' : 'admRemove')}</button></li>`; }).join('')}</ul>`;
+    box.querySelectorAll('[data-om]').forEach(b => b.onclick = () => askReason(b, async reason => {
+      const r = b.dataset.off === '1' ? await sb.rpc('admin_restore_opportunity', { opp: b.dataset.om, reason }) : await sb.rpc('admin_remove_opportunity', { opp: b.dataset.om, reason });
+      if (r.error) return toast(errMsg(r.error), true); toast(t('saved')); $('#alf').requestSubmit(); }));
+  });
+}
+
+// ---------- Admin: platform settings ----------
+async function adminSettings(el){
+  const { data, error } = await sb.from('platform_settings').select('key,value');
+  if (error) return void (el.innerHTML = `<div class="banner" role="status">${esc(t('setNeedsPatch'))}</div>`);
+  const v = Object.fromEntries((data || []).map(r => [r.key, r.value || {}])); const an = v.announcement || {}, mt = v.maintenance || {}, ft = v.features || {};
+  const FEATS = ['signups', 'messaging', 'opportunities', 'uploads'];
+  el.innerHTML = `<form class="card setf" id="sa" novalidate><h2>${t('setAnn')}</h2><label class="check"><input type="checkbox" id="san" ${an.on ? 'checked' : ''}><span>${t('setAnnOn')}</span></label>
+      <label class="f">${t('setAnnAr')}<textarea id="saar" rows="2" maxlength="280" dir="rtl">${esc(an.ar || '')}</textarea></label><label class="f">${t('setAnnEn')}<textarea id="saen" rows="2" maxlength="280" dir="ltr">${esc(an.en || '')}</textarea></label><button class="btn p">${t('setSave')}</button></form>
+    <form class="card setf" id="sm" novalidate><h2>${t('setMaint')}</h2><label class="check"><input type="checkbox" id="smo" ${mt.on ? 'checked' : ''}><span>${t('setMaintOn')}</span></label><button class="btn p">${t('setSave')}</button></form>
+    <form class="card setf" id="sf2" novalidate><h2>${t('setFeat')}</h2>${FEATS.map(k => `<label class="check"><input type="checkbox" data-ft="${k}" ${ft[k] !== false ? 'checked' : ''}><span>${t('ft_' + k)}</span></label>`).join('')}<button class="btn p">${t('setSave')}</button></form>`;
+  const save = (form, key, val) => { form.onsubmit = e => { e.preventDefault(); busy(form.querySelector('.btn.p'), async () => { const { error: e2 } = await sb.rpc('admin_set_setting', { setting: key, val: val() }); if (e2) return toast(errMsg(e2), true); platformCache = null; toast(t('saved')); }); }; };
+  save($('#sa'), 'announcement', () => ({ on: $('#san').checked, ar: $('#saar').value.trim(), en: $('#saen').value.trim() }));
+  save($('#sm'), 'maintenance', () => ({ on: $('#smo').checked }));
+  save($('#sf2'), 'features', () => Object.fromEntries(FEATS.map(k => [k, el.querySelector(`[data-ft="${k}"]`).checked])));
+}
+
+// ---------- Platform settings for everyone: announcement banner, maintenance, feature switches ----------
+let platformCache = null;
+async function platformSettings(){
+  if (platformCache) return platformCache;
+  try { const { data, error } = await sb.from('platform_settings').select('key,value'); platformCache = error ? {} : Object.fromEntries((data || []).map(r => [r.key, r.value || {}])); } catch { platformCache = {}; }
+  return platformCache;
+}
+function showAnnouncement(ps){
+  const an = ps.announcement; let b = document.getElementById('annb');
+  const txt = an && an.on ? (L === 'ar' ? an.ar : an.en) || an.ar || an.en : '';
+  if (!txt) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('div'); b.id = 'annb'; b.className = 'annb'; b.setAttribute('role', 'status'); document.body.prepend(b); }
+  b.textContent = txt;
+}
+const featureOn = (ps, k) => !(ps && ps.features && ps.features[k] === false);
+
+// Inline "reason" step for admin actions (no browser dialogs): appears under the row, Enter confirms, Escape cancels.
+function askReason(btn, act){
+  const row = btn.closest('li') || btn.parentElement; const old = row.querySelector('.rsn'); if (old) { old.remove(); return; }
+  const f = document.createElement('form'); f.className = 'rsn'; f.noValidate = true;
+  f.innerHTML = `<label class="f">${t('admReason')}<input maxlength="300" dir="auto" required></label><div class="row"><button class="btn p" type="submit">${esc(btn.textContent)}</button><button class="btn" type="button">${t('cancel')}</button></div>`;
+  row.appendChild(f); const inp = f.querySelector('input'); inp.focus();
+  f.querySelector('button[type=button]').onclick = () => { f.remove(); btn.focus(); };
+  inp.onkeydown = e => { if (e.key === 'Escape') { f.remove(); btn.focus(); } };
+  f.onsubmit = e => { e.preventDefault(); const r = inp.value.trim(); if (!r) { fieldError(inp, t('admReasonReq')); return; } busy(f.querySelector('.btn.p'), () => act(r)); };
 }

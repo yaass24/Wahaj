@@ -599,6 +599,43 @@ select pg_temp.as_user(null);
 select pg_temp.check((select count(*) from search_people('', 30, 'aaaaaaaa-0000-0000-0000-000000000001')) >= 0, 'anon can browse by talent type');
 reset role;
 
+-- ===== Admin completion (0025) =====
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select pg_temp.expect_fail($$select * from admin_list_works()$$, 'non-admin cannot list all works');
+select pg_temp.expect_fail($$select * from admin_list_opportunities()$$, 'non-admin cannot list all opportunities');
+select pg_temp.expect_fail($$select * from admin_timeseries(30)$$, 'non-admin cannot read time series');
+select pg_temp.expect_fail($$select admin_set_setting('maintenance', '{"on": true}')$$, 'non-admin cannot change platform settings');
+select pg_temp.expect_fail($$update platform_settings set value = '{"on": true}' where key = 'maintenance'$$, 'no direct writes to platform settings');
+select pg_temp.check((select value->>'on' from platform_settings where key = 'maintenance') = 'false', 'everyone can read platform settings');
+select pg_temp.as_user('66666666-6666-6666-6666-666666666666');
+select pg_temp.check((select count(*) from admin_list_works('', 'all', 200)) >= 1, 'moderator lists all works');
+select pg_temp.check((select count(*) from admin_list_works('', 'removed', 200)) >= 0, 'moderator filters removed works');
+select pg_temp.expect_fail($$select * from admin_list_works('', 'hack', 10)$$, 'unknown work filter is rejected');
+select pg_temp.check((select count(*) from admin_list_opportunities('', 'all', 200)) >= 0, 'moderator lists opportunities');
+select pg_temp.check((select count(*) from admin_timeseries(30)) = 30, 'time series returns one row per day');
+select pg_temp.expect_fail($$select admin_set_setting('maintenance', '{"on": true}')$$, 'moderator cannot change platform settings (super admin only)');
+reset role;
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select admin_set_setting('announcement', '{"on": true, "ar": "صيانة الليلة", "en": "Maintenance tonight"}');
+select pg_temp.check((select value->>'en' from platform_settings where key = 'announcement') = 'Maintenance tonight', 'super admin sets the announcement');
+select pg_temp.expect_fail($$select admin_set_setting('features', '{"payments": true}')$$, 'unknown feature switch is rejected');
+select pg_temp.expect_fail($$select admin_set_setting('maintenance', '{"on": "yes"}')$$, 'maintenance switch must be a boolean');
+select pg_temp.expect_fail($$select admin_set_setting('announcement', jsonb_build_object('on', true, 'ar', repeat('x', 300), 'en', ''))$$, 'announcement length is limited');
+select admin_set_setting('announcement', '{"on": false, "ar": "", "en": ""}');
+select admin_set_setting('features', '{"uploads": false}');
+reset role;
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+select pg_temp.expect_fail($$insert into works (owner_id, title) values (auth.uid(), 'While paused')$$, 'paused uploads are blocked in the database');
+reset role;
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select admin_set_setting('features', '{"uploads": true, "signups": true, "messaging": true, "opportunities": true}');
+reset role;
+select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
+insert into works (owner_id, title) values (auth.uid(), 'After resume');
+select pg_temp.check(exists (select 1 from works where title = 'After resume'), 'uploads work again after resuming');
+reset role;
+select pg_temp.check((select count(*) from moderation_log where action = 'set_setting') >= 2, 'settings changes are audited');
+
 -- ===== Terms, blocked list, account deletion (0008) =====
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select pg_temp.check((select terms_accepted_at is not null from get_my_account()), 'terms acceptance recorded at signup');
