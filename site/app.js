@@ -1758,7 +1758,7 @@ window.addEventListener('offline', netBanner); window.addEventListener('online',
 // ---------- Router ----------
 let recovering = false;
 async function route(){
-  applyLang(); view.className = ''; void view.offsetWidth; view.classList.add('enter');
+  applyLang(); view.className = ''; enterPending = true;
   if (!configured) return vSetup();
   if (cfg.maintenance) { renderTabbar(''); view.innerHTML = backRow('/') + `<div class="empty" role="status"><h1>${t('maintT')}</h1><p class="muted">${t('maintP')}</p><a class="btn" href="/support.html">${t('helpLegal')}</a></div>`; return; }
   const qs = new URLSearchParams(location.search);
@@ -1845,4 +1845,14 @@ $('#outBtn').onclick = async () => { await sb.auth.signOut().catch(() => {}); lo
   const start = () => { scan(document); new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches && n.matches(SEL)) mark(n, 0); scan(n); } }))).observe(document.body, { childList: true, subtree: true }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   
+})();
+
+// Screen transition: play the enter animation when the new screen's content actually arrives (views render after data loads).
+var enterPending = true;
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new MutationObserver(() => {
+    if (!enterPending || !view.firstElementChild || view.querySelector(':scope > .spinner')) return;
+    enterPending = false; view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
+  }).observe(view, { childList: true });
 })();
