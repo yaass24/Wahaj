@@ -476,7 +476,7 @@ async function vHome(){
     if (error) { console.warn('[wahaj] feed error', error.code); $('#feed').innerHTML = `<div class="banner bad" role="alert">${esc(errMsg(error))}${error.code ? ` <small dir="ltr">(${esc(String(error.code).slice(0, 12))})</small>` : ''}</div><button class="btn" type="button" id="feedRetry" style="margin-top:10px">${t('retry')}</button>`; $('#feedRetry').onclick = () => vHome(); return; }
     if (mode === 'all' && page === 0 && !forYouAll && forYouCats && forYouCats.length && !data.length) { forYouAll = true; return load(); } // nothing in my interests yet → show everything
     const fresh = data.filter(w => !all.some(x => x.id === w.id)); all.push(...fresh);
-    if (!all.length) { $('#feed').innerHTML = `<p class="muted">${t(mode === 'following' ? 'followingEmpty' : 'feedEmpty')}</p>`; return; }
+    if (!all.length) { $('#feed').innerHTML = `<div class="empty" role="status"><p class="muted">${t(mode === 'following' ? 'followingEmpty' : 'feedEmpty')}</p><div class="empty-acts">${me && me.account_type === 'company' ? '' : `<a class="btn p" href="/app.html?new=1">＋ ${t('newWork')}</a>`}<a class="btn" href="/app.html?explore=1">${t('findPeople')}</a></div></div>`; return; }
     const [urls, bm] = await Promise.all([signedUrls(fresh.map(w => w.thumb_path || w.image_path)), fresh.length ? sb.from('bookmarks').select('work_id').in('work_id', fresh.map(w => w.id)).then(r => r.data || [], () => []) : Promise.resolve([])]);
     bm.forEach(x => saved.add(x.work_id));
     // append only the new page (no re-render, no image re-downloads, scroll position kept)
