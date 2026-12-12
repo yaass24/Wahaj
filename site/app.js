@@ -2,7 +2,7 @@ const I18N = {
   ar: {lang:'English', logout:'خروج', loading:'جارٍ التحميل…',
     welcome:'أهلًا بك!', welcomeSub:'سجّل دخولك أو أنشئ حسابًا', emailOrUser:'البريد الإلكتروني أو اسم المستخدم', e_userlogin_off:'الدخول باسم المستخدم غير متاح حاليًا. استخدم بريدك الإلكتروني.', e_ident:'أدخل بريدًا صحيحًا أو اسم مستخدم.', email:'البريد الإلكتروني', password:'كلمة المرور', login:'تسجيل الدخول',
     google:'المتابعة مع Google', or:'أو', noAccount:'ليس لديك حساب؟', createAccount:'إنشاء حساب', haveAccount:'لديك حساب؟', forgot:'نسيت كلمة المرور؟',
-    signupTitle:'انضم إلى وهج', signupSub:'اعرض مهاراتك وأعمالك الأصلية', displayName:'الاسم', username:'اسم المستخدم', usernameHint:'أحرف إنجليزية صغيرة وأرقام و _ (3–30)',
+    signupTitle:'انضم إلى وهج', authArtH:'لكل موهبة <em>وهج</em>', authArt1:'اعرض أعمالك الأصلية: صور، فيديو، صوت وملفات', authArt2:'اربط مهاراتك بأدلة وتوصيات حقيقية', authArt3:'خلّ الناس والشركات يكتشفونك', authArtFoot:'مجاني · للأعمار 18 سنة فأكثر', signupSub:'اعرض مهاراتك وأعمالك الأصلية', displayName:'الاسم', username:'اسم المستخدم', usernameHint:'أحرف إنجليزية صغيرة وأرقام و _ (3–30)',
     pwHint:'8 أحرف على الأقل', accountType:'نوع الحساب', individual:'فرد', company:'شركة', age:'أؤكد أن عمري 18 سنة أو أكثر', ageReq:'يجب تأكيد العمر للمتابعة',
     checkEmail:'أرسلنا رابط تأكيد إلى بريدك. افتحه ثم سجّل الدخول.', resetSent:'إن كان البريد مسجّلًا، ستصلك رسالة لإعادة تعيين كلمة المرور.', resetTitle:'إعادة تعيين كلمة المرور', send:'إرسال', back:'رجوع',
     newPw:'كلمة المرور الجديدة', savePw:'حفظ كلمة المرور', pwSaved:'تم تحديث كلمة المرور',
@@ -28,7 +28,7 @@ const I18N = {
   en: {lang:'العربية', logout:'Log out', loading:'Loading…',
     welcome:'Welcome!', welcomeSub:'Log in or create an account', emailOrUser:'Email or username', e_userlogin_off:'Username login is not available yet. Please use your email.', e_ident:'Enter a valid email or username.', email:'Email', password:'Password', login:'Log in',
     google:'Continue with Google', or:'or', noAccount:'No account?', createAccount:'Create account', haveAccount:'Have an account?', forgot:'Forgot password?',
-    signupTitle:'Join WAHAJ', signupSub:'Show your skills and original work', displayName:'Name', username:'Username', usernameHint:'Lowercase letters, numbers and _ (3–30)',
+    signupTitle:'Join WAHAJ', authArtH:'Every talent has a <em>spark</em>', authArt1:'Show your original work: images, video, audio and files', authArt2:'Back your skills with real evidence and recommendations', authArt3:'Get discovered by people and companies', authArtFoot:'Free · Ages 18+', signupSub:'Show your skills and original work', displayName:'Name', username:'Username', usernameHint:'Lowercase letters, numbers and _ (3–30)',
     pwHint:'At least 8 characters', accountType:'Account type', individual:'Individual', company:'Company', age:'I confirm I am 18 or older', ageReq:'Age confirmation is required',
     checkEmail:'We sent a confirmation link to your email. Open it, then log in.', resetSent:'If that email is registered, you will receive a reset link.', resetTitle:'Reset password', send:'Send', back:'Back',
     newPw:'New password', savePw:'Save password', pwSaved:'Password updated',
@@ -178,10 +178,18 @@ async function setupGoogle(){
 }
 
 // ---------- Views ----------
+// Website (≥1024px): sign-in pages get a two-panel layout (art panel + form); phones show the form only.
+function authWrap(html){
+  const sp = '<path d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z"/>';
+  view.classList.add('v-auth');
+  return `<aside class="auth-art" aria-hidden="true"><svg class="aa-shapes" viewBox="0 0 400 260"><circle cx="300" cy="150" r="70" fill="#6B0F2B"/><path d="M200 230 Q290 140 390 210" fill="none" stroke="#F4E7EC" stroke-width="22" stroke-linecap="round"/><path d="M40 70 Q90 40 150 66" fill="none" stroke="#E8641B" stroke-width="13" stroke-linecap="round"/><g fill="#FFBD24" transform="translate(255 40) scale(.75)">${sp}</g><rect x="50" y="120" width="80" height="80" rx="16" fill="none" stroke="#FFF1CC" stroke-width="5" transform="rotate(-10 90 160)"/></svg>
+  <h2 class="pc on-dark">${t('authArtH')}</h2><ul><li>${esc(t('authArt1'))}</li><li>${esc(t('authArt2'))}</li><li>${esc(t('authArt3'))}</li></ul><small>${esc(t('authArtFoot'))}</small></aside><div class="auth-form">${html}</div>`;
+}
+
 function vSetup(){ view.innerHTML = backRow('/') + `<div class="banner bad" role="alert">${esc(t('setup'))}</div>`; }
 
 function vLogin(note){
-  view.innerHTML = backRow('/') + `<h1>${t('welcome')}</h1><p class="sub">${t('welcomeSub')}</p>${note ? `<div class="banner" role="status">${esc(note)}</div>` : ''}
+  view.innerHTML = authWrap(backRow('/') + `<h1>${t('welcome')}</h1><p class="sub">${t('welcomeSub')}</p>${note ? `<div class="banner" role="status">${esc(note)}</div>` : ''}
   <form id="f" novalidate>
     <label class="f">${t('emailOrUser')}<input id="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr" required></label>
     <label class="f">${t('password')}<input id="pw" type="password" autocomplete="current-password" dir="ltr" required></label>
@@ -190,7 +198,7 @@ function vLogin(note){
   <div class="center"><button class="link" id="forgot" type="button">${t('forgot')}</button></div>
   <div class="or">${t('or')}</div>
   <button class="btn" id="google" type="button">${googleSvg()}<span>${t('google')}</span></button>
-  <p class="center">${t('noAccount')} <button class="link" id="toSignup" type="button">${t('createAccount')}</button></p>`;
+  <p class="center">${t('noAccount')} <button class="link" id="toSignup" type="button">${t('createAccount')}</button></p>`);
   $('#toSignup').onclick = () => vSignup();
   $('#forgot').onclick = () => vReset();
   setupGoogle();
@@ -219,7 +227,7 @@ function vLogin(note){
 }
 
 function vSignup(){
-  view.innerHTML = backRow('/app.html') + `<h1>${t('signupTitle')}</h1><p class="sub">${t('signupSub')}</p>
+  view.innerHTML = authWrap(backRow('/app.html') + `<h1>${t('signupTitle')}</h1><p class="sub">${t('signupSub')}</p>
   <button class="btn" id="google" type="button">${googleSvg()}<span>${t('google')}</span></button>
   <div class="or">${t('or')}</div>
   <form id="f" novalidate>
@@ -233,7 +241,7 @@ function vSignup(){
     <label class="check"><input type="checkbox" id="terms"><span>${t('terms')}</span></label>
     <button class="btn p" id="go">${t('createAccount')}</button>
   </form>
-  <p class="center">${t('haveAccount')} <button class="link" id="toLogin" type="button">${t('login')}</button></p>`;
+  <p class="center">${t('haveAccount')} <button class="link" id="toLogin" type="button">${t('login')}</button></p>`);
   $('#toLogin').onclick = () => vLogin();
   setupGoogle();
   $('#un').oninput = e => { e.target.value = e.target.value.toLowerCase(); };
@@ -258,7 +266,7 @@ function vSignup(){
 }
 
 function vReset(){
-  view.innerHTML = backRow('/app.html') + `<h1>${t('resetTitle')}</h1><p class="sub"></p><form id="f" novalidate><label class="f">${t('email')}<input id="email" type="email" dir="ltr" autocomplete="email" required></label><button class="btn p" id="go">${t('send')}</button></form><div class="center"><button class="link" id="back" type="button">${t('back')}</button></div>`;
+  view.innerHTML = authWrap(backRow('/app.html') + `<h1>${t('resetTitle')}</h1><p class="sub"></p><form id="f" novalidate><label class="f">${t('email')}<input id="email" type="email" dir="ltr" autocomplete="email" required></label><button class="btn p" id="go">${t('send')}</button></form><div class="center"><button class="link" id="back" type="button">${t('back')}</button></div>`);
   $('#back').onclick = () => vLogin();
   $('#f').onsubmit = e => { e.preventDefault(); const em = $('#email'); if (!fieldError(em, /\S+@\S+\.\S+/.test(em.value) ? '' : t('e_email'))) return;
     const captcha = captchaToken(); if (captcha === null) return;
@@ -781,7 +789,7 @@ function navBar(active){ renderTabbar(active || ''); return ''; }
 function backRow(fallback){ return `<div class="topbar"><button class="iconb backb" type="button" data-back="${esc(fallback)}" aria-label="${t('back')}">${svgI('back')}<span aria-hidden="true">${t('back')}</span></button></div>`; }
 function topBar(title, { back = true, fallback = '/app.html', action = '' } = {}){
   return `<div class="topbar">${back ? `<button class="iconb backb" type="button" data-back="${esc(fallback)}" aria-label="${t('back')}">${svgI('back')}</button>` : '<span class="iconb-ph"></span>'}
-    <h1 class="tb-title" dir="auto">${esc(title)}</h1>${action || '<span class="iconb-ph"></span>'}</div>`;
+    <h1 class="tb-title" dir="auto"><span class="tt">${esc(title)}</span></h1>${action || '<span class="iconb-ph"></span>'}</div>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-back]'); if (!b) return;

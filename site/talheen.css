@@ -1,0 +1,8 @@
+/* Talheen (Ethar Elaagib, etharee.com): handwritten display font for headings. NOT LINKED YET.
+   Turn on only after the owner buys a web licence that allows self-hosting, and the WOFF2 files are in
+   /vendor/fonts/talheen/. Then link this file after art.css on every page.
+   Headings only: body text stays IBM Plex for legibility (HCI). The real pencil font replaces the synthetic SVG filter. */
+@font-face{font-family:'Talheen Pencil';src:url(/vendor/fonts/talheen/talheen-pencil.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Talheen Pen';src:url(/vendor/fonts/talheen/talheen-pen.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+.pc,.art-h1 #view h1:not(.tb-title),.art-h1 #view .tb-title .tt,.art-h1>main>h1{font-family:'Talheen Pencil','IBM Plex Sans Arabic','IBM Plex Sans',sans-serif;font-weight:400!important;letter-spacing:0;filter:none!important}
+.art-h1 #view .tb-title .tt,.art-h1 #view .auth-form h1{font-family:'Talheen Pen','IBM Plex Sans Arabic','IBM Plex Sans',sans-serif}
