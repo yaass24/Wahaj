@@ -182,7 +182,7 @@ async function setupGoogle(){
 function authWrap(html){
   const sp = '<path d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z"/>';
   view.classList.add('v-auth');
-  return `<aside class="auth-art" aria-hidden="true"><svg class="aa-shapes" viewBox="0 0 400 260"><circle cx="298" cy="140" r="86" fill="#6B0F2B"/><path d="M196 152 Q292 262 392 162" fill="none" stroke="#F4E7EC" stroke-width="22" stroke-linecap="round"/><path d="M40 70 Q90 40 150 66" fill="none" stroke="#E8641B" stroke-width="13" stroke-linecap="round"/><g fill="#FFBD24" transform="translate(255 40) scale(.75)">${sp}</g><rect x="50" y="120" width="80" height="80" rx="16" fill="none" stroke="#FFF1CC" stroke-width="5" transform="rotate(-10 90 160)"/></svg>
+  return `<aside class="auth-art" aria-hidden="true"><svg class="aa-shapes" viewBox="0 0 400 260"><circle cx="298" cy="140" r="86" fill="#6B0F2B"/><path d="M194 106 Q292 226 394 116" fill="none" stroke="#F4E7EC" stroke-width="22" stroke-linecap="round"/><path d="M40 70 Q90 40 150 66" fill="none" stroke="#E8641B" stroke-width="13" stroke-linecap="round"/><g fill="#FFBD24" transform="translate(255 40) scale(.75)">${sp}</g><rect x="50" y="120" width="80" height="80" rx="16" fill="none" stroke="#FFF1CC" stroke-width="5" transform="rotate(-10 90 160)"/></svg>
   <h2 class="pc on-dark">${t('authArtH')}</h2><ul><li>${esc(t('authArt1'))}</li><li>${esc(t('authArt2'))}</li><li>${esc(t('authArt3'))}</li></ul><small>${esc(t('authArtFoot'))}</small></aside><div class="auth-form">${html}</div>`;
 }
 
@@ -1832,4 +1832,17 @@ $('#outBtn').onclick = async () => { await sb.auth.signOut().catch(() => {}); lo
     const keep = q.get('u'); history.replaceState(null, '', '/app.html' + (keep ? '?u=' + encodeURIComponent(keep) : ''));
   }
   route();
+})();
+
+// Scroll reveal + hero parallax (owner 2026-12-13: "كل ما انزل يظهرون واحس بالتمريرة"); off for reduced motion.
+(function(){
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js-rv');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  const mark = (el, i) => { if (el.classList.contains('rv')) return; el.classList.add('rv'); el.style.setProperty('--d', Math.min(i, 6) * 90 + 'ms'); io.observe(el); };
+  const SEL = '#view .wwrap,#view .wcard,#view .stats>*,#view .profile-head,#view .empty';
+  const scan = root => { const groups = new Map(); root.querySelectorAll(SEL).forEach(el => { const k = el.parentElement; const n = groups.get(k) || 0; groups.set(k, n + 1); mark(el, n); }); };
+  const start = () => { scan(document); new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches && n.matches(SEL)) mark(n, 0); scan(n); } }))).observe(document.body, { childList: true, subtree: true }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  
 })();

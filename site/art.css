@@ -27,3 +27,6 @@
   @keyframes rv{from{opacity:0;transform:translateY(28px) scale(.98)}}
  }
 }
+
+html.js-rv .rv{animation:none!important;opacity:0;transform:translateY(40px) scale(.97);transition:opacity .7s ease,transform .8s cubic-bezier(.16,.84,.24,1);transition-delay:var(--d,0ms)}
+html.js-rv .rv.in{opacity:1;transform:none}

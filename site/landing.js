@@ -63,3 +63,17 @@ else{
   const{data:p}=await sb.from('profiles').select('username,display_name,avatar_key').eq('id',data.session.user.id).maybeSingle();
   if(p){viewer=p;render()}}).catch(()=>{});
 }
+
+// Scroll reveal + hero parallax (owner 2026-12-13: "كل ما انزل يظهرون واحس بالتمريرة"); off for reduced motion.
+(function(){
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js-rv');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  const mark = (el, i) => { if (el.classList.contains('rv')) return; el.classList.add('rv'); el.style.setProperty('--d', Math.min(i, 6) * 90 + 'ms'); io.observe(el); };
+  const SEL = '.about .ab-tx,.about .ab-art,.ay-l,.areyou details,.steps h2,.steps li,.shead,#feed .card,.art-join h2,.art-join p,.art-join .btn,.jn-art';
+  const scan = root => { const groups = new Map(); root.querySelectorAll(SEL).forEach(el => { const k = el.parentElement; const n = groups.get(k) || 0; groups.set(k, n + 1); mark(el, n); }); };
+  const start = () => { scan(document); new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches && n.matches(SEL)) mark(n, 0); scan(n); } }))).observe(document.body, { childList: true, subtree: true }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  const px = [...document.querySelectorAll('.col-s,.col-e,.hills,.jn-art')]; let tick = false;
+  addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => { const y = scrollY; px.forEach((el, i) => el.style.setProperty('--py', (el.classList.contains('jn-art') ? -Math.max(0, (el.getBoundingClientRect().top - innerHeight) * -0.08) : y * [0.22, 0.32, 0.12][i % 3]) + 'px')); tick = false; }); }, { passive: true });
+})();
