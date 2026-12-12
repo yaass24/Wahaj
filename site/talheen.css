@@ -1,8 +1,14 @@
-/* Talheen (Ethar Elaagib, etharee.com): handwritten display font for headings. NOT LINKED YET.
-   Turn on only after the owner buys a web licence that allows self-hosting, and the WOFF2 files are in
-   /vendor/fonts/talheen/. Then link this file after art.css on every page.
-   Headings only: body text stays IBM Plex for legibility (HCI). The real pencil font replaces the synthetic SVG filter. */
-@font-face{font-family:'Talheen Pencil';src:url(/vendor/fonts/talheen/talheen-pencil.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Talheen Pen';src:url(/vendor/fonts/talheen/talheen-pen.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
-.pc,.art-h1 #view h1:not(.tb-title),.art-h1 #view .tb-title .tt,.art-h1>main>h1{font-family:'Talheen Pencil','IBM Plex Sans Arabic','IBM Plex Sans',sans-serif;font-weight:400!important;letter-spacing:0;filter:none!important}
-.art-h1 #view .tb-title .tt,.art-h1 #view .auth-form h1{font-family:'Talheen Pen','IBM Plex Sans Arabic','IBM Plex Sans',sans-serif}
+/* Talheen (Ethar Elaagib, etharee.com): the site font (owner 2026-12-13: "اعتمد تلحين لكل الويب سايت"). NOT LINKED YET.
+   Turn on only after a web licence that allows self-hosting is bought and the font files are in /vendor/fonts/talheen/.
+   Then link this file after art.css on every page. Missing files fall back to IBM Plex, so nothing breaks.
+   Talheen Pen (دقيق) for all text; Talheen Pencil (خشن) for large titles in place of the synthetic SVG filter.
+   Kept in IBM Plex for legibility: form fields, LTR data (emails, usernames, links) and code. */
+@font-face{font-family:'Talheen Pen';src:url(/vendor/fonts/talheen/talheen-pen.woff2) format('woff2'),url(/vendor/fonts/talheen/talheen-pen.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Talheen Pencil';src:url(/vendor/fonts/talheen/talheen-pencil.woff2) format('woff2'),url(/vendor/fonts/talheen/talheen-pencil.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
+body,button{font-family:'Talheen Pen','IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif}
+input,select,textarea,[dir=ltr],code,pre{font-family:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif}
+/* one weight only: no faux bold */
+body *{font-synthesis:none}
+.pc,h1.big,.art-h1 #view h1:not(.tb-title),.art-h1 #view .tb-title .tt,.art-h1>main>h1,.about h2,.art-join h2,.ay-l span{font-family:'Talheen Pencil','Talheen Pen','IBM Plex Sans Arabic','IBM Plex Sans',sans-serif;letter-spacing:0;filter:none!important}
+/* handwriting reads smaller than Plex at the same size */
+body{font-size:107%}
