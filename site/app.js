@@ -2,7 +2,7 @@ const I18N = {
   ar: {lang:'English', logout:'خروج', loading:'جارٍ التحميل…',
     welcome:'أهلًا بك!', welcomeSub:'سجّل دخولك أو أنشئ حسابًا', emailOrUser:'البريد الإلكتروني أو اسم المستخدم', e_userlogin_off:'الدخول باسم المستخدم غير متاح حاليًا. استخدم بريدك الإلكتروني.', e_ident:'أدخل بريدًا صحيحًا أو اسم مستخدم.', email:'البريد الإلكتروني', password:'كلمة المرور', login:'تسجيل الدخول',
     google:'المتابعة مع Google', or:'أو', noAccount:'ليس لديك حساب؟', createAccount:'إنشاء حساب', haveAccount:'لديك حساب؟', forgot:'نسيت كلمة المرور؟',
-    signupTitle:'انضم إلى وهج', authArtH:'لكل موهبة <em>وهج</em>', authArt1:'اعرض أعمالك الأصلية: صور، فيديو، صوت وملفات', authArt2:'اربط مهاراتك بأدلة وتوصيات حقيقية', authArt3:'خلّ الناس والشركات يكتشفونك', authArtFoot:'مجاني · للأعمار 18 سنة فأكثر', signupSub:'اعرض مهاراتك وأعمالك الأصلية', displayName:'الاسم', username:'اسم المستخدم', usernameHint:'أحرف إنجليزية صغيرة وأرقام و _ (3–30)',
+    signupTitle:'انضم إلى وهج', wSkills:'المهارات اللي يثبتها هالعمل', wSkillsHint:'اختر من مهاراتك. يظهر العمل في رحلة المهارة على ملفك.', wSkillsNone:'أضف مهاراتك من ملفك الشخصي عشان تربطها بأعمالك.', journey:'رحلة المهارات', journeyHint:'كيف تطوّرت كل مهارة عبر الأعمال، من الأقدم للأحدث', journeyWorks:'أعمال', journeyFrom:'من', journeyTo:'إلى', authArtH:'لكل موهبة <em>وهج</em>', authArt1:'اعرض أعمالك الأصلية: صور، فيديو، صوت وملفات', authArt2:'اربط مهاراتك بأدلة وتوصيات حقيقية', authArt3:'خلّ الناس والشركات يكتشفونك', authArtFoot:'مجاني · للأعمار 18 سنة فأكثر', signupSub:'اعرض مهاراتك وأعمالك الأصلية', displayName:'الاسم', username:'اسم المستخدم', usernameHint:'أحرف إنجليزية صغيرة وأرقام و _ (3–30)',
     pwHint:'8 أحرف على الأقل', accountType:'نوع الحساب', individual:'فرد', company:'شركة', age:'أؤكد أن عمري 18 سنة أو أكثر', ageReq:'يجب تأكيد العمر للمتابعة',
     checkEmail:'أرسلنا رابط تأكيد إلى بريدك. افتحه ثم سجّل الدخول.', resetSent:'إن كان البريد مسجّلًا، ستصلك رسالة لإعادة تعيين كلمة المرور.', resetTitle:'إعادة تعيين كلمة المرور', send:'إرسال', back:'رجوع',
     newPw:'كلمة المرور الجديدة', savePw:'حفظ كلمة المرور', pwSaved:'تم تحديث كلمة المرور',
@@ -28,7 +28,7 @@ const I18N = {
   en: {lang:'العربية', logout:'Log out', loading:'Loading…',
     welcome:'Welcome!', welcomeSub:'Log in or create an account', emailOrUser:'Email or username', e_userlogin_off:'Username login is not available yet. Please use your email.', e_ident:'Enter a valid email or username.', email:'Email', password:'Password', login:'Log in',
     google:'Continue with Google', or:'or', noAccount:'No account?', createAccount:'Create account', haveAccount:'Have an account?', forgot:'Forgot password?',
-    signupTitle:'Join WAHAJ', authArtH:'Every talent has a <em>spark</em>', authArt1:'Show your original work: images, video, audio and files', authArt2:'Back your skills with real evidence and recommendations', authArt3:'Get discovered by people and companies', authArtFoot:'Free · Ages 18+', signupSub:'Show your skills and original work', displayName:'Name', username:'Username', usernameHint:'Lowercase letters, numbers and _ (3–30)',
+    signupTitle:'Join WAHAJ', wSkills:'Skills this work shows', wSkillsHint:'Pick from your skills. The work joins that skill\'s journey on your profile.', wSkillsNone:'Add skills on your profile to link them to your work.', journey:'Skill journey', journeyHint:'How each skill grew through the work, oldest to newest', journeyWorks:'works', journeyFrom:'from', journeyTo:'to', authArtH:'Every talent has a <em>spark</em>', authArt1:'Show your original work: images, video, audio and files', authArt2:'Back your skills with real evidence and recommendations', authArt3:'Get discovered by people and companies', authArtFoot:'Free · Ages 18+', signupSub:'Show your skills and original work', displayName:'Name', username:'Username', usernameHint:'Lowercase letters, numbers and _ (3–30)',
     pwHint:'At least 8 characters', accountType:'Account type', individual:'Individual', company:'Company', age:'I confirm I am 18 or older', ageReq:'Age confirmation is required',
     checkEmail:'We sent a confirmation link to your email. Open it, then log in.', resetSent:'If that email is registered, you will receive a reset link.', resetTitle:'Reset password', send:'Send', back:'Back',
     newPw:'New password', savePw:'Save password', pwSaved:'Password updated',
@@ -336,13 +336,14 @@ async function vMe(){
       <form class="card" id="addf"><label class="f">${t('skill')}<select id="sk" required><option value="">…</option></select></label>
         <label class="f">${t('level')}<select id="lv">${['beginner','intermediate','advanced','professional'].map(l => `<option value="${l}">${t(l)}</option>`).join('')}</select></label>
         <button class="btn p" id="addb">${t('add')}</button></form>` : ''}
-    ${me.account_type === 'individual' ? `<h2>${t('myWorks')}</h2><div class="chips" role="group" aria-label="${t('filter')}" id="mwf" style="margin-bottom:12px">${['all', 'published', 'draft', 'private'].map((k, i) => `<button type="button" class="chip ${i === 0 ? 'v' : ''}" data-mf="${k}" aria-pressed="${i === 0}">${t('mf_' + k)}</button>`).join('')}</div><div id="mw"><div class="spinner" role="status"></div></div>` : ''}
+    ${me.account_type === 'individual' ? `<div id="journey"></div><h2>${t('myWorks')}</h2><div class="chips" role="group" aria-label="${t('filter')}" id="mwf" style="margin-bottom:12px">${['all', 'published', 'draft', 'private'].map((k, i) => `<button type="button" class="chip ${i === 0 ? 'v' : ''}" data-mf="${k}" aria-pressed="${i === 0}">${t('mf_' + k)}</button>`).join('')}</div><div id="mw"><div class="spinner" role="status"></div></div>` : ''}
     <h2>${t('shareLink')}</h2><div class="card" style="margin-top:0"><div dir="ltr" style="font-size:13px;word-break:break-all">${esc(link)}</div><button class="btn" id="copy" style="margin-top:10px">${t('copy')}</button></div>`;
   $('#edit').onclick = vEdit;
   $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(link); toast(t('copied')); } catch { toast(link); } };
   const myWorks = f => { let q = sb.from('works').select('id,title,image_path,kind,description,visibility,status,owner_id,created_at').eq('owner_id', me.id);
     if (f === 'published') q = q.eq('status', 'published').eq('visibility', 'public'); else if (f === 'draft') q = q.eq('status', 'draft'); else if (f === 'private') q = q.eq('visibility', 'private');
     renderWorks($('#mw'), q.order('created_at', { ascending: false }).limit(60), 'noWorks'); };
+  if ($('#journey')) skillJourney($('#journey'), me.id, true);
   if ($('#mw')) { myWorks('all'); view.querySelectorAll('[data-mf]').forEach(b => b.onclick = () => { view.querySelectorAll('[data-mf]').forEach(x => { x.classList.toggle('v', x === b); x.setAttribute('aria-pressed', String(x === b)); }); myWorks(b.dataset.mf); }); }
   showCover(me.id, $('#mecover')); feedbackSection($('#mefb'), me, true);
   loadProfileExtras(me.id).then(x => { if ($('#extras')) $('#extras').innerHTML = extrasHtml(x); }).catch(() => {});
@@ -401,12 +402,13 @@ async function vPublic(username){
     ${p.headline ? `<p dir="auto">${esc(p.headline)}</p>` : ''}${p.bio ? `<p class="muted" style="margin-top:6px" dir="auto">${esc(p.bio)}</p>` : ''}
     ${p.open_to_opportunities ? `<p class="chip v" style="margin-top:10px">${t('openOpp')}</p>` : ''}
     ${skills.length ? `<h2>${t('skills')}</h2><div class="chips">${skills.map(s => `<span class="chip ${s.verification_status === 'verified' ? 'v' : ''}" style="padding:6px 12px">${s.verification_status === 'verified' ? '✓ ' : ''}${esc(skillName(s.skills))} <small>· ${t(s.level)}</small></span>`).join('')}</div><p class="muted" style="font-size:12px;margin-top:8px">${t('selfReported')}</p>` : ''}
-    ${p.account_type === 'company' ? `<div id="copub"></div><h2>${t('opps')}</h2><div id="coopps"><div class="spinner" role="status"></div></div>` : `<h2>${t('works')}</h2><div id="pw"><div class="spinner" role="status"></div></div>`}
+    ${p.account_type === 'company' ? `<div id="copub"></div><h2>${t('opps')}</h2><div id="coopps"><div class="spinner" role="status"></div></div>` : `<div id="journey"></div><h2>${t('works')}</h2><div id="pw"><div class="spinner" role="status"></div></div>`}
     ${!self && isLoggedIn() ? `<div class="row" style="margin-top:20px"><button class="btn" id="repp">${t('report')}</button><button class="btn" id="blkp">${t('block')}</button></div><div id="repbox"></div>` : ''}`;
   { const h = view.querySelector('.profile-head'); if (h) { const c = document.createElement('div'); c.className = 'coverwrap'; c.hidden = true; h.before(c); showCover(p.id, c); } }
   feedbackSection($('#pfb'), p, self);
   loadProfileExtras(p.id).then(x => { if ($('#pextras')) $('#pextras').innerHTML = extrasHtml(x); }).catch(() => {});
   if (p.account_type === 'company') { companyPublic(p); return; }
+  skillJourney($('#journey'), p.id, false);
   renderWorks($('#pw'), sb.from('works').select('id,title,image_path,kind,description,visibility,owner_id,created_at').eq('owner_id', p.id).eq('visibility', 'public').eq('status', 'published').order('created_at', { ascending: false }).limit(60), 'noWorks');
   if (!self && isLoggedIn()) { $('#repp').onclick = () => reportForm({ profile_id: p.id }); $('#blkp').onclick = () => blockUser(p.id);
     $('#folb').onclick = () => toggleFollow($('#folb'), p.id, st); $('#msgb').onclick = () => openConversationWith(p.id, $('#msgb')); }
@@ -532,7 +534,7 @@ function processImage(file){
 }
 async function vNew(){
   if (me.account_type !== 'individual') return vHome();
-  const { data: cats } = await sb.from('categories').select('id,name_ar,name_en').is('parent_id', null).eq('is_active', true).order('position');
+  const [{ data: cats }, { data: mySk }] = await Promise.all([sb.from('categories').select('id,name_ar,name_en').is('parent_id', null).eq('is_active', true).order('position'), sb.from('user_skills').select('skill_id,skills(name_ar,name_en)').eq('user_id', me.id).is('archived_at', null).order('position').then(r => r, () => ({ data: [] }))]);
   view.innerHTML = navBar('new') + topBar(t('newWork'), { fallback: '/app.html' }) + `<div></div><form id="f" novalidate style="margin-top:16px">
     <fieldset class="seg3"><legend class="f">${t('workKind')}</legend>${['image', 'video', 'audio', 'document', 'text', 'link'].map((k, i) => `<label><input type="radio" name="wk" value="${k}" ${i === 0 ? 'checked' : ''}> ${t('wk_' + k)}</label>`).join('')}</fieldset>
     <label class="f" id="imgf">${t('wImage')}<input id="img" type="file" accept="image/jpeg,image/png,image/webp"><span class="hint">${t('wImageHint')}</span></label>
@@ -543,9 +545,11 @@ async function vNew(){
     <label class="f">${t('wTitle')}<input id="ti" maxlength="120" dir="auto" required></label>
     <label class="f">${t('wDesc')}<textarea id="de" rows="4" maxlength="2000" dir="auto"></textarea></label>
     <label class="f">${t('category')}<select id="ca"><option value="">—</option>${(cats || []).map(c => `<option value="${esc(c.id)}">${esc(L === 'ar' ? c.name_ar : c.name_en)}</option>`).join('')}</select></label>
+    <fieldset class="f" id="wsk" style="border:0"><legend class="f">${t('wSkills')}</legend><div class="chips" id="wskc"><span class="muted">…</span></div><span class="hint">${t('wSkillsHint')}</span></fieldset>
     <label class="f">${t('visibility')}<select id="vi"><option value="public">${t('vPublic')}</option><option value="private">${t('vPrivate')}</option></select></label>
     <label class="check"><input type="checkbox" id="own"><span>${t('own')}</span></label>
     <div class="row"><button class="btn" type="submit" id="gd" data-st="draft">${t('saveDraft')}</button><button class="btn p" id="go" type="submit" data-st="published">${t('publish')}</button></div></form>`;
+  { const box = $('#wskc'); const list = (mySk || []).filter(x => x.skills); box.innerHTML = list.length ? list.map(x => `<label class="chip"><input type="checkbox" name="wsk" value="${esc(x.skill_id)}"> ${esc(L === 'ar' ? x.skills.name_ar : x.skills.name_en)}</label>`).join('') : `<span class="muted">${t('wSkillsNone')}</span>`; }
   let processed = null; trackDirty($('#f'));
   $('#img').onchange = async e => { const f = e.target.files[0]; processed = null; $('#prev').hidden = true; if (!f) return;
     try { processed = await processImage(f); $('#prev').src = URL.createObjectURL(processed.blob); $('#prev').hidden = false; fieldError($('#img'), ''); }
@@ -579,6 +583,7 @@ async function vNew(){
       let { error } = await sb.from('works').insert({ ...row, ...rend });
       if (error && path && (error.code === '42703' || error.code === 'PGRST204' || /column|schema cache/i.test(error.message || ''))) { if (tpath) { await sb.storage.from('works').remove([tpath]); tpath = null; } ({ error } = await sb.from('works').insert(row)); } // DB not yet patched (0023)
       if (error) { const orphan = [path, tpath, mpath].filter(Boolean); if (orphan.length) await sb.storage.from('works').remove(orphan); return toast(errMsg(error), true); } // no orphaned files
+      { const sk = [...view.querySelectorAll('input[name=wsk]:checked')].map(x => ({ work_id: id, skill_id: x.value })); if (sk.length) { const r = await sb.from('work_skills').insert(sk); if (r.error) console.warn('[wahaj] work skills', r.error.code); } }
       dirty = false; toast(t(wantSt === 'draft' ? 'draftSaved' : 'published')); history.pushState(null, '', '/app.html?w=' + id); vWork(id);
     });
   };
@@ -1856,3 +1861,21 @@ var enterPending = true;
     enterPending = false; view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
   }).observe(view, { childList: true });
 })();
+
+// Skill journey: for each skill, the works that show it, oldest → newest (WAHAJ differentiator; uses work_skills).
+async function skillJourney(el, ownerId, self){
+  if (!el) return;
+  let q = sb.from('work_skills').select('skill_id,skills(name_ar,name_en),works!inner(id,title,thumb_path,image_path,created_at,owner_id,visibility,status)').eq('works.owner_id', ownerId);
+  if (!self) q = q.eq('works.visibility', 'public').eq('works.status', 'published');
+  let { data, error } = await q;
+  if (error && (error.code === '42703' || /column|schema cache/i.test(error.message || ''))) {
+    q = sb.from('work_skills').select('skill_id,skills(name_ar,name_en),works!inner(id,title,image_path,created_at,owner_id,visibility)').eq('works.owner_id', ownerId); if (!self) q = q.eq('works.visibility', 'public');
+    ({ data, error } = await q);
+  }
+  if (error || !data || !data.length) { el.innerHTML = ''; return; }
+  const by = new Map(); data.forEach(r => { if (!r.works || !r.skills) return; const g = by.get(r.skill_id) || { name: L === 'ar' ? r.skills.name_ar : r.skills.name_en, works: [] }; g.works.push(r.works); by.set(r.skill_id, g); });
+  const groups = [...by.values()].map(g => (g.works.sort((a, b) => new Date(a.created_at) - new Date(b.created_at)), g)).sort((a, b) => b.works.length - a.works.length);
+  const urls = await signedUrls(groups.flatMap(g => g.works.map(w => w.thumb_path || w.image_path)).filter(Boolean));
+  const fmt = d => new Date(d).toLocaleDateString(L === 'ar' ? 'ar' : 'en', { month: 'short', year: 'numeric' });
+  el.innerHTML = `<h2>${t('journey')}</h2><p class="muted" style="margin:-4px 0 12px">${t('journeyHint')}</p>` + groups.map(g => `<section class="jr"><div class="jr-h"><b dir="auto">${esc(g.name)}</b><span class="muted">${g.works.length} ${t('journeyWorks')} · ${t('journeyFrom')} ${fmt(g.works[0].created_at)} ${t('journeyTo')} ${fmt(g.works[g.works.length - 1].created_at)}</span></div><ol class="jr-line">${g.works.map(w => { const u = urls[w.thumb_path] || urls[w.image_path]; return `<li><a href="/app.html?w=${encodeURIComponent(w.id)}" aria-label="${esc(w.title)}">${u ? `<img src="${esc(u)}" alt="" loading="lazy" decoding="async">` : `<span class="jr-tx" dir="auto">${esc(w.title)}</span>`}</a><small>${fmt(w.created_at)}</small></li>`; }).join('')}</ol></section>`).join('');
+}

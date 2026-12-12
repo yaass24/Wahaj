@@ -34,3 +34,13 @@
 html.js-rv .rv{animation:none!important;opacity:0;transform:translateY(40px) scale(.97);transition:opacity .7s ease,transform .8s cubic-bezier(.16,.84,.24,1);transition-delay:var(--d,0ms)}
 html.js-rv .rv.in{opacity:1;transform:none}
 .empty-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}.empty-acts .btn{width:auto!important;min-width:150px;height:48px;min-height:48px;margin:0!important;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+
+/* Skill journey timeline */
+.jr{margin:0 0 18px}.jr-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:8px}.jr-h b{font-size:16px}.jr-h .muted{font-size:13px}
+.jr-line{list-style:none;display:flex;gap:14px;overflow-x:auto;padding:6px 2px 12px;position:relative;scroll-snap-type:x proximity;scrollbar-width:thin}
+.jr-line::before{content:"";position:absolute;inset-inline:0;top:52px;height:3px;background:repeating-linear-gradient(90deg,#E8641B 0 10px,transparent 10px 16px);z-index:0}
+.jr-line li{flex:none;width:96px;display:flex;flex-direction:column;align-items:center;gap:6px;scroll-snap-align:start;position:relative;z-index:1}
+.jr-line a{display:block;width:96px;height:96px;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--sh-sm)}
+.jr-line img{width:100%;height:100%;object-fit:cover;display:block}
+.jr-tx{display:flex;align-items:center;justify-content:center;height:100%;padding:8px;font-size:12px;text-align:center;line-height:1.4;overflow:hidden}
+.jr-line small{font-size:12px;color:var(--t);opacity:.75}
