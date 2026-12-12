@@ -317,9 +317,20 @@ button.chip,a.chip,label.chip{min-height:44px;cursor:pointer;font:inherit;font-s
 }
 @media(min-width:1024px) and (prefers-reduced-motion:no-preference){.v-auth .aa-shapes{animation:aafl 8s ease-in-out infinite}@keyframes aafl{50%{transform:translateY(-8px)}}}
 /* Website: readable line length on content pages; feeds and grids stay full width */
-@media(min-width:1024px){.shell.navd>main:not(.v-home)>:not(.wgrid):not(.wwrap){max-width:880px}}
+/* Website fills the screen (owner 2026-12-13): full-width shell; content pages centred in a comfortable column; feeds use the full width */
+@media(min-width:1024px){
+  .shell{max-width:none!important;padding-inline:clamp(16px,2vw,40px);grid-template-columns:clamp(220px,17vw,280px) minmax(0,1fr)!important}
+  .shell>header{margin-inline:calc(-1 * clamp(16px,2vw,40px));padding-inline:clamp(24px,3vw,56px)!important}
+  .shell.navd>main{margin-inline:0!important;padding:16px clamp(8px,1.5vw,24px) 40px!important}
+  .shell.navd>main:not(.v-home):not(.v-wide)>:not(.wgrid):not(.wwrap):not(.more){max-width:1040px;margin-inline:auto}
+  .shell.navd>main:not(.v-home) .wgrid{max-width:none}
+  .wgrid{columns:4 220px}
+  .hdrx{max-width:900px}
+}
+@media(min-width:1500px){.wgrid{columns:5 220px}}
+@media(min-width:1800px){.wgrid{columns:6 220px}}
 </style>
-<link rel="stylesheet" href="/art.css">
+<link rel="stylesheet" href="/art.css"><link rel="stylesheet" href="/talheen.css">
 </head>
 <body class="art-h1"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="pencil" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.05" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter><filter id="pencil-sm" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.8" numOctaves="1" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.75" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter></svg>
 <div class="shell">

@@ -1758,7 +1758,7 @@ window.addEventListener('offline', netBanner); window.addEventListener('online',
 // ---------- Router ----------
 let recovering = false;
 async function route(){
-  applyLang(); view.className = '';
+  applyLang(); view.className = ''; void view.offsetWidth; view.classList.add('enter');
   if (!configured) return vSetup();
   if (cfg.maintenance) { renderTabbar(''); view.innerHTML = backRow('/') + `<div class="empty" role="status"><h1>${t('maintT')}</h1><p class="muted">${t('maintP')}</p><a class="btn" href="/support.html">${t('helpLegal')}</a></div>`; return; }
   const qs = new URLSearchParams(location.search);

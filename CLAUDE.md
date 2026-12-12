@@ -43,4 +43,4 @@ Final docs in `docs/final/`. Admin permissions require MFA (`aal2`) in the DB (`
 ## Owner override (2026-12-13): art identity
 - The home page's artistic collage style is the project style. Palette from the logo: navy #001D3E, gold #FFBD24, orange flick #E8641B, burgundy #6B0F2B, tints #F4E7EC/#FFF1CC, paper #F6EEE4. Shared rules live in `site/art.css`: pencil titles (`.pc`), the orange title underline, empty-state doodles. Body text stays IBM Plex; decorative effects only on large headings. Keep WCAG AA contrast: do not put #737373 text on paper.
 - Laptop (≥1024px) and phone layouts are both first-class; check 320/390/768/1280/1440.
-- Talheen font: `site/talheen.css` is ready but not linked until a licence is bought (see DECISION_LOG).
+- Talheen (owner-supplied) is the Arabic site font via `site/talheen.css`; Latin, inputs and LTR data stay IBM Plex. Motion: view transitions + scroll reveal, disabled for prefers-reduced-motion.

@@ -1,14 +1,5 @@
-/* Talheen (Ethar Elaagib, etharee.com): the site font (owner 2026-12-13: "اعتمد تلحين لكل الويب سايت"). NOT LINKED YET.
-   Turn on only after a web licence that allows self-hosting is bought and the font files are in /vendor/fonts/talheen/.
-   Then link this file after art.css on every page. Missing files fall back to IBM Plex, so nothing breaks.
-   Talheen Pen (دقيق) for all text; Talheen Pencil (خشن) for large titles in place of the synthetic SVG filter.
-   Kept in IBM Plex for legibility: form fields, LTR data (emails, usernames, links) and code. */
-@font-face{font-family:'Talheen Pen';src:url(/vendor/fonts/talheen/talheen-pen.woff2) format('woff2'),url(/vendor/fonts/talheen/talheen-pen.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Talheen Pencil';src:url(/vendor/fonts/talheen/talheen-pencil.woff2) format('woff2'),url(/vendor/fonts/talheen/talheen-pencil.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
-body,button{font-family:'Talheen Pen','IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif}
+/* Talheen: the site font (owner 2026-12-13: "اعتمد تلحين لكل الويب سايت"; font supplied by the owner).
+   One Regular weight. Form fields, LTR data (emails, usernames, links) and code stay IBM Plex for legibility. */
+@font-face{font-family:'Talheen';src:url(/vendor/fonts/talheen/talheen.woff) format('woff'),url(/vendor/fonts/talheen/talheen.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+body,button,h1,h2,h3,h4{font-family:'Talheen','IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif}
 input,select,textarea,[dir=ltr],code,pre{font-family:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif}
-/* one weight only: no faux bold */
-body *{font-synthesis:none}
-.pc,h1.big,.art-h1 #view h1:not(.tb-title),.art-h1 #view .tb-title .tt,.art-h1>main>h1,.about h2,.art-join h2,.ay-l span{font-family:'Talheen Pencil','Talheen Pen','IBM Plex Sans Arabic','IBM Plex Sans',sans-serif;letter-spacing:0;filter:none!important}
-/* handwriting reads smaller than Plex at the same size */
-body{font-size:107%}
