@@ -42,3 +42,7 @@ S39,ملف الشركة والتوثيق,Company profile + verification,/app.htm
 S40,فرصة جديدة/تعديل,Opportunity form,/app.html?newopp=1 · ?editopp=,company,Complete,PASS (DB + e2e),publish only when verified
 S41,اكتشاف المواهب,Talent discovery,/app.html?talent=1 · ?candidates=1,company,Complete,PASS (DB + e2e),
 S42,لوحة الإدارة,Admin portal,/app.html?admin=1&tab=,admin,Complete,PASS (DB + e2e + app crawl),tabs per permission: dash/reports/verify/suggest/companies/users/audit
+Admin works,?admin=1&tab=works,loading|empty|error|needs-patch,ar+en,crawl+demo 1440/390
+Admin opportunities,?admin=1&tab=opps,loading|empty|error|needs-patch,ar+en,crawl+demo 1440/390
+Admin platform settings,?admin=1&tab=settings,needs-patch|saved,ar+en,demo 1440/390
+Demo mode,?demo=1 / ?demo=1&as=company,banner+exit,ar+en,25 screens x 1440/390
