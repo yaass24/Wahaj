@@ -40,3 +40,10 @@ video/audio/document uploads (DECISION: storage cost/moderation) · native iOS/A
 ## Log
 - 2026-12-09 batch 1 (work interactions) done; patch supabase/patches/2026-12-09-work-interactions.sql (owner must run).
 - 2026-12-09 tracker created.
+
+## 2026-12-13 additions
+- Skill journey (work ↔ skill links, per-skill timeline): DONE (code). Not yet seen with real data.
+- Talent type dropdown and search filter (0024): DONE. Needs the patch.
+- Admin works and opportunities management, 30-day trends, platform settings with DB-enforced feature switches (0025): DONE. Needs the patch.
+- Demo mode button (talent and company): DONE.
+- Upload quality (P3 colour, q0.95, 4096px ladder, 1280px thumbnails): DONE.

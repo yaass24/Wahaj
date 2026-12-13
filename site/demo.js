@@ -39,7 +39,7 @@
   const opportunities = [['مصور لحملة رمضان', 'freelance', 0], ['مطور واجهات React', 'full_time', 1], ['عازف عود لحفل', 'part_time', 2], ['مصمم هوية لمطعم', 'freelance', 0]]
     .map((o, i) => ({ id: id(500 + i), company_id: CO[o[2]].id, title: o[0], description: 'فرصة تجريبية لعرض شكل الفرص في وهج. التفاصيل الكاملة تظهر هنا مع المتطلبات وطريقة التقديم.', type: o[1], arrangement: 'hybrid', location: 'الرياض', deadline: new Date(Date.now() + (10 + i * 5) * 864e5).toISOString().slice(0, 10), status: i === 3 ? 'draft' : 'published', moderation: 'active', created_at: ago(i + 2), updated_at: ago(i + 2) }));
   const applications = [[0, 0, 'submitted'], [1, 3, 'under_review'], [2, 5, 'shortlisted'], [0, 7, 'submitted']].map((a, i) => ({ id: id(600 + i), opportunity_id: opportunities[a[0]].id, applicant_id: P[a[1]].id, cover_note: 'مهتم بالفرصة وأرفقت أعمالي.', work_id: null, status: a[2], created_at: ago(i + 1), updated_at: ago(i + 1) }));
-  const company_profiles = CO.map((c, i) => ({ id: c.id, company_id: c.id, legal_name: c.display_name, website: null, city: 'الرياض', verification_status: i === 2 ? 'pending' : 'verified' }));
+  const company_profiles = CO.map((c, i) => ({ profile_id: c.id, legal_name: c.display_name, industry: ['وكالة إبداعية', 'تقنية', 'موسيقى'][i], website: 'https://example.com', city: 'الرياض', description: 'جهة تجريبية لعرض شكل صفحات الشركات في وهج.', verification_status: i === 2 ? 'pending' : 'verified', verified_at: i === 2 ? null : ago(20), updated_at: ago(5) }));
   const reports = [[2, 'spam'], [11, 'inappropriate'], [5, 'copyright']].map((r, i) => ({ id: id(700 + i), reporter_id: P[(i + 3) % 8].id, work_id: works[r[0]].id, profile_id: null, reason: r[1], details: 'بلاغ تجريبي', status: 'open', created_at: ago(i), handled_by: null }));
   const db = {
     profiles, categories: CAT, skills: SK, works, user_skills, work_skills, opportunities, applications, company_profiles, reports,
@@ -69,7 +69,7 @@
     if (e.hint && e.hint !== 'inner') { const h = e.hint.replace(/_fkey$/, ''); fk = Object.keys(row).filter(k => h.endsWith('_' + k) || h === k).sort((a, b) => b.length - a.length)[0] || null; }
     if (!fk) { const back = sing(table) + '_id'; if (tgt.length && back in tgt[0] && !(sing(e.table) + '_id' in row)) return tgt.filter(r => r[back] === row.id).map(r => shape(r, e.table, e.inner)); }
     fk = fk || [sing(e.table) + '_id', 'owner_id', 'user_id', 'company_id', 'author_id', 'actor_id', 'applicant_id', 'sender_id'].find(k => k in row);
-    const hit = fk ? tgt.find(r => r.id === row[fk] || (e.table === 'company_profiles' && r.company_id === row[fk])) : null;
+    const hit = fk ? tgt.find(r => r.id === row[fk] || (e.table === 'company_profiles' && r.profile_id === row[fk])) : null;
     return hit ? shape(hit, e.table, e.inner) : null;
   }
   function shape(row, table, sel) { const o = { ...row }; sel.forEach(e => { if (e.table) o[e.alias] = embed(row, table, e); }); if (table === 'user_skills' && !o.skills) o.skills = SK.find(s => s.id === row.skill_id) || null; return o; }

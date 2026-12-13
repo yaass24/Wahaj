@@ -634,6 +634,27 @@ select pg_temp.as_user('d2000000-0000-0000-0000-000000000002');
 insert into works (owner_id, title) values (auth.uid(), 'After resume');
 select pg_temp.check(exists (select 1 from works where title = 'After resume'), 'uploads work again after resuming');
 reset role;
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select admin_set_setting('features', '{"messaging": false, "opportunities": false, "signups": false}');
+reset role;
+select set_config('request.jwt.claims', '', false);
+-- run as table owner so only the feature switch can stop these inserts (not RLS), and check the reason
+do $$
+declare m text;
+begin
+  begin insert into messages (conversation_id, sender_id, body, client_id) select c.id, p.id, 'hi', gen_random_uuid() from conversations c, profiles p limit 1; m := 'inserted'; exception when others then m := sqlerrm; end;
+  raise notice '% : paused messaging blocks new messages (%)', case when m like 'feature paused%' then 'PASS' else 'FAIL' end, m;
+  if m not like 'feature paused%' then raise exception 'FAIL: messaging switch'; end if;
+  begin insert into opportunities (company_id, title, description) select id, 'Paused opp', 'x' from profiles where account_type = 'company' limit 1; m := 'inserted'; exception when others then m := sqlerrm; end;
+  raise notice '% : paused opportunities block new posts (%)', case when m like 'feature paused%' then 'PASS' else 'FAIL' end, m;
+  if m not like 'feature paused%' then raise exception 'FAIL: opportunities switch'; end if;
+  begin insert into profiles (id, username, display_name) values (gen_random_uuid(), 'paused_signup', 'P'); m := 'inserted'; exception when others then m := sqlerrm; end;
+  raise notice '% : paused sign-ups block new profiles (%)', case when m like 'feature paused%' then 'PASS' else 'FAIL' end, m;
+  if m not like 'feature paused%' then raise exception 'FAIL: signups switch'; end if;
+end $$;
+select set_config('wahaj.trusted', '', false);
+update platform_settings set value = '{"signups": true, "messaging": true, "opportunities": true, "uploads": true}' where key = 'features';
+select pg_temp.check(feature_on('messaging') and feature_on('signups') and feature_on('opportunities') and feature_on('uploads'), 'all features back on');
 select pg_temp.check((select count(*) from moderation_log where action = 'set_setting') >= 2, 'settings changes are audited');
 
 -- ===== Terms, blocked list, account deletion (0008) =====

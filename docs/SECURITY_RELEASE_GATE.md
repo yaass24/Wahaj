@@ -75,3 +75,18 @@ Not done in this pass: OWASP ASVS traceability matrix (official data download bl
 
 ## 2026-12-09 — Security audit (branch security/comprehensive-hardening)
 F-01..F-07 fixed (see SECURITY_AUDIT_REPORT.md). Evidence: DB 208 PASS, e2e 65 PASS, SRI 3 PASS, crawls clean, i18n OK, secrets clean. Edge Function changes NOT runtime-tested.
+
+## 2026-12-13: 0024 talent type, 0025 admin completion, demo mode
+- New column `profiles.talent_category_id`: column-level SELECT for anon and authenticated, UPDATE for authenticated. Row RLS limits updates to the owner. A guard trigger accepts only active categories. Tests: the owner can set it, nobody else can, and inactive categories are rejected.
+- `search_people` gained a `category` argument. The old signature was dropped to avoid overload ambiguity. It is still SECURITY INVOKER, so profile RLS still applies.
+- New admin RPCs `admin_list_works`, `admin_list_opportunities`, `admin_restore_opportunity`, `admin_timeseries` and `admin_set_setting`:
+  - They are SECURITY DEFINER with a pinned search_path.
+  - They check permissions on the server (`moderation.manage`, `audit.read`, and the new `settings.manage`, which only super_admin holds). MFA is enforced through `has_admin_permission`.
+  - Execution is revoked from public and anon.
+  - Every change is written to `moderation_log`, and its action check was extended.
+- `platform_settings`: RLS on with public read, no direct writes (tested), values validated, announcement length limited.
+- Feature switches are enforced by BEFORE INSERT triggers on works, messages, opportunities and profiles (tested).
+- Demo mode (`site/demo.js`, same origin, allowed by CSP):
+  - It replaces the Supabase client in the browser only when the user picks the demo, and sets the config URL to `https://demo.invalid`, so no real requests are made.
+  - Sample images are inline SVG data URIs.
+  - No secrets are involved. A visible banner and an exit control are shown.
