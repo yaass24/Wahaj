@@ -67,3 +67,10 @@
 - Fix: `cover_key` and `profile_template` (0019/0020) had no SELECT grant, so covers and the old 4 templates never loaded. 0026 grants them. Old templates map to the new ones (minimal→Quiet, creative→Gallery, professional→Résumé).
 - Desktop (owner: «لابتوب غير جوال»): individual public profiles now use a wide portfolio composition on laptops (up to 1280px; identity and numbers side by side, two-column sections, 4-column works) instead of a narrow phone column; the duplicated name in the top bar is visually hidden. Phones unchanged in structure. Layout uses container queries so the designer preview matches.
 - Company profiles keep their existing layout.
+
+## 2026-12-16 — Admin panel redesign (owner request: «نبي قسم ادارة … يعتمد رسمي»)
+- The existing admin portal (`/app.html?admin=1`) keeps its tabs, permissions and RPCs; only its layout changes. Approved design reference: the «لوحة إدارة وهج» design canvas.
+- Laptops: an in-page side menu (white card, burgundy active state with an inline-start bar) next to the app's own burgundy sidebar, rather than a second burgundy sidebar. Phones: the same menu as scrolling tabs.
+- Queue counts in the menu come from `admin_platform_stats` (already used by the overview); a failed call simply hides the counts.
+- Overview order: queues → 30-day trends → platform figures → security events, so pending work is seen first.
+

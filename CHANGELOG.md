@@ -1,4 +1,8 @@
 # Changelog
+## 2026-12-16 (admin panel redesign)
+- Admin panel on laptops (≥1024px): a side menu with an icon per section and live counts for open reports, skill verifications and company verifications, beside the content. Phones keep the scrolling tabs, now with icons and counts.
+- Overview: waiting queues come first as number cards (open reports highlighted in burgundy when there are any), then the 30-day trends, platform figures and security events. Each section shows its own heading.
+- Presentation only: same data, permissions, RPCs and strings; no database change.
 ## 2026-12-15 (design QA)
 - File pickers are now in the page language (native control showed English in Arabic UI).
 - Profile action buttons line up (stray top margin on the second button in each row).
