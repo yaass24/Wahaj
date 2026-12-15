@@ -2,7 +2,7 @@
 .hd{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line)}
 @supports not (background:color-mix(in srgb,red 50%,blue)){.hd{background:var(--bg)}}
 .hd-in,.intro,.cats,.disc,.talent,.opps,.how-in,.join,.ft-in{max-width:1280px;margin-inline:auto;padding-inline:clamp(16px,4vw,48px)}
-.hd-in{display:flex;align-items:center;gap:24px;min-height:68px}
+.hd-in{display:flex;align-items:center;gap:24px;min-height:68px;padding-block:10px}
 .hd-logo{display:flex;align-items:center;min-height:44px;border-radius:var(--r-sm)}
 .hd-logo .logo{height:34px}
 .hd-nav{display:flex;gap:4px;margin-inline-start:12px}
