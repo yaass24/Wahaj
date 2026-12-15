@@ -36,7 +36,7 @@ export const color = {
 /** Dark theme roles (web prefers-color-scheme + native appearance). */
 export const colorDark = {
   bg: '#0A1424', surface: '#0F1D33', surface2: '#14243D', text: '#F3F1EC', textMuted: '#C3CAD5', textSubtle: '#A3ADBB',
-  border: '#21324D', field: '#6F7E96', primary: '#F3F1EC', onPrimary: palette.navy, accent: '#E6A9BC', onAccent: palette.navy,
+  border: '#21324D', field: '#6F7E96', primary: '#F3F1EC', onPrimary: palette.navy, accent: '#F2A300', onAccent: palette.navy,
   accentTint: '#2A1520', navBg: palette.burgundy, navFg: palette.white,
 } as const;
 

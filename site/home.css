@@ -157,3 +157,14 @@ html[dir=rtl] .join::before{transform:translate(40%,-50%)}html[dir=rtl] .join::a
 .join p{color:var(--text)}
 .ft{border-top:0}
 @media (forced-colors:active){.intro::before,.mosaic::before,.mosaic::after,.sec-h h2::after,.how h2::after,.join h2::after,.how::before,.how::after,.tl a::after,.join::before,.join::after{display:none}}
+
+/* Hero mosaic without works: each tile is a gypsum ornament panel (owner 2026-12-15: empty tiles looked bad) */
+.mosaic::before,.intro::before{display:none}
+.mosaic>*:empty::after{content:"";position:absolute;pointer-events:none}
+.mosaic>*:nth-child(1):empty{background:var(--wj-burgundy) var(--orn-lattice-sand) center/48px 48px}
+.mosaic>*:nth-child(1):empty::after{inset:16%;background:var(--wj-sand);-webkit-mask:var(--orn-rosette-mask) center/contain no-repeat;mask:var(--orn-rosette-mask) center/contain no-repeat}
+.mosaic>*:nth-child(2):empty{background:var(--wj-sand) var(--orn-arch-burg) 0 50%/33.334% auto}
+.mosaic>*:nth-child(3):empty{background:var(--orn-strip-sand) top/16px 16px repeat-x,var(--orn-strip-sand) bottom/16px 16px repeat-x,var(--orn-arch-sand) 0 50%/33.334% auto repeat-x,var(--wj-navy)}
+.mosaic>*:nth-child(4):empty{background:var(--wj-sand)}
+.mosaic>*:nth-child(4):empty::after{inset:0;background:var(--wj-burgundy);opacity:.3;-webkit-mask:var(--orn-lattice-mask) center/56px 56px;mask:var(--orn-lattice-mask) center/56px 56px}
+@media (forced-colors:active){.mosaic>*:empty::after{display:none}}
