@@ -90,7 +90,7 @@ section{scroll-margin-top:84px}
 
 /* How it works: one sand band, four steps */
 .how{background:var(--wj-burgundy);color:#fff}
-.how-in{padding-block:var(--s-12)}
+.how-in{padding-block:var(--s-6) var(--s-12)}
 .how h2{color:#fff;font-size:var(--fs-h1);margin-bottom:var(--s-6)}
 .how ol{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
 .how li{counter-increment:st;display:flex;flex-direction:column;gap:4px;padding:var(--s-5) var(--s-5) var(--s-5) 0;border-top:2px solid rgba(255,255,255,.5)}
@@ -144,9 +144,10 @@ html[dir=rtl] .intro::before{inset:0 auto 0 0}
 .how h2::after{background:var(--wj-sand)}
 .join h2::after{margin-inline:auto;margin-top:14px}
 .how{position:relative;background:var(--wj-burgundy) var(--orn-lattice-sand) 0 0/48px 48px}
-.how::before,.how::after{content:"";position:absolute;inset-inline:0;height:12px;background:var(--wj-navy) var(--orn-strip-sand) center/24px 12px repeat-x}
+.how::before,.how::after{content:"";position:absolute;inset-inline:0;height:12px;background:var(--wj-navy) var(--orn-strip-sand) center/12px 12px repeat-x}
 .how::before{top:0}.how::after{bottom:0}
-.how li::before{display:grid;place-items:center;width:44px;height:44px;margin-bottom:6px;background:var(--orn-star8-sand) center/contain no-repeat;color:var(--wj-burgundy);font-size:.8125rem}
+.how-in{position:relative}.how-in::before{content:"";display:block;height:27px;margin:12px 0 var(--s-6);background:var(--orn-arch-sand) center/48px 27px repeat-x;opacity:.85}
+.how li::before{display:grid;place-items:center;width:44px;height:44px;margin-bottom:6px;background:var(--wj-sand);border-radius:50%;box-shadow:0 0 0 3px var(--wj-burgundy),0 0 0 4px rgba(232,220,198,.6);color:var(--wj-burgundy);font-size:.8125rem}
 .tl a{position:relative;overflow:hidden}
 .tl a::after{content:"";position:absolute;width:56px;height:56px;inset-inline-end:-18px;top:-18px;background:var(--accent);opacity:.12;-webkit-mask:var(--orn-rosette-mask) center/contain no-repeat;mask:var(--orn-rosette-mask) center/contain no-repeat}
 .join{position:relative;isolation:isolate;overflow:hidden;border-top:0;margin-block:var(--s-12);background:var(--surface-sand) var(--orn-lattice-burg) 0 0/48px 48px;border-radius:var(--r-xl);max-width:min(1184px,calc(100% - 32px))}
