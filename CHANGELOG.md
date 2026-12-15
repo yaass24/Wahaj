@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-15 (calmer ornaments)
+- Restraint pass: ornaments cut back for a formal look. Header band is a thin solid burgundy line; patterns removed from navigation, auth panel, How it works, join, footer and covers; hero tiles are solid brand colours with one quiet medallion; heading dividers are smaller and softer.
 ## 2026-12-15 (hero ornament panels)
 - Night mode accent is now the logo gold #F2A300 instead of light pink (8.8:1 on the night background); burgundy stays for fills and navigation.
 - Hero mosaic without works now shows gypsum ornament panels instead of blank sand tiles; removed the half-hidden rosette behind the mosaic and the extra lattice behind the hero.

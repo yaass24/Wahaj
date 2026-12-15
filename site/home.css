@@ -168,3 +168,24 @@ html[dir=rtl] .join::before{transform:translate(40%,-50%)}html[dir=rtl] .join::a
 .mosaic>*:nth-child(4):empty{background:var(--wj-sand)}
 .mosaic>*:nth-child(4):empty::after{inset:0;background:var(--wj-burgundy);opacity:.3;-webkit-mask:var(--orn-lattice-mask) center/56px 56px;mask:var(--orn-lattice-mask) center/56px 56px}
 @media (forced-colors:active){.mosaic>*:empty::after{display:none}}
+
+/* ===== Restraint pass (owner 2026-12-15: ornaments too busy, keep it formal) =====
+   Kept: thin triangle band under the header, quiet heading divider, one medallion in the hero. Removed everything else. */
+.how{background:var(--wj-burgundy)}
+.how::before,.how::after,.how-in::before,.how h2::after,.tl a::after,.join::before,.join::after{display:none}
+.how-in{padding-block:var(--s-12)}
+.how li::before{display:block;width:auto;height:auto;margin:0;background:none;border-radius:0;box-shadow:none;color:var(--wj-sand);font-size:.875rem}
+.join{background:var(--surface-sand)}
+.join p{color:var(--text-2)}
+.sec-h h2::after,.join h2::after{width:72px;height:12px;margin-top:8px;opacity:.55}
+.cats .sec-h h2::after{display:none}
+/* Hero tiles: solid brand colours, one quiet medallion */
+.mosaic>*:empty{background:var(--surface-sand)}
+.mosaic>*:empty::after{display:none}
+.mosaic>*:nth-child(1):empty{background:var(--wj-burgundy)}
+.mosaic>*:nth-child(1):empty::after{display:block;inset:24%;background:var(--wj-sand);opacity:.35;-webkit-mask:var(--orn-rosette-mask) center/contain no-repeat;mask:var(--orn-rosette-mask) center/contain no-repeat}
+.mosaic>*:nth-child(3):empty{background:var(--wj-navy)}
+.mosaic>*:nth-child(5):empty{background:var(--surface-sand)}
+.mosaic>*:nth-child(5):empty::after{display:none}
+.mosaic::after{display:none}
+.mosaic>*:nth-child(2):empty,.mosaic>*:nth-child(4):empty{background:var(--surface-sand)}.mosaic>*:nth-child(4):empty::after{display:none}

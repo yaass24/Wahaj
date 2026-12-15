@@ -323,7 +323,7 @@ a.stile:hover{border-color:var(--text-3)}
 }
 html.js-rv .rv{opacity:1}
 @media print{.tabbar,.shell>header,.demob,.annb,.netb{display:none!important}}
-.shell>header{border-top:0;padding-top:20px}
+.shell>header{border-top:0;padding-top:12px}
 
 /* ===== Ornament (زخارف), owner 2026-12-15 ===== */
 .tabbar,.shell>.tabbar{background-image:var(--orn-lattice-sand);background-size:48px 48px}
@@ -521,3 +521,8 @@ body.has-tabs .pd-bar{bottom:calc(64px + env(safe-area-inset-bottom))}
 #view .pd .pd-tile,#view .pd .pd-row,#view .pd .pd-feat{color:var(--text)!important}
 #view .pd-h-band .pd-rp{background:transparent!important;border-color:transparent!important;color:var(--band-fg)!important}
 .pd-live{display:inline-flex;margin:-8px 0 var(--s-4)}
+
+/* Restraint pass (owner 2026-12-15): no patterns on navigation, auth panel or covers */
+.tabbar,.shell>.tabbar{background-image:none}
+@media (min-width:1024px){.v-auth .auth-art{background-image:none}.v-auth .auth-art::after{display:none}}
+.coverwrap{background-image:none}
