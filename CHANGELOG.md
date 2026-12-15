@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-15 (later)
+- Light theme by default with a day/night toggle; stronger burgundy (mobile tab bar, auth panel, How it works, active filters).
+- Logo star restored to its original gold/yellow in all logo, icon and PWA assets (lettering stays navy).
 ## 2026-12-15 — branch `redesign/wahaj-identity` (not merged)
 - New official identity: navy logo, burgundy navigation, sand secondary surfaces, off-white/white workspace. Orange JAMRA / art identity / WAHAJ Bold deprecated and removed.
 - Alexandria + Readex Pro (self-hosted); IBM Plex and Talheen removed.

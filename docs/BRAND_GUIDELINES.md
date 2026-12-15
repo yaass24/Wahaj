@@ -2,13 +2,13 @@
 
 **لكل موهبة وهج · Every talent has a spark.** "Spark" means the potential inside every talent: recognition and inspiration, not a flame.
 
-> **Deprecated:** the orange "JAMRA" direction, the 2026-12-13 "art identity" (pencil titles, orange flick, collage shapes, gold sparkle, paper texture), the "WAHAJ Bold" neo-brutalist borders/offset shadows, and the Talheen / IBM Plex fonts. Do not reintroduce them.
+> **Deprecated:** the orange "JAMRA" direction, the 2026-12-13 "art identity" (pencil titles, orange flick, collage shapes, paper texture), the "WAHAJ Bold" neo-brutalist borders/offset shadows, and the Talheen / IBM Plex fonts. Do not reintroduce them.
 
 ## Personality
 Professional without rigidity · creative without chaos · confident, warm, simple, memorable. Artwork supplies the colour; the interface stays quiet.
 
 ## Logo
-- Approved shape and hand-lettered Arabic wordmark only. Masters: `assets/branding/wahaj-logo-navy.png` (primary, #0B1F3B) and `wahaj-logo-white.png` (on dark).
+- Approved shape and hand-lettered Arabic wordmark only. Lettering and the small mark above it are navy #0B1F3B (white on dark); **the star stays gold/yellow as in the original logo** (owner 2026-12-15). Masters: `assets/branding/wahaj-logo-navy.png` (primary) and `wahaj-logo-white.png` (on dark).
 - Web: `site/logo-navy.png`, `site/logo-white.png`. Icons: `site/icon-512.png`, `icon-maskable-512.png`, `favicon-32/192.png`, `apple-touch-icon.png`. Social: `site/og-image.png`.
 - Never retype as text, recolour (other than navy/white), stretch, add effects or put on busy artwork. Clear space ≥ the height of the star on every side. Minimum height 24px.
 
