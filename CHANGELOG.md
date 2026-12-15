@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-15 (hero ornament panels)
+- Hero mosaic without works now shows gypsum ornament panels instead of blank sand tiles; removed the half-hidden rosette behind the mosaic and the extra lattice behind the hero.
 ## 2026-12-15 (Al-Ahsa ornaments)
 - Ornaments redrawn in an Al-Ahsa gypsum style: triangle bands, petal-arch bands, four-leaf tile lattice and medallions, flower dividers.
 ## 2026-12-15 (ornaments)
