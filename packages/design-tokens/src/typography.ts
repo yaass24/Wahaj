@@ -1,35 +1,38 @@
 /**
- * Official WAHAJ typography (approved 2026-12-08).
- * Arabic: IBM Plex Sans Arabic · English: IBM Plex Sans. No other UI font families.
+ * Official WAHAJ typography (approved 2026-12-15).
+ * Alexandria 700/800 — display: headlines, section titles.
+ * Readex Pro 400/500/600 — text: body, navigation, forms, buttons, labels.
+ * Both families cover Arabic and Latin, so one system serves ar (RTL) and en (LTR).
  * The handwritten logo is an image asset and is never set in these fonts.
  */
-export const fontWeight = { regular: 400, medium: 500, semibold: 600, bold: 700 } as const;
+export const fontWeight = { regular: 400, medium: 500, semibold: 600, bold: 700, extrabold: 800 } as const;
 
-/** Web: one family name; @font-face unicode-range picks Arabic vs Latin files per character. */
-export const fontFamilyWeb = "'Wahaj Sans', 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif";
+export const fontFamilyDisplay = "'Alexandria', 'Readex Pro', system-ui, sans-serif";
+export const fontFamilyText = "'Readex Pro', system-ui, -apple-system, 'Segoe UI', sans-serif";
+/** @deprecated alias kept for callers of the old single-family API */
+export const fontFamilyWeb = fontFamilyText;
 
-/** Native: font names registered via expo-font (@expo-google-fonts packages). */
-export const nativeFonts = {
-  ar: { 400: 'IBMPlexSansArabic_400Regular', 500: 'IBMPlexSansArabic_500Medium', 600: 'IBMPlexSansArabic_600SemiBold', 700: 'IBMPlexSansArabic_700Bold' },
-  en: { 400: 'IBMPlexSans_400Regular', 500: 'IBMPlexSans_500Medium', 600: 'IBMPlexSans_600SemiBold', 700: 'IBMPlexSans_700Bold' },
-} as const;
+/** Native: font names registered via expo-font (@expo-google-fonts/alexandria and /readex-pro). Same family for both scripts. */
+const display = { 700: 'Alexandria_700Bold', 800: 'Alexandria_800ExtraBold' } as const;
+const text = { 400: 'ReadexPro_400Regular', 500: 'ReadexPro_500Medium', 600: 'ReadexPro_600SemiBold' } as const;
+export const nativeFonts = { display, text, ar: text, en: text } as const;
 
-type Weight = keyof typeof nativeFonts.en;
+type TextWeight = keyof typeof text;
 
-/** Role -> size / line-height (px) / weight. Line heights ≥1.4 for Arabic readability. */
+/** Role -> size / line-height (px) / weight / family. Arabic-friendly leading (≥1.35 headings, ≥1.6 text). */
 export const type = {
-  display: { size: 36, lineHeight: 48, weight: 700 }, // main headings
-  h1: { size: 28, lineHeight: 40, weight: 700 }, // main headings
-  h2: { size: 22, lineHeight: 32, weight: 600 }, // section headings
-  h3: { size: 18, lineHeight: 28, weight: 600 }, // section / card headings
-  body: { size: 16, lineHeight: 26, weight: 400 },
-  bodySmall: { size: 14, lineHeight: 22, weight: 400 },
-  nav: { size: 15, lineHeight: 22, weight: 500 },
-  button: { size: 15, lineHeight: 20, weight: 500 },
-  label: { size: 14, lineHeight: 20, weight: 500 },
-  caption: { size: 13, lineHeight: 20, weight: 400 },
-  meta: { size: 12, lineHeight: 18, weight: 400 }, // minimum UI size
-} as const satisfies Record<string, { size: number; lineHeight: number; weight: Weight }>;
+  display: { size: 48, lineHeight: 60, weight: 800, family: 'display' },
+  h1: { size: 32, lineHeight: 44, weight: 700, family: 'display' },
+  h2: { size: 24, lineHeight: 34, weight: 700, family: 'display' },
+  h3: { size: 18, lineHeight: 28, weight: 600, family: 'text' },
+  body: { size: 16, lineHeight: 27, weight: 400, family: 'text' },
+  bodySmall: { size: 14, lineHeight: 23, weight: 400, family: 'text' },
+  nav: { size: 15, lineHeight: 22, weight: 500, family: 'text' },
+  button: { size: 15, lineHeight: 22, weight: 500, family: 'text' },
+  label: { size: 14, lineHeight: 20, weight: 500, family: 'text' },
+  caption: { size: 13, lineHeight: 20, weight: 400, family: 'text' },
+  meta: { size: 12, lineHeight: 18, weight: 400, family: 'text' }, // minimum UI size
+} as const;
 
 const ARABIC = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/;
 const LATIN = /[A-Za-zÀ-ɏ]/;
@@ -45,7 +48,7 @@ export function detectScript(text: string, fallback: Script = 'ar'): Script {
   return fallback;
 }
 
-/** Splits mixed text into runs so native apps can apply the correct family per run. Neutral chars join the current run. */
+/** Splits mixed text into runs (direction handling in native text views). Neutral chars join the current run. */
 export function segmentByScript(text: string, fallback: Script = 'ar'): { text: string; script: Script }[] {
   const runs: { text: string; script: Script }[] = [];
   let current: Script | null = null;
@@ -60,6 +63,8 @@ export function segmentByScript(text: string, fallback: Script = 'ar'): { text: 
   return runs;
 }
 
-export function nativeFontFor(text: string, weight: Weight = 400, fallback: Script = 'ar'): string {
-  return nativeFonts[detectScript(text, fallback)][weight];
+/** Native text font for a weight (Readex Pro covers both scripts). */
+export function nativeFontFor(_text: string, weight: TextWeight = 400): string {
+  return text[weight];
 }
+export function nativeDisplayFont(weight: 700 | 800 = 700): string { return display[weight]; }

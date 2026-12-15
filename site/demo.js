@@ -24,7 +24,7 @@
     .map((c, i) => ({ id: id(101 + i), username: c[0], display_name: c[1], headline: c[2], bio: null, avatar_key: null, open_to_opportunities: false, account_type: 'company', status: 'active', created_at: ago(90), talent_category_id: null }));
   const profiles = P.concat(CO);
   const art = (seed, w, h, title) => { // abstract artwork as an inline SVG image (allowed by CSP img-src data:)
-    const pal = [['#001D3E', '#FFBD24', '#E8641B'], ['#6B0F2B', '#F4E7EC', '#FFBD24'], ['#F6EEE4', '#001D3E', '#E8641B'], ['#0F3B2E', '#F2C14E', '#F4E7EC'], ['#2B2D42', '#EF8354', '#BFC0C0'], ['#FFF1CC', '#6B0F2B', '#001D3E']][seed % 6];
+    const pal = [['#2F4858', '#86BBD8', '#F6AE2D'], ['#EDE7E3', '#82C0CC', '#16697A'], ['#3D405B', '#E07A5F', '#F4F1DE'], ['#264653', '#2A9D8F', '#E9C46A'], ['#F1FAEE', '#A8DADC', '#457B9D'], ['#0D1B2A', '#778DA9', '#E0E1DD'], ['#606C38', '#FEFAE0', '#DDA15E'], ['#FFCDB2', '#B5838D', '#6D6875']][seed % 8];
     const r = n => ((seed * 9301 + n * 49297) % 233280) / 233280;
     let s = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}'><rect width='${w}' height='${h}' fill='${pal[0]}'/>`;
     for (let i = 0; i < 6; i++) s += `<circle cx='${(r(i) * w) | 0}' cy='${(r(i + 9) * h) | 0}' r='${(40 + r(i + 3) * w / 3) | 0}' fill='${pal[1 + (i % 2)]}' opacity='${(0.35 + r(i + 5) * 0.5).toFixed(2)}'/>`;
@@ -36,7 +36,7 @@
     return { id: id(400 + i), owner_id: o.id, title: t, description: kind === 'text' ? 'نص تجريبي يوضح كيف تظهر الأعمال المكتوبة في وهج، مع فقرة قصيرة عن الفكرة وطريقة التنفيذ.' : 'عمل تجريبي لعرض شكل الصفحة.', kind, visibility: 'public', status: 'published', moderation: i === 11 ? 'removed' : 'active', category_id: o.talent_category_id, image_path: kind === 'image' ? `demo/${i}.svg` : null, thumb_path: null, image_w: kind === 'image' ? w : null, image_h: kind === 'image' ? h : null, image_color: null, media_path: null, link_url: null, created_at: ago(i * 2 + 1), __art: art(i + 1, w, h) }; });
   const user_skills = P.map((p, i) => ({ user_id: p.id, skill_id: SK[i].id, level: ['beginner', 'intermediate', 'advanced', 'expert'][i % 4], description: null, position: 0, archived_at: null, verification_status: i % 3 === 0 ? 'verified' : 'none', skills: null }));
   const work_skills = works.map((w, i) => ({ work_id: w.id, skill_id: SK[i % 8].id }));
-  const opportunities = [['مصور لحملة رمضان', 'freelance', 0], ['مطور واجهات React', 'full_time', 1], ['عازف عود لحفل', 'part_time', 2], ['مصمم هوية لمطعم', 'freelance', 0]]
+  const opportunities = [['مصور لحملة رمضان', 'freelance', 0], ['مطور واجهات React', 'employment', 1], ['عازف عود لحفل', 'collaboration', 2], ['مصمم هوية لمطعم', 'freelance', 0]]
     .map((o, i) => ({ id: id(500 + i), company_id: CO[o[2]].id, title: o[0], description: 'فرصة تجريبية لعرض شكل الفرص في وهج. التفاصيل الكاملة تظهر هنا مع المتطلبات وطريقة التقديم.', type: o[1], arrangement: 'hybrid', location: 'الرياض', deadline: new Date(Date.now() + (10 + i * 5) * 864e5).toISOString().slice(0, 10), status: i === 3 ? 'draft' : 'published', moderation: 'active', created_at: ago(i + 2), updated_at: ago(i + 2) }));
   const applications = [[0, 0, 'submitted'], [1, 3, 'under_review'], [2, 5, 'shortlisted'], [0, 7, 'submitted']].map((a, i) => ({ id: id(600 + i), opportunity_id: opportunities[a[0]].id, applicant_id: P[a[1]].id, cover_note: 'مهتم بالفرصة وأرفقت أعمالي.', work_id: null, status: a[2], created_at: ago(i + 1), updated_at: ago(i + 1) }));
   const company_profiles = CO.map((c, i) => ({ profile_id: c.id, legal_name: c.display_name, industry: ['وكالة إبداعية', 'تقنية', 'موسيقى'][i], website: 'https://example.com', city: 'الرياض', description: 'جهة تجريبية لعرض شكل صفحات الشركات في وهج.', verification_status: i === 2 ? 'pending' : 'verified', verified_at: i === 2 ? null : ago(20), updated_at: ago(5) }));
@@ -44,7 +44,7 @@
   const db = {
     profiles, categories: CAT, skills: SK, works, user_skills, work_skills, opportunities, applications, company_profiles, reports,
     work_likes: works.slice(0, 10).map((w, i) => ({ work_id: w.id, user_id: P[(i + 1) % 8].id, created_at: ago(i) })),
-    work_comments: works.slice(0, 6).map((w, i) => ({ id: id(800 + i), work_id: w.id, author_id: P[(i + 2) % 8].id, body: ['شغل جميل جدًا 👏', 'الألوان رهيبة', 'كيف سويت الإضاءة؟', 'ماشاء الله', 'أبدعت', 'ننتظر الجديد'][i], moderation: 'active', created_at: ago(i) })),
+    work_comments: works.slice(0, 6).map((w, i) => ({ id: id(800 + i), work_id: w.id, author_id: P[(i + 2) % 8].id, body: ['شغل جميل جدًا', 'الألوان رهيبة', 'كيف سويت الإضاءة؟', 'ماشاء الله', 'أبدعت', 'ننتظر الجديد'][i], moderation: 'active', created_at: ago(i) })),
     user_follows: P.slice(1, 6).map(p => ({ follower_id: p.id, followee_id: P[0].id, created_at: ago(3) })).concat(P.slice(2, 5).map(p => ({ follower_id: P[0].id, followee_id: p.id, created_at: ago(2) }))),
     bookmarks: [], boards: [], board_items: [], work_reposts: [], blocks: [], category_follows: [], user_interests: [], saved_candidates: [],
     profile_links: [], profile_locations: [], profile_languages: [], profile_achievements: [], profile_settings: [], languages: [],
@@ -54,7 +54,7 @@
     feedback_requests: [], feedback: [], messages: [], conversations: [],
     platform_settings: [{ key: 'announcement', value: { on: false, ar: '', en: '' } }, { key: 'maintenance', value: { on: false } }, { key: 'features', value: { signups: true, messaging: true, opportunities: true, uploads: true } }],
   };
-  const conv = [[1, ['هلا ريم! شفت شغلك في وهج وعجبني', 'شكرًا فهد 🌟', 'نبي نتعاون في مشروع خط وتصوير؟']], [3, ['مرحبا، عندنا فرصة تناسبك', 'أكيد، أرسل التفاصيل']]];
+  const conv = [[1, ['هلا ريم! شفت شغلك في وهج وعجبني', 'شكرًا فهد', 'نبي نتعاون في مشروع خط وتصوير؟']], [3, ['مرحبا، عندنا فرصة تناسبك', 'أكيد، أرسل التفاصيل']]];
   const convos = conv.map((c, i) => ({ id: id(950 + i), other: P[c[0]], msgs: c[1] }));
   convos.forEach(c => c.msgs.forEach((b, j) => db.messages.push({ id: id(960 + db.messages.length), conversation_id: c.id, sender_id: j % 2 ? ME : c.other.id, body: b, client_id: id(990 + db.messages.length), created_at: ago(1 - j * 0.01) })));
   const notifs = [['follow', 1], ['like', 2], ['comment', 3], ['follow', 4]].map((n, i) => ({ id: id(1000 + i), kind: n[0], created_at: ago(i * 0.3), read_at: null, actor_id: P[n[1]].id, actor_username: P[n[1]].username, actor_display_name: P[n[1]].display_name, actor_avatar_key: null, i_follow_back: false, work_id: n[0] === 'follow' ? null : works[0].id, work_title: n[0] === 'follow' ? null : works[0].title }));

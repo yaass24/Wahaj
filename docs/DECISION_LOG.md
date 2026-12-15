@@ -53,3 +53,9 @@
   - Platform settings: announcement banner, maintenance mode (admins bypass), and feature switches for sign-ups, messaging, opportunities and uploads. The switches are enforced by DB triggers, not only in the UI. New permission `settings.manage` (super_admin only).
   - All admin actions are audited. Admin "reason" uses an inline form, not a browser dialog.
   - Demo mode (`site/demo.js`): the login page has «جرّب وهج بدون حساب» buttons (as talent or as a company). They swap in an in-browser fake client with sample data; nothing reaches the real database. An orange banner and an exit button make the state obvious. The talent demo includes admin access so the panel can be shown. This is not fake public content: only the viewer sees it, in their own tab.
+
+## 2026-12-15 — Official identity redesign (owner request)
+- Palette navy #0B1F3B / burgundy #6B0F2B / sand #E8DCC6 / off-white #F8F7F4 / white; fonts Alexandria + Readex Pro. Supersedes 2026-12-08, 2026-12-09 (WAHAJ Bold) and 2026-12-13 (art identity, Talheen) decisions.
+- Logo kept (approved shape), recoloured fully navy (orange flick and gold star become navy); white variant for dark.
+- Like interaction renamed «وهّج / Spark»; database table `work_likes` unchanged, so all engagement records are preserved.
+- Dark theme follows the OS setting (no new settings UI added).

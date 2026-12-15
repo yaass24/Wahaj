@@ -8,8 +8,8 @@ Bilingual (Arabic/English) talent and skills social + professional network. Flow
 ## Approved business rules
 See `docs/BUSINESS_RULES.md` (BR-01…BR-32). They override any other assumption.
 
-## Approved visual identity (2026-12-08)
-Clean, minimal, content-first. Palette: burgundy #6B0F2B (sidebar, primary, active), white #FFFFFF (~70%), #F7F7F7 secondary, #E5E5E5 borders, #171717 text, #737373 muted, gold #FFBD24 (~1%, sparkle/verification only). **No** cobalt, orange, sage, sand or navy; no gradients, glass, textures, heavy shadows or coloured category cards. Fonts: IBM Plex Sans Arabic / IBM Plex Sans only, self-hosted WOFF2 via the `Wahaj Sans` unicode-range family; weights 400 text, 500 nav/buttons, 600 section headings, 700 main headings (see typography.ts). Lucide outline icons. Do not redesign the logo. Tokens live in `packages/design-tokens` — never hardcode colours in components.
+## Official visual identity (2026-12-15) — supersedes all earlier identity notes
+Read `docs/BRAND_GUIDELINES.md` and `docs/DESIGN_SYSTEM.md`. Navy logo #0B1F3B · burgundy #6B0F2B (desktop sidebar, accents, active, Spark) · sand #E8DCC6 (secondary surfaces) · off-white #F8F7F4 (page) · white (cards). Fonts: Alexandria 700/800 (headings), Readex Pro 400/500/600 (text), self-hosted. Like = «وهّج / Spark» (four-point spark, burgundy when active). Tokens: `packages/design-tokens` + `site/wahaj.css`; never hardcode colours. **Deprecated:** orange JAMRA direction, 2026-12-13 art identity (pencil titles, orange flick, gold sparkle, paper), WAHAJ Bold borders/offset shadows, Talheen and IBM Plex.
 
 ## Architecture
 pnpm monorepo: `apps/web` (Next.js + TS + Tailwind, Cloudflare Workers via OpenNext), `apps/mobile` (Expo + Expo Router; not a WebView), `packages/*` (tokens, shared rules, types, validation, localization, api-client), `supabase/` (Postgres, Auth, Realtime, RLS), Cloudflare R2 for media (private originals, signed URLs).
@@ -37,10 +37,5 @@ See `docs/product/IMPLEMENTATION_TRACKER.md` (permanent tracker, blueprint 2026-
 Final docs in `docs/final/`. Admin permissions require MFA (`aal2`) in the DB (`security_settings.require_admin_mfa`). Website (≥1024px) uses side navigation; phones/PWA use the bottom tab bar.
 
 ## Owner overrides (2026-12-09)
-- Visual identity "WAHAJ Bold": navy #001D3E primary (text, buttons, borders), burgundy #6B0F2B secondary, tints #F4E7EC/#FFF1CC, cream #FCF8F5, 2px borders + hard offset shadow (mirrored in RTL). Supersedes the palette section above; blueprint §06 conflict awaiting confirmation.
-- Work on `product-completion`; never push/merge `main` (production) or publish to stores without explicit approval in the current request.
-
-## Owner override (2026-12-13): art identity
-- The home page's artistic collage style is the project style. Palette from the logo: navy #001D3E, gold #FFBD24, orange flick #E8641B, burgundy #6B0F2B, tints #F4E7EC/#FFF1CC, paper #F6EEE4. Shared rules live in `site/art.css`: pencil titles (`.pc`), the orange title underline, empty-state doodles. Body text stays IBM Plex; decorative effects only on large headings. Keep WCAG AA contrast: do not put #737373 text on paper.
+- Work on a feature branch; never push/merge `main` (production) or publish to stores without explicit approval in the current request.
 - Laptop (≥1024px) and phone layouts are both first-class; check 320/390/768/1280/1440.
-- Talheen (owner-supplied) is the Arabic site font via `site/talheen.css`; Latin, inputs and LTR data stay IBM Plex. Motion: view transitions + scroll reveal, disabled for prefers-reduced-motion.

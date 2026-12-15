@@ -1,4 +1,13 @@
 # Changelog
+## 2026-12-15 — branch `redesign/wahaj-identity` (not merged)
+- New official identity: navy logo, burgundy navigation, sand secondary surfaces, off-white/white workspace. Orange JAMRA / art identity / WAHAJ Bold deprecated and removed.
+- Alexandria + Readex Pro (self-hosted); IBM Plex and Talheen removed.
+- Central design system: `site/wahaj.css` (light/dark tokens + components), `app.css`, `home.css`, `pages.css`; design-tokens package updated for web and native.
+- Logo, favicons, PWA icons (+ maskable), social preview recoloured/created from the approved navy logo.
+- Homepage rebuilt: compact intro with statement, real-artwork mosaic, category filter, masonry feed, talent, opportunities.
+- Desktop burgundy sidebar; mobile tab bar; all app screens, auth, legal and error pages restyled.
+- «وهّج / Spark» replaces the heart: spark icon, burgundy active state, counts, labels, guest prompt (same `work_likes` records).
+- Emoji removed from UI components; accessibility fixes (skip link, field contrast 3:1, focus halo, alert icons, 44px targets).
 ## [RC] 2026-12-10 — branch `release/final` (not merged)
 - Two-step verification (TOTP); admin permissions require MFA in the database.
 - Video, audio and PDF works with signature/size validation, real upload progress and cancel; reposts; suspended-account screen; company onboarding prompt.

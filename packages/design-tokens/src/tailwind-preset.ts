@@ -1,17 +1,17 @@
-import { palette, semantic, radius, breakpoint } from './index';
+import { palette, neutral, semantic, radius, breakpoint } from './index';
 const px = (o: Record<string, number>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, `${v}px`]));
 export default {
   theme: {
     screens: px(breakpoint),
     colors: {
       transparent: 'transparent', current: 'currentColor',
-      burgundy: palette.burgundy, white: palette.white, gold: palette.gold,
-      gray: { 50: palette.gray50, 200: palette.gray200, 500: palette.textMuted, 900: palette.text },
-      primary: { DEFAULT: palette.burgundy, tint: 'rgba(107, 15, 43, 0.08)' },
-      danger: semantic.danger, warning: semantic.warning, success: semantic.success,
+      navy: palette.navy, burgundy: { DEFAULT: palette.burgundy, tint: neutral.burgundyTint, deep: neutral.burgundyDeep },
+      sand: { DEFAULT: palette.sand, soft: neutral.sandSoft }, offwhite: palette.offWhite, white: palette.white,
+      ink: { DEFAULT: neutral.ink, 2: neutral.ink2, 3: neutral.ink3 }, line: { DEFAULT: neutral.line, strong: neutral.lineStrong },
+      success: semantic.success, warning: semantic.warning, danger: semantic.danger,
     },
     borderRadius: { none: '0', ...px(radius) },
-    fontFamily: { sans: ['Wahaj Sans', 'IBM Plex Sans Arabic', 'IBM Plex Sans', 'system-ui', 'sans-serif'] },
-    fontWeight: { normal: '400', medium: '500', semibold: '600', bold: '700' },
+    fontFamily: { display: ['Alexandria', 'Readex Pro', 'system-ui', 'sans-serif'], sans: ['Readex Pro', 'system-ui', 'sans-serif'] },
+    fontWeight: { normal: '400', medium: '500', semibold: '600', bold: '700', extrabold: '800' },
   },
 };

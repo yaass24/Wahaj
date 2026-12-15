@@ -17,7 +17,7 @@ const srv = http.createServer((req, res) => {
   const u = req.url.split('?')[0];
   if (u === '/config.js') return res.end("window.WAHAJ_CONFIG={supabaseUrl:'https://test.supabase.co',supabaseAnonKey:'anon',googleClientId:'test.apps.googleusercontent.com',useGoogleButton:true" + (process.env.CAPTCHA ? ",turnstileSiteKey:'1x00000000000000000000AA'" : '') + "}");
   const f = path.join(root, u === '/' ? 'index.html' : u);
-  if (fs.existsSync(f)) { res.setHeader('content-type', f.endsWith('.html') ? 'text/html' : f.endsWith('.png') ? 'image/png' : 'text/javascript'); return res.end(f.endsWith('.html') ? fs.readFileSync(f).toString().replace(/ integrity="sha384-[^"]+"/g, '') : fs.readFileSync(f)); } // test-only: strip SRI so the mocked client can load
+  if (fs.existsSync(f)) { res.setHeader('content-type', f.endsWith('.html') ? 'text/html' : f.endsWith('.png') ? 'image/png' : f.endsWith('.css') ? 'text/css' : f.endsWith('.woff2') ? 'font/woff2' : 'text/javascript'); return res.end(f.endsWith('.html') ? fs.readFileSync(f).toString().replace(/ integrity="sha384-[^"]+"/g, '') : fs.readFileSync(f)); } // test-only: strip SRI so the mocked client can load
   res.statusCode = 404; res.end();
 }).listen(8787, async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 390, height: 844 } });
