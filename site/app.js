@@ -1756,7 +1756,7 @@ async function vCategory(id){
 
 // ---------- Skill suggestions + per-skill verification (server: 0014) ----------
 let catCache = null;
-async function categories(){ if (!catCache) { const { data } = await sb.from('categories').select('id,name_ar,name_en').eq('is_active', true).order('name_en'); catCache = data || []; } return catCache; }
+async function categories(){ if (!catCache) { const { data } = await sb.from('categories').select('id,name_ar,name_en,position').eq('is_active', true).order('position').order('name_en'); catCache = data || []; } return catCache; }
 const catName = c => c ? (L === 'ar' ? c.name_ar : c.name_en) : '';
 async function suggestForm(box){
   const cats = await categories();

@@ -14,7 +14,7 @@
   const id = n => 'd0000000-0000-4000-8000-' + String(n).padStart(12, '0');
   const ago = d => new Date(Date.now() - d * 864e5).toISOString();
   const ME = mode === 'company' ? id(102) : id(1);
-  const CAT = [['photo', 'تصوير', 'Photography'], ['callig', 'خط عربي', 'Calligraphy'], ['design', 'تصميم', 'Design'], ['code', 'برمجة', 'Programming'], ['music', 'موسيقى', 'Music'], ['draw', 'رسم', 'Drawing'], ['write', 'كتابة', 'Writing']]
+  const CAT = [['photo', 'تصوير', 'Photography'], ['callig', 'خط عربي', 'Calligraphy'], ['design', 'تصميم', 'Design'], ['code', 'برمجة', 'Programming'], ['music', 'موسيقى', 'Music'], ['draw', 'رسم', 'Drawing'], ['write', 'كتابة', 'Writing'], ['other', 'أخرى', 'Other']]
     .map((c, i) => ({ id: id(200 + i), slug: c[0], name_ar: c[1], name_en: c[2], parent_id: null, is_active: true, position: i }));
   const SK = [['تصوير بورتريه', 'Portrait photography', 0], ['خط الثلث', 'Thuluth', 1], ['هوية بصرية', 'Brand identity', 2], ['تطوير واجهات', 'Front-end development', 3], ['عزف عود', 'Oud', 4], ['رسم رقمي', 'Digital painting', 5], ['كتابة قصصية', 'Storytelling', 6], ['تصوير معماري', 'Architectural photography', 0]]
     .map((s, i) => ({ id: id(300 + i), name_ar: s[0], name_en: s[1], category_id: CAT[s[2]].id, is_active: true }));
@@ -84,7 +84,7 @@
       gt(c, v) { st.f.push(r => get(r, c) > v); return api; }, gte(c, v) { st.f.push(r => get(r, c) >= v); return api; }, lt(c, v) { st.f.push(r => get(r, c) < v); return api; }, lte(c, v) { st.f.push(r => get(r, c) <= v); return api; },
       ilike(c, v) { const re = new RegExp('^' + String(v).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*') + '$', 'i'); st.f.push(r => re.test(String(get(r, c) ?? ''))); return api; },
       like(c, v) { return api.ilike(c, v); }, or() { return api; }, not() { return api; }, contains() { return api; }, match(o) { Object.entries(o).forEach(([k, v]) => api.eq(k, v)); return api; }, filter() { return api; }, textSearch() { return api; },
-      order(c, o) { st.ord = [c, !(o && o.ascending === false) ? 1 : -1]; return api; }, range(a, b) { st.from = a; st.to = b; return api; }, limit(n) { st.lim = n; return api; },
+      order(c, o) { (st.ord = st.ord || []).push([c, !(o && o.ascending === false) ? 1 : -1]); return api; }, range(a, b) { st.from = a; st.to = b; return api; }, limit(n) { st.lim = n; return api; },
       insert(p) { st.op = 'insert'; st.payload = p; return api; }, upsert(p) { st.op = 'upsert'; st.payload = p; return api; }, update(p) { st.op = 'update'; st.payload = p; return api; }, delete() { st.op = 'delete'; return api; },
       single() { st.one = 'single'; return api; }, maybeSingle() { st.one = 'maybe'; return api; },
       then(res, rej) { return Promise.resolve().then(run).then(res, rej); },
@@ -101,7 +101,7 @@
       if (st.op === 'insert' || st.op === 'upsert') { const list = (Array.isArray(st.payload) ? st.payload : [st.payload]).map(p => ({ id: p.id || crypto.randomUUID(), created_at: new Date().toISOString(), ...p })); base.unshift(...list); const d = Array.isArray(st.payload) ? list : list[0]; return { data: st.ret || st.one ? d : null, error: null }; }
       if (st.op === 'update') { const hit = rows(); hit.forEach(h => { const r = base.find(x => (x.id && x.id === h.id) || x === h); if (r) Object.assign(r, st.payload); }); return { data: st.one ? hit[0] || null : null, error: null }; }
       if (st.op === 'delete') { const hit = new Set(rows().map(r => r.id)); db[table] = base.filter(r => !hit.has(r.id)); return { data: null, error: null }; }
-      let out = rows(); if (st.ord) { const [c, d] = st.ord; out.sort((a, b) => (a[c] > b[c] ? d : a[c] < b[c] ? -d : 0)); }
+      let out = rows(); if (st.ord) out.sort((a, b) => { for (const [c, d] of st.ord) { if (a[c] > b[c]) return d; if (a[c] < b[c]) return -d; } return 0; });
       const n = out.length; if (st.to !== null) out = out.slice(st.from, st.to + 1); if (st.lim) out = out.slice(0, st.lim);
       if (st.head) return { data: null, count: n, error: null };
       if (st.one) return { data: out[0] || null, error: st.one === 'single' && !out[0] ? { code: 'PGRST116', message: 'not found' } : null, count: st.count ? n : null };

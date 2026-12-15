@@ -1,4 +1,8 @@
 # Changelog
+## 2026-12-16 (Other talent type)
+- Talent types gain «أخرى / Other», always listed last, for talents and hobbies that fit no category.
+- Talent types are now listed in their set order (admin «position»), not alphabetically by the English name.
+- Needs `supabase/patches/2026-12-16-other-category.sql` on production (one row of reference data).
 ## 2026-12-16 (admin panel redesign)
 - Admin panel on laptops (≥1024px): a side menu with an icon per section and live counts for open reports, skill verifications and company verifications, beside the content. Phones keep the scrolling tabs, now with icons and counts.
 - Overview: waiting queues come first as number cards (open reports highlighted in burgundy when there are any), then the 30-day trends, platform figures and security events. Each section shows its own heading.
