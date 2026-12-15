@@ -2,7 +2,7 @@
 
 Talent and skills social and professional network. Arabic and English, web, iOS and Android.
 
-Live: https://wahaj.platformy.workers.dev · Status: web platform complete (release candidate on `release/final`); native apps blocked — see [docs/final/FINAL_PROJECT_REPORT.md](docs/final/FINAL_PROJECT_REPORT.md) and [KNOWN_LIMITATIONS](docs/final/KNOWN_LIMITATIONS.md).
+Live: https://wahaj.pro · Status: web platform complete (release candidate on `release/final`); native apps blocked — see [docs/final/FINAL_PROJECT_REPORT.md](docs/final/FINAL_PROJECT_REPORT.md) and [KNOWN_LIMITATIONS](docs/final/KNOWN_LIMITATIONS.md).
 
 ## Identity
 **لكل موهبة وهج · Every talent has a spark.** Navy logo, burgundy identity, clean white workspace, Alexandria + Readex Pro. See [docs/BRAND_GUIDELINES.md](docs/BRAND_GUIDELINES.md) and [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md). The orange JAMRA direction is deprecated.

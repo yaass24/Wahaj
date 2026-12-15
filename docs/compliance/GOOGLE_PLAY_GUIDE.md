@@ -8,7 +8,7 @@
 2. ادفع رسوم التسجيل وأكمل التحقق من الهوية.
 
 ## 2) توليد ملف التطبيق (مجاني)
-1. افتح **pwabuilder.com** والصق: `https://wahaj.platformy.workers.dev/app.html`
+1. افتح **pwabuilder.com** والصق: `https://wahaj.pro/app.html`
 2. اضغط **Package for stores → Android → Generate**.
    - Package ID المقترح: `dev.platformy.wahaj` (ثابت للأبد بعد النشر — غيّره قبل أول رفع إن أردت).
    - App name: `وهج | WAHAJ` · Launcher name: `وهج`
@@ -19,14 +19,14 @@
 ## 3) إنشاء التطبيق في Play Console
 - App name: وهج | WAHAJ · Default language: العربية · App · Free.
 - **Policy → App content** (الإجابات الجاهزة):
-  - Privacy policy: `https://wahaj.platformy.workers.dev/privacy.html`
+  - Privacy policy: `https://wahaj.pro/privacy.html`
   - App access: يتطلب تسجيل دخول → أنشئ حساب مراجعة تجريبي وأعط بياناته هنا.
   - Ads: لا يحتوي إعلانات.
   - Content rating: شبكة اجتماعية، محتوى ينشئه المستخدمون، تواصل بين المستخدمين = نعم، مشاركة الموقع = لا.
   - Target audience: 18+ فقط.
   - Data safety: انظر القسم 5.
-  - Account deletion URL: `https://wahaj.platformy.workers.dev/delete-account.html`
-  - Child Safety Standards URL: `https://wahaj.platformy.workers.dev/child-safety.html` · جهة الاتصال: بريد الدعم.
+  - Account deletion URL: `https://wahaj.pro/delete-account.html`
+  - Child Safety Standards URL: `https://wahaj.pro/child-safety.html` · جهة الاتصال: بريد الدعم.
 - **Store listing**: انظر `STORE_LISTING_AR.md` و`STORE_LISTING_EN.md`. صور الشاشة: من التطبيق الحقيقي (لا صور وهمية).
 
 ## 4) الاختبار المغلق (للحساب الشخصي الجديد)
