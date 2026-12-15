@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-15 (Al-Ahsa ornaments)
+- Ornaments redrawn in an Al-Ahsa gypsum style: triangle bands, petal-arch bands, four-leaf tile lattice and medallions, flower dividers.
 ## 2026-12-15 (ornaments)
 - Brought back decorative warmth (زخارف): geometric Arabic ornament layer in the brand palette (8-point star lattice, burgundy/sand border strip under headers and around bands, rosettes, heading dividers, gold star accents from the logo), lattice on the burgundy nav and auth panel, illustrated empty states, CSS-only scroll reveal (off for reduced motion). Decorative only, hidden in forced-colors.
 ## 2026-12-15 — profile designer (branch `feat/profile-designer`)

@@ -35,4 +35,5 @@ Four-point spark (the star from the logo). Inactive: outline, neutral. Active: f
 Confident, encouraging, professional, approachable. Arabic first and natural (not translated); English is a full parallel. No emojis in interface components, few exclamation marks.
 
 ## Ornament (زخارف)
+Style: original motifs inspired by Al-Ahsa gypsum (جص أحسائي) ornament: sawtooth triangle bands, petal arches with four-petal flowers, framed four-leaf tiles, four-leaf medallions. Drawn from scratch, not copied from any pack.
 Geometric Arabic motifs drawn in brand colours only: 8-point khatam star, star lattice (sand on burgundy, faint burgundy on light), burgundy border strip with sand stars, rosette, line-star-line heading divider. Gold #F2A300 (logo star) is for small star accents only. Ornaments are decorative pseudo-elements/backgrounds, never carry meaning, never sit behind body text at more than 16% strength, and are hidden in forced-colors. Tokens: `--orn-*` in `site/wahaj.css`.
