@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-15 (ornaments)
+- Brought back decorative warmth (زخارف): geometric Arabic ornament layer in the brand palette (8-point star lattice, burgundy/sand border strip under headers and around bands, rosettes, heading dividers, gold star accents from the logo), lattice on the burgundy nav and auth panel, illustrated empty states, CSS-only scroll reveal (off for reduced motion). Decorative only, hidden in forced-colors.
 ## 2026-12-15 (later)
 - Light theme by default with a day/night toggle; stronger burgundy (mobile tab bar, auth panel, How it works, active filters).
 - Logo star restored to its original gold/yellow in all logo, icon and PWA assets (lettering stays navy).

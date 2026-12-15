@@ -8,7 +8,7 @@
 .hd-nav{display:flex;gap:4px;margin-inline-start:12px}
 .hd-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--r-sm);color:var(--text-2);text-decoration:none;font-weight:500;font-size:.9375rem}
 .hd-nav a:hover{color:var(--accent);background:var(--accent-tint)}
-.hd{border-top:4px solid var(--wj-burgundy)}
+.hd{border-top:0}
 .acts{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
 .acts .av2,.acts .mono{width:28px;height:28px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--wj-sand);color:var(--wj-navy);font-weight:700;font-size:.8125rem}
 @media (max-width:860px){.hd-nav{display:none}}
@@ -128,3 +128,31 @@ html[dir=rtl] .how li{padding:var(--s-5) 0 var(--s-5) var(--s-5)}
 .ft nav a:hover{color:var(--accent);text-decoration:underline}
 .ft small{color:var(--text-3)}
 body.signed .join{display:none}
+
+/* ===== Ornament (زخارف), owner 2026-12-15 ===== */
+.intro{position:relative;isolation:isolate;overflow-x:clip}
+body{overflow-x:clip}
+.intro::before{content:"";position:absolute;z-index:-1;inset:0 0 0 auto;width:min(60%,720px);background:var(--orn-lattice-burg) 0 0/48px 48px;-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent);mask-image:radial-gradient(closest-side,#000 30%,transparent)}
+html[dir=rtl] .intro::before{inset:0 auto 0 0}
+.hero em{background:linear-gradient(transparent 64%,var(--surface-sand) 64% 92%,transparent 92%);padding-inline:.08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mosaic{position:relative}
+.mosaic::before{content:"";position:absolute;z-index:-1;width:46%;aspect-ratio:1;inset-inline-end:-9%;top:-9%;background:var(--orn-rosette) center/contain no-repeat;pointer-events:none}
+.mosaic::after{content:"";position:absolute;width:36px;height:36px;inset-inline-start:-14px;bottom:-14px;background:var(--wj-gold);-webkit-mask:var(--ic-spark) center/contain no-repeat;mask:var(--ic-spark) center/contain no-repeat;pointer-events:none}
+.kick::before{background:var(--wj-gold)}
+.sec-h h2::after,.how h2::after,.join h2::after{content:"";display:block;width:96px;height:16px;margin-top:10px;background:var(--accent);-webkit-mask:var(--orn-divider) center/contain no-repeat;mask:var(--orn-divider) center/contain no-repeat}
+.cats .sec-h h2::after{width:72px;height:12px;margin-top:6px}
+.how h2::after{background:var(--wj-sand)}
+.join h2::after{margin-inline:auto;margin-top:14px}
+.how{position:relative;background:var(--wj-burgundy) var(--orn-lattice-sand) 0 0/48px 48px}
+.how::before,.how::after{content:"";position:absolute;inset-inline:0;height:12px;background:var(--wj-navy) var(--orn-strip-sand) center/24px 12px repeat-x}
+.how::before{top:0}.how::after{bottom:0}
+.how li::before{display:grid;place-items:center;width:44px;height:44px;margin-bottom:6px;background:var(--orn-star8-sand) center/contain no-repeat;color:var(--wj-burgundy);font-size:.8125rem}
+.tl a{position:relative;overflow:hidden}
+.tl a::after{content:"";position:absolute;width:56px;height:56px;inset-inline-end:-18px;top:-18px;background:var(--accent);opacity:.12;-webkit-mask:var(--orn-rosette-mask) center/contain no-repeat;mask:var(--orn-rosette-mask) center/contain no-repeat}
+.join{position:relative;isolation:isolate;overflow:hidden;border-top:0;margin-block:var(--s-12);background:var(--surface-sand) var(--orn-lattice-burg) 0 0/48px 48px;border-radius:var(--r-xl);max-width:min(1184px,calc(100% - 32px))}
+.join::before,.join::after{content:"";position:absolute;z-index:-1;width:clamp(140px,22vw,260px);aspect-ratio:1;top:50%;background:var(--accent);opacity:.22;-webkit-mask:var(--orn-rosette-mask) center/contain no-repeat;mask:var(--orn-rosette-mask) center/contain no-repeat}
+.join::before{inset-inline-start:0;transform:translate(-40%,-50%)}.join::after{inset-inline-end:0;transform:translate(40%,-50%)}
+html[dir=rtl] .join::before{transform:translate(40%,-50%)}html[dir=rtl] .join::after{transform:translate(-40%,-50%)}
+.join p{color:var(--text)}
+.ft{border-top:0}
+@media (forced-colors:active){.intro::before,.mosaic::before,.mosaic::after,.sec-h h2::after,.how h2::after,.join h2::after,.how::before,.how::after,.tl a::after,.join::before,.join::after{display:none}}
