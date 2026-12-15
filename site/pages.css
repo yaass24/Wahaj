@@ -33,3 +33,4 @@ main>h1::after{content:"";display:block;width:96px;height:16px;margin-top:12px;b
 .err-page main>h1::after{margin-inline:auto}
 main>h1::after{width:72px;height:12px;opacity:.55}
 .err-code::before{display:none}
+main>h1::after{opacity:.35}

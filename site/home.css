@@ -207,3 +207,10 @@ html[dir=rtl] .join::before{transform:translate(40%,-50%)}html[dir=rtl] .join::a
  .sl .sec-h,.sl .how li,.sl .feed>.card,.sl .tl>li,.sl .ol>li{animation:none}
 }
 @media (max-width:860px){.intro{min-height:0}}
+/* Lighter still (owner 2026-12-15): earlier 8-point star shapes, very quiet */
+.sec-h h2::after,.join h2::after{opacity:.35}
+.mosaic>*:nth-child(1):empty::after{inset:30%;opacity:.22}
+/* Calm geometric shapes in the empty hero tiles (owner: "go back to the shapes") */
+.mosaic>*:nth-child(2):empty{background:radial-gradient(circle at 72% 120%,var(--wj-burgundy) 0 38%,transparent 38.5%),var(--surface-sand)}
+.mosaic>*:nth-child(3):empty{background:radial-gradient(circle at 50% 100%,var(--wj-sand) 0 42%,transparent 42.5%),radial-gradient(circle at 78% 22%,var(--wj-gold) 0 9%,transparent 9.5%),var(--wj-navy)}
+.mosaic>*:nth-child(4):empty{background:radial-gradient(circle at 0 0,var(--wj-navy) 0 62%,transparent 62.5%),var(--surface-sand)}
