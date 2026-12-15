@@ -1,19 +1,15 @@
+/* Generated from src/index.ts — keep in sync. The web app's full token sheet is site/wahaj.css. */
 @import './fonts.css';
-/* Generated from src/index.ts — keep in sync. No gradients, glass, textures or heavy shadows. */
 :root {
-  --wj-burgundy: #6B0F2B; --wj-white: #FFFFFF; --wj-gray-50: #F7F7F7; --wj-gray-200: #E5E5E5;
-  --wj-text: #171717; --wj-text-muted: #737373; --wj-gold: #FFBD24;
-  --wj-primary-tint: rgba(107, 15, 43, 0.08); --wj-sidebar-active: rgba(255, 255, 255, 0.14);
-  --wj-danger: #B42318; --wj-warning: #B54708; --wj-success: #067647;
-  --wj-radius-sm: 6px; --wj-radius-md: 10px; --wj-radius-lg: 16px;
-  --wj-shadow-sm: 0 1px 2px rgba(23,23,23,0.06); --wj-shadow-overlay: 0 8px 24px rgba(23,23,23,0.12);
-  --wj-font: 'Wahaj Sans', 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
-  --wj-fw-regular: 400; --wj-fw-medium: 500; --wj-fw-semibold: 600; --wj-fw-bold: 700;
+  --wj-navy: #0B1F3B; --wj-burgundy: #6B0F2B; --wj-sand: #E8DCC6; --wj-offwhite: #F8F7F4; --wj-white: #FFFFFF;
+  --wj-ink: #0B1F3B; --wj-ink-2: #4A5568; --wj-ink-3: #5F6B7A; --wj-line: #E4E0D8; --wj-line-strong: #C9C2B4; --wj-field: #8C94A1;
+  --wj-success: #1D6B45; --wj-warning: #7A5200; --wj-error: #B42318;
+  --wj-radius-xs: 4px; --wj-radius-sm: 8px; --wj-radius-md: 10px; --wj-radius-lg: 14px; --wj-radius-xl: 20px;
+  --wj-shadow-pop: 0 1px 2px rgba(11,31,59,.06), 0 8px 24px rgba(11,31,59,.10);
+  --wj-font-display: 'Alexandria', 'Readex Pro', system-ui, sans-serif;
+  --wj-font-text: 'Readex Pro', system-ui, sans-serif;
 }
-body { font-family: var(--wj-font); font-weight: 400; font-size: 16px; line-height: 1.625; }
-h1, .wj-h1 { font-weight: 700; font-size: 28px; line-height: 1.43; }
-h2, .wj-h2, h3, .wj-h3 { font-weight: 600; }
-nav, button, .wj-btn, .wj-nav { font-weight: 500; }
-.wj-logo { font-family: initial; } /* the logo is an image; UI fonts never replace it */
-:focus-visible { outline: 2px solid var(--wj-burgundy); outline-offset: 2px; }
+body { font-family: var(--wj-font-text); font-weight: 400; font-size: 16px; line-height: 1.7; color: var(--wj-ink); background: var(--wj-offwhite); }
+h1, h2, .wj-display { font-family: var(--wj-font-display); font-weight: 700; line-height: 1.35; }
+:focus-visible { outline: 2px solid var(--wj-navy); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

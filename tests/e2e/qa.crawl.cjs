@@ -7,7 +7,7 @@ const pages = ['/', '/app.html', '/privacy.html', '/terms.html', '/delete-accoun
 const widths = [320, 375, 390, 430, 768, 1024, 1280, 1440];
 const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split('?')[0].split('#')[0]); if (u === '/') u = '/index.html';
   const f = path.join(root, u); const ok = f.startsWith(root) && fs.existsSync(f) && fs.statSync(f).isFile();
-  r.statusCode = ok ? 200 : 404; r.setHeader('content-type', /\.html$|^\/does/.test(ok ? f : '.html') ? 'text/html; charset=utf-8' : /\.js$/.test(f) ? 'text/javascript' : 'image/png');
+  r.statusCode = ok ? 200 : 404; r.setHeader('content-type', /\.html$|^\/does/.test(ok ? f : '.html') ? 'text/html; charset=utf-8' : /\.js$/.test(f) ? 'text/javascript' : /\.css$/.test(f) ? 'text/css' : /\.woff2$/.test(f) ? 'font/woff2' : 'image/png');
   { const ff = ok ? f : path.join(root, '404.html'); r.end(/\.html$/.test(ff) ? fs.readFileSync(ff).toString().replace(/ integrity="sha384-[^"]+"/g, '') : fs.readFileSync(ff)); } }).listen(8790, run);
 async function run(){
   const b = await chromium.launch(); const issues = []; let checks = 0; const linkSet = new Set();
