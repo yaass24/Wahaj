@@ -189,3 +189,28 @@ html[dir=rtl] .join::before{transform:translate(40%,-50%)}html[dir=rtl] .join::a
 .mosaic>*:nth-child(5):empty::after{display:none}
 .mosaic::after{display:none}
 .mosaic>*:nth-child(2):empty,.mosaic>*:nth-child(4):empty{background:var(--surface-sand)}.mosaic>*:nth-child(4):empty::after{display:none}
+
+/* ===== Slide-like section flow (owner 2026-12-15: "transition like PowerPoint, page to page, downward") =====
+   Sections snap into place and rise in as they arrive. Motion only when the user allows it; content is never hidden without JS. */
+@media (prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:72px}
+ main>section,.ft{scroll-snap-align:start}
+ .intro{min-height:calc(100svh - 72px)}
+ .how{display:flex;align-items:center;min-height:calc(100svh - 72px)}.how-in{width:100%}
+ .join{min-height:min(70svh,640px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+ .sl{opacity:0;transform:translateY(64px);transition:opacity .7s ease,transform .9s cubic-bezier(.16,.84,.24,1)}
+ .sl.in{opacity:1;transform:none}
+ .sl .sec-h,.sl .how-in>h2,.sl .intro-tx,.sl .mosaic{transition:opacity .7s ease .12s,transform .9s cubic-bezier(.16,.84,.24,1) .12s}
+ .sl:not(.in) .sec-h,.sl:not(.in) .intro-tx{opacity:0;transform:translateY(24px)}
+ .sl:not(.in) .mosaic{opacity:0;transform:translateY(40px) scale(.98)}
+ .sl .mosaic{transition-delay:.25s}
+ .sl .sec-h,.sl .how li,.sl .feed>.card,.sl .tl>li,.sl .ol>li{animation:none}
+}
+@media (max-width:860px){.intro{min-height:0}}
+/* Lighter still (owner 2026-12-15): earlier 8-point star shapes, very quiet */
+.sec-h h2::after,.join h2::after{opacity:.35}
+.mosaic>*:nth-child(1):empty::after{inset:30%;opacity:.22}
+/* Calm geometric shapes in the empty hero tiles (owner: "go back to the shapes") */
+.mosaic>*:nth-child(2):empty{background:radial-gradient(circle at 72% 120%,var(--wj-burgundy) 0 38%,transparent 38.5%),var(--surface-sand)}
+.mosaic>*:nth-child(3):empty{background:radial-gradient(circle at 50% 100%,var(--wj-sand) 0 42%,transparent 42.5%),radial-gradient(circle at 78% 22%,var(--wj-gold) 0 9%,transparent 9.5%),var(--wj-navy)}
+.mosaic>*:nth-child(4):empty{background:radial-gradient(circle at 0 0,var(--wj-navy) 0 62%,transparent 62.5%),var(--surface-sand)}

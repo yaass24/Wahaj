@@ -96,3 +96,11 @@ else{
   .then(({data})=>{opps=data||[];paintOpps()},()=>{opps=[];paintOpps()});
  sb.auth.getSession().then(({data})=>{if(data.session)location.replace('/app.html')}).catch(()=>{});
 }
+
+/* Slide-like section entrance (respects reduced motion; without JS or IntersectionObserver everything stays visible) */
+(function(){
+ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const secs=[...document.querySelectorAll('main>section')];
+ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+ for(const s of secs){s.classList.add('sl');io.observe(s)}
+})();

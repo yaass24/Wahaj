@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-15 (home slide transitions)
+- Ornaments lighter still: back to the earlier 8-point star shapes at low strength; empty hero tiles use calm geometric shapes (arc, sun, quarter circle) in brand colours.
+- Homepage moves section to section like slides: soft scroll snapping, full-height intro and How it works, sections rise in as they arrive. Off for reduced motion; content stays visible without JS.
 ## 2026-12-15 (calmer ornaments)
 - Restraint pass: ornaments cut back for a formal look. Header band is a thin solid burgundy line; patterns removed from navigation, auth panel, How it works, join, footer and covers; hero tiles are solid brand colours with one quiet medallion; heading dividers are smaller and softer.
 ## 2026-12-15 (hero ornament panels)
