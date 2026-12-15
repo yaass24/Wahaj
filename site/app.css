@@ -288,7 +288,7 @@ a.stile:hover{border-color:var(--text-3)}
 /* ---------- Sign in / sign up (website: brand panel + form) ---------- */
 .auth-art{display:none}
 @media (min-width:1024px){
-  .shell:not(.navd)>main#view.v-auth{max-width:1120px;width:calc(100% - 64px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);padding:0;margin:var(--s-8) auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;min-height:calc(100vh - var(--header-h) - 64px)}
+  .shell:not(.navd)>main#view.v-auth{max-width:1120px;width:calc(100% - 64px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);padding:0;margin:var(--s-5) auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;height:calc(100svh - var(--header-h) - 2*var(--s-5) - 8px);min-height:440px}
   .v-auth .auth-art{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s-8);padding:var(--s-12) var(--s-10);background:var(--wj-burgundy);color:#fff}
   .v-auth .aa-logo{height:44px;width:auto;align-self:flex-start}
   #view .auth-art h2{font-family:var(--font-display);font-weight:800;font-size:clamp(2rem,1.2rem + 1.8vw,3rem);line-height:1.25;margin:0;color:#fff}
@@ -298,7 +298,7 @@ a.stile:hover{border-color:var(--text-3)}
   .v-auth .auth-art li{display:flex;gap:10px;align-items:flex-start}
   .v-auth .auth-art li::before{content:"";flex:none;width:14px;height:14px;margin-top:5px;background:var(--wj-sand);-webkit-mask:var(--ic-spark) center/contain no-repeat;mask:var(--ic-spark) center/contain no-repeat}
   .v-auth .auth-art small{font-size:var(--fs-meta);color:rgba(255,255,255,.82)}
-  .v-auth .auth-form{padding:var(--s-10) clamp(32px,4vw,64px);max-width:600px;width:100%;justify-self:center;align-self:center}
+  .v-auth .auth-form{padding:var(--s-8) clamp(32px,4vw,64px);max-width:600px;width:100%;justify-self:center;align-self:center;max-height:100%;overflow-y:auto}
   .v-auth #f:has(#dn){display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
   .v-auth #f:has(#dn)>*{grid-column:1/-1}
   .v-auth #f:has(#dn)>label.f{grid-column:auto;align-self:start}
