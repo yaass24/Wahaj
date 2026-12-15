@@ -74,3 +74,6 @@
 - Queue counts in the menu come from `admin_platform_stats` (already used by the overview); a failed call simply hides the counts.
 - Overview order: queues → 30-day trends → platform figures → security events, so pending work is seen first.
 
+## 2026-12-16 — «أخرى / Other» talent type (owner: «والهوايات مادري مواهب نحط اخرى»)
+- One new category row `other` (position 999) so anyone whose talent or hobby fits no category can still pick a type. Migration 0027 is data only.
+- Category lists now follow `position` (then English name), so «Other» stays last in Arabic and English and admins control the order.

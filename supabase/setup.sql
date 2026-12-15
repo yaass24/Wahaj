@@ -2825,6 +2825,14 @@ grant update (profile_design) on public.profiles to authenticated;
 -- added in 0019/0020 without a SELECT grant, so covers and templates could never load for anyone; fixed here.
 grant select (profile_design, profile_template, cover_key) on public.profiles to anon, authenticated;
 
+-- ===== supabase/migrations/20261216000100_other_category.sql
+-- WAHAJ — 0027: «أخرى / Other» talent type (owner 2026-12-16: «والهوايات مادري مواهب نحط اخرى»).
+-- Data only: one reference row in public.categories, placed last. No table, column, grant or policy changes.
+-- Safe to run more than once: an existing 'other' row (for example one an admin added by hand) is left as it is.
+insert into public.categories (slug, name_ar, name_en, icon, position)
+values ('other', 'أخرى', 'Other', 'sparkles', 999)
+on conflict (slug) do nothing;
+
 -- ===== starter taxonomy (safe reference data, no personal info)
 insert into public.categories (slug, name_ar, name_en, icon, position) values
  ('art','الفن والرسم','Art & illustration','palette',1),
@@ -2836,7 +2844,8 @@ insert into public.categories (slug, name_ar, name_en, icon, position) values
  ('science','العلوم والبحث','Science & research','flask-conical',7),
  ('sports','الرياضة واللياقة','Sports & fitness','dumbbell',8),
  ('crafts','الحرف اليدوية','Crafts & handmade','scissors',9),
- ('business','الأعمال وريادة الأعمال','Business & entrepreneurship','briefcase',10)
+ ('business','الأعمال وريادة الأعمال','Business & entrepreneurship','briefcase',10),
+ ('other','أخرى','Other','sparkles',999)
 on conflict (slug) do nothing;
 insert into public.skills (category_id, slug, name_ar, name_en)
 select c.id, v.slug, v.ar, v.en from (values

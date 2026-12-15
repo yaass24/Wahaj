@@ -92,4 +92,4 @@ F-01..F-07 fixed (see SECURITY_AUDIT_REPORT.md). Evidence: DB 208 PASS, e2e 65 P
   - Sample images are inline SVG data URIs.
   - No secrets are involved. A visible banner and an exit control are shown.
 - Admin panel redesign (2026-12-16): presentation-only change in `site/app.js` and `site/app.css`. No new tables, functions, grants or RPCs; tabs are still filtered by `has_admin_permission` and every action is still authorised in the database. Menu counts reuse `admin_platform_stats`. Values are escaped and counts are numeric. Secret scan, unit tests and i18n pass; the local Postgres RLS suite did not run in this environment (no Postgres server), and nothing in the database changed.
-
+- Other talent type (2026-12-16): migration 0027 inserts one reference row into `public.categories` (`on conflict do nothing`). No table, column, grant, policy or function change; existing `categories_read` RLS and table grants apply. The app now also reads `categories.position`, which is already covered by the table-level SELECT grant. The local Postgres suite could not run in this environment (no Postgres server).
