@@ -88,7 +88,7 @@
 
   /* Layout */
   --tap:44px;
-  --header-h:76px;
+  --header-h:68px;
   --sidebar-w:clamp(224px,17vw,264px);
   color-scheme:light;
 }
@@ -285,3 +285,7 @@ a.chip:hover,button.chip:hover,label.chip:hover{border-color:var(--text-3)}
  @keyframes wj-rv{from{opacity:0;transform:translateY(24px)}}
 }}
 @media (forced-colors:active){.orn-strip,.hd::before,.shell>header::before,body>header::before,.ft::before,.orn-div{display:none}.empty::before{display:none}}
+/* Restraint pass (owner 2026-12-15): only the thin header band stays; footer arch band removed */
+.ft::before{display:none}
+.hd::before,.shell>header::before,body>header::before{height:4px;background:var(--wj-burgundy)}
+.shell>header{padding-top:12px}body>header{padding-top:12px}
