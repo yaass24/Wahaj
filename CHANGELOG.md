@@ -1,4 +1,8 @@
 # Changelog
+## 2026-12-15 (design QA)
+- File pickers are now in the page language (native control showed English in Arabic UI).
+- Profile action buttons line up (stray top margin on the second button in each row).
+- Company profile no longer shows its name twice; the name is the page heading.
 ## 2026-12-15 (home slide transitions)
 - Ornaments lighter still: back to the earlier 8-point star shapes at low strength; empty hero tiles use calm geometric shapes (arc, sun, quarter circle) in brand colours.
 - Homepage moves section to section like slides: soft scroll snapping, full-height intro and How it works, sections rise in as they arrive. Off for reduced motion; content stays visible without JS.

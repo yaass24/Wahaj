@@ -24,7 +24,7 @@ h1{font-size:var(--fs-h1);margin-bottom:6px}
 .or{display:flex;align-items:center;gap:12px;color:var(--text-3);font-size:var(--fs-meta);margin:var(--s-5) 0}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
-.row>.btn,.row .btn+.btn{margin:0}
+#view .row>.btn,#view .row .btn+.btn{margin:0}
 #view .btn{width:100%}
 #view .btn+.btn{margin-top:10px}
 #view a:not(.btn):not(.navi):not(.wcard):not(.tab):not(.chip):not(.act):not(.stile):not(.statlink):not(.prow):not(.crow){color:var(--accent)}
@@ -526,3 +526,10 @@ body.has-tabs .pd-bar{bottom:calc(64px + env(safe-area-inset-bottom))}
 .tabbar,.shell>.tabbar{background-image:none}
 @media (min-width:1024px){.v-auth .auth-art{background-image:none}.v-auth .auth-art::after{display:none}}
 .coverwrap{background-image:none}
+
+/* QA 2026-12-15: custom file picker (native control showed English text in Arabic UI) */
+.fpick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.fpick .btn{margin:0!important;cursor:pointer;width:auto!important;flex:none}
+.fpick .fname{color:var(--text-2);font-size:var(--fs-small);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.fpick input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.fpick:focus-within .btn{outline:2px solid var(--focus);outline-offset:2px}
