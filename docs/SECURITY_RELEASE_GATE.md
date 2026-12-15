@@ -37,6 +37,7 @@ Shim ≠ real Supabase: auth.uid() simulated, Storage reduced to its RLS table. 
 | SEC-30 | No privileged creds in frontend | PASS | only publishable key |
 | SEC-31 | No privileged creds in git history | PASS | history scan |
 | SEC-32 | CI least privilege | PARTIAL | `contents: read`; actions pinned by tag, not SHA |
+| SEC-35 | Profile design cannot store arbitrary content | PASS | 0026 CHECK: enumerated values only; RLS tests (unknown keys, free colours, non-uuid featured, other user, anon) |
 | SEC-33 | Security checks before prod deploy | PARTIAL | CI runs on PR; Cloudflare deploys main independently → owner approval process |
 | SEC-34 | DB regression tests pass | PASS | 75/75 |
 | SEC-35 | Real PostgREST integration tests | BLOCKED | |

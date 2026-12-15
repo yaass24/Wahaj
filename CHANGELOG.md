@@ -1,6 +1,9 @@
 # Changelog
 ## 2026-12-15 (ornaments)
 - Brought back decorative warmth (زخارف): geometric Arabic ornament layer in the brand palette (8-point star lattice, burgundy/sand border strip under headers and around bands, rosettes, heading dividers, gold star accents from the logo), lattice on the burgundy nav and auth panel, illustrated empty states, CSS-only scroll reveal (off for reduced motion). Decorative only, hidden in forced-colors.
+## 2026-12-15 — profile designer (branch `feat/profile-designer`)
+- «صمّم ملفك»: 6 ready templates + tone, header, works layout, section order/visibility, featured work, live phone/desktop preview.
+- Wide laptop layout for public talent profiles; covers now load (missing SELECT grant fixed in 0026).
 ## 2026-12-15 (later)
 - Light theme by default with a day/night toggle; stronger burgundy (mobile tab bar, auth panel, How it works, active filters).
 - Logo star restored to its original gold/yellow in all logo, icon and PWA assets (lettering stays navy).
