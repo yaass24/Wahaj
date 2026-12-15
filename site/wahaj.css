@@ -88,7 +88,7 @@
 
   /* Layout */
   --tap:44px;
-  --header-h:64px;
+  --header-h:76px;
   --sidebar-w:clamp(224px,17vw,264px);
   color-scheme:light;
 }
@@ -247,3 +247,36 @@ a.chip:hover,button.chip:hover,label.chip:hover{border-color:var(--text-3)}
 /* Day / night toggle */
 .themeb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .themeb:empty{min-width:var(--tap)}
+
+/* ===== Ornament layer (زخارف) — owner 2026-12-15: bring back the decorative warmth.
+   Geometric Arabic motifs (8-point khatam star, lattice, border strip, rosette) drawn in the brand palette.
+   Purely decorative: pseudo-elements/backgrounds only, never carry meaning, hidden in forced-colors. Gold only for star accents (from the logo). */
+:root{
+  --wj-gold:#F2A300;
+  --orn-lattice-sand:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23E8DCC6' stroke-opacity='0.16' stroke-width='1.3'%3E%3Crect x='12' y='12' width='24' height='24'/%3E%3Crect x='12' y='12' width='24' height='24' transform='rotate(45 24 24)'/%3E%3Ccircle cx='24' cy='24' r='5'/%3E%3Cpath d='M24 0v7M24 41v7M0 24h7M41 24h7M0 0l12 12M48 0L36 12M0 48l12-12M48 48L36 36'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-lattice-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='1' stroke-width='1.3'%3E%3Crect x='12' y='12' width='24' height='24'/%3E%3Crect x='12' y='12' width='24' height='24' transform='rotate(45 24 24)'/%3E%3Ccircle cx='24' cy='24' r='5'/%3E%3Cpath d='M24 0v7M24 41v7M0 24h7M41 24h7M0 0l12 12M48 0L36 12M0 48l12-12M48 48L36 36'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-strip-sand:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cg fill='%23E8DCC6'%3E%3Cpath d='M0 1.2h28v.9H0zM0 11.9h28v.9H0z'/%3E%3Crect x='10.5' y='3.5' width='7' height='7'/%3E%3Crect x='10.5' y='3.5' width='7' height='7' transform='rotate(45 14 7)'/%3E%3Ccircle cx='0' cy='7' r='1.6'/%3E%3Ccircle cx='28' cy='7' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-strip-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cg fill='%23000'%3E%3Cpath d='M0 1.2h28v.9H0zM0 11.9h28v.9H0z'/%3E%3Crect x='10.5' y='3.5' width='7' height='7'/%3E%3Crect x='10.5' y='3.5' width='7' height='7' transform='rotate(45 14 7)'/%3E%3Ccircle cx='0' cy='7' r='1.6'/%3E%3Ccircle cx='28' cy='7' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-divider:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 16'%3E%3Cg fill='%23000'%3E%3Cpath d='M0 7.3h34v1.4H0zM62 7.3h34v1.4H62z'/%3E%3Crect x='42' y='2' width='12' height='12'/%3E%3Crect x='42' y='2' width='12' height='12' transform='rotate(45 48 8)'/%3E%3Ccircle cx='36' cy='8' r='2'/%3E%3Ccircle cx='60' cy='8' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-rosette:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='70' fill='%23E8DCC6'/%3E%3Cg fill='none' stroke='%236B0F2B' stroke-width='3'%3E%3Crect x='40' y='40' width='120' height='120'/%3E%3Crect x='40' y='40' width='120' height='120' transform='rotate(45 100 100)'/%3E%3Ccircle cx='100' cy='100' r='94'/%3E%3Ccircle cx='100' cy='100' r='30'/%3E%3C/g%3E%3Cg fill='%230B1F3B'%3E%3Crect x='86' y='86' width='28' height='28'/%3E%3Crect x='86' y='86' width='28' height='28' transform='rotate(45 100 100)'/%3E%3C/g%3E%3Cpath fill='%23F2A300' d='M168 18c1.4 12.3 7.7 18.6 20 20-12.3 1.4-18.6 7.7-20 20-1.4-12.3-7.7-18.6-20-20 12.3-1.4 18.6-7.7 20-20z'/%3E%3C/svg%3E");
+  --orn-rosette-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.5'%3E%3Crect x='40' y='40' width='120' height='120'/%3E%3Crect x='40' y='40' width='120' height='120' transform='rotate(45 100 100)'/%3E%3Ccircle cx='100' cy='100' r='94'/%3E%3Ccircle cx='100' cy='100' r='30'/%3E%3Ccircle cx='100' cy='100' r='84' stroke-dasharray='2 8'/%3E%3C/g%3E%3Cg%3E%3Crect x='88' y='88' width='24' height='24'/%3E%3Crect x='88' y='88' width='24' height='24' transform='rotate(45 100 100)'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-star8:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='5' width='14' height='14'/%3E%3Crect x='5' y='5' width='14' height='14' transform='rotate(45 12 12)'/%3E%3C/svg%3E");
+  --orn-empty:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 110'%3E%3Ccircle cx='72' cy='58' r='40' fill='%23E8DCC6'/%3E%3Cg fill='none' stroke='%236B0F2B' stroke-width='3.5' stroke-linejoin='round'%3E%3Crect x='46' y='32' width='52' height='52'/%3E%3Crect x='46' y='32' width='52' height='52' transform='rotate(45 72 58)'/%3E%3C/g%3E%3Ccircle cx='72' cy='58' r='9' fill='%230B1F3B'/%3E%3Cpath d='M14 98 Q70 78 146 94' fill='none' stroke='%236B0F2B' stroke-width='4' stroke-linecap='round' stroke-dasharray='1 9'/%3E%3Cpath fill='%23F2A300' d='M128 10c1 9 5.6 13.6 14.6 14.6-9 1-13.6 5.6-14.6 14.6-1-9-5.6-13.6-14.6-14.6 9-1 13.6-5.6 14.6-14.6z'/%3E%3Cpath fill='%236B0F2B' d='M26 22c.6 5.2 3.3 7.9 8.5 8.5-5.2.6-7.9 3.3-8.5 8.5-.6-5.2-3.3-7.9-8.5-8.5 5.2-.6 7.9-3.3 8.5-8.5z'/%3E%3C/svg%3E");
+}
+:root{--orn-lattice-burg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%236B0F2B' stroke-opacity='0.1' stroke-width='1.3'%3E%3Crect x='12' y='12' width='24' height='24'/%3E%3Crect x='12' y='12' width='24' height='24' transform='rotate(45 24 24)'/%3E%3Ccircle cx='24' cy='24' r='5'/%3E%3Cpath d='M24 0v7M24 41v7M0 24h7M41 24h7M0 0l12 12M48 0L36 12M0 48l12-12M48 48L36 36'/%3E%3C/g%3E%3C/svg%3E");--orn-star8-sand:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23E8DCC6'%3E%3Crect x='5' y='5' width='14' height='14'/%3E%3Crect x='5' y='5' width='14' height='14' transform='rotate(45 12 12)'/%3E%3C/svg%3E")}
+:root[data-theme=dark]{--orn-lattice-burg:var(--orn-lattice-sand)}
+/* Border strip: burgundy band with sand stars, used under/over headers and bands */
+.orn-strip,.hd::before,.shell>header::before,body>header::before,.ft::before{content:"";display:block;height:12px;background:var(--wj-burgundy) var(--orn-strip-sand) center/24px 12px repeat-x}
+.shell>header::before,body>header::before{position:absolute;top:0;inset-inline:0}
+/* Section divider under headings: line · star · line */
+.orn-div{display:block;width:96px;height:16px;background:var(--accent);-webkit-mask:var(--orn-divider) center/contain no-repeat;mask:var(--orn-divider) center/contain no-repeat}
+/* Lattice overlay for burgundy/navy surfaces */
+.orn-lat{background-image:var(--orn-lattice-sand);background-size:48px 48px}
+/* Empty states: geometric doodle */
+.empty::before{width:132px;height:90px;background:var(--orn-empty) center/contain no-repeat;opacity:1;-webkit-mask:none;mask:none}
+/* Scroll reveal, CSS only, off for reduced motion */
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+ .rv,.feed>.card,.tl>li,.ol>li,.how li,.sec-h{animation:wj-rv linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+ @keyframes wj-rv{from{opacity:0;transform:translateY(24px)}}
+}}
+@media (forced-colors:active){.orn-strip,.hd::before,.shell>header::before,body>header::before,.ft::before,.orn-div{display:none}.empty::before{display:none}}

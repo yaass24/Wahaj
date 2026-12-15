@@ -323,4 +323,12 @@ a.stile:hover{border-color:var(--text-3)}
 }
 html.js-rv .rv{opacity:1}
 @media print{.tabbar,.shell>header,.demob,.annb,.netb{display:none!important}}
-.shell>header{border-top:4px solid var(--wj-burgundy)}
+.shell>header{border-top:0;padding-top:20px}
+
+/* ===== Ornament (زخارف), owner 2026-12-15 ===== */
+.tabbar,.shell>.tabbar{background-image:var(--orn-lattice-sand);background-size:48px 48px}
+@media (min-width:1024px){.v-auth .auth-art{position:relative;overflow:hidden;isolation:isolate;background-image:var(--orn-lattice-sand);background-size:48px 48px}
+ .v-auth .auth-art::after{content:"";position:absolute;z-index:-1;width:340px;aspect-ratio:1;inset-inline-end:-110px;bottom:-110px;background:var(--wj-sand);opacity:.4;-webkit-mask:var(--orn-rosette-mask) center/contain no-repeat;mask:var(--orn-rosette-mask) center/contain no-repeat}
+ .v-auth .auth-art li::before{background:var(--wj-gold)}}
+.coverwrap{background-image:var(--orn-lattice-burg);background-size:48px 48px}
+@media (forced-colors:active){.v-auth .auth-art::after{display:none}}
