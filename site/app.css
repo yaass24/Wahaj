@@ -96,6 +96,33 @@ body.has-tabs .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
 .ptab:hover,.navi:hover{color:var(--text)}
 .ptab.on,.navi.on{color:var(--accent);border-color:var(--accent);font-weight:600}
 .admtabs{flex-wrap:nowrap}
+/* Admin panel (redesign 2026-12-16): side menu ≥1024px, scrolling tabs below; queue counts; KPI cards */
+.admmain{min-width:0}
+#view .admh{font-family:var(--font-display);font-size:var(--fs-h2);line-height:var(--lh-head);margin:0 0 var(--s-4)}
+.admtabs .ptab{gap:6px}
+.admtabs .bi{width:16px;height:16px;flex:none}
+.admcount{min-width:22px;padding:1px 7px;border-radius:var(--r-pill);background:var(--accent);color:var(--on-accent);font-size:.75rem;font-weight:600;line-height:1.5;text-align:center}
+.admcount[hidden]{display:none}
+#adm>h3,.v-adm .trends>h3{font-family:var(--font-display);font-size:var(--fs-h3);line-height:var(--lh-head);margin:var(--s-6) 0 var(--s-3)}
+#adm>p.muted+h3,#adm>h3:first-child{margin-top:var(--s-2)}
+.akpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:12px;margin-bottom:var(--s-2)}
+.akpi{display:flex;flex-direction:column;gap:8px;min-height:var(--tap);padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);color:var(--text)!important;text-decoration:none}
+.akpi span{font-size:var(--fs-small);color:var(--text-2)}
+.akpi b{font-family:var(--font-display);font-size:1.75rem;line-height:1.15;font-variant-numeric:tabular-nums}
+a.akpi:hover{border-color:var(--line-strong)}
+.akpi.hot{background:var(--accent);border-color:var(--accent);color:var(--on-accent)!important}
+.akpi.hot span{color:var(--on-accent)}
+a.akpi.hot:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+@media (min-width:1024px){
+  .v-adm .admwrap{display:grid;grid-template-columns:248px minmax(0,1fr);gap:var(--s-8);align-items:start;max-width:1280px;margin-inline:auto}
+  .admtabs{flex-direction:column;gap:2px;overflow:visible;margin:0;padding:8px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);position:sticky;top:var(--s-6)}
+  .admtabs .ptab{gap:10px;padding:0 12px;margin:0;border:0;border-inline-start:3px solid transparent;border-radius:var(--r-md);font-size:var(--fs-small);color:var(--text-2)}
+  .admtabs .ptab:hover{background:var(--surface-2);color:var(--text)}
+  .admtabs .ptab.on{background:var(--accent-tint);color:var(--accent);border-inline-start-color:var(--accent)}
+  .admtabs .bi{width:18px;height:18px}
+  .akpis{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+  .admcount{margin-inline-start:auto}
+}
 
 /* ---------- Artwork: masonry, aspect ratios preserved ---------- */
 .wgrid{columns:2 150px;column-gap:12px}

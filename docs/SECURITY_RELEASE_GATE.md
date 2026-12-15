@@ -91,3 +91,5 @@ F-01..F-07 fixed (see SECURITY_AUDIT_REPORT.md). Evidence: DB 208 PASS, e2e 65 P
   - It replaces the Supabase client in the browser only when the user picks the demo, and sets the config URL to `https://demo.invalid`, so no real requests are made.
   - Sample images are inline SVG data URIs.
   - No secrets are involved. A visible banner and an exit control are shown.
+- Admin panel redesign (2026-12-16): presentation-only change in `site/app.js` and `site/app.css`. No new tables, functions, grants or RPCs; tabs are still filtered by `has_admin_permission` and every action is still authorised in the database. Menu counts reuse `admin_platform_stats`. Values are escaped and counts are numeric. Secret scan, unit tests and i18n pass; the local Postgres RLS suite did not run in this environment (no Postgres server), and nothing in the database changed.
+

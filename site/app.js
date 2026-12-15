@@ -996,7 +996,20 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEv
 async function isModerator(){ const { data } = await sb.rpc('has_admin_permission', { perm: 'moderation.manage' }); return !!data; }
 // Admin portal shell: tabs shown only for permissions the server confirms.
 const ADMIN_TABS = [['dash', null], ['reports', 'moderation.manage'], ['works', 'moderation.manage'], ['opps', 'moderation.manage'], ['verify', 'verification.skills'], ['suggest', 'taxonomy.manage'], ['cats', 'taxonomy.manage'], ['companies', 'verification.companies'], ['users', 'accounts.manage'], ['audit', 'audit.read'], ['settings', 'settings.manage']];
-let adminPerms = null;
+const ADMIN_ICONS = {
+  dash: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+  reports: '<path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/>',
+  works: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>',
+  opps: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>',
+  verify: '<path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  suggest: '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 2z"/>',
+  cats: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  companies: '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/>',
+  users: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><path d="M16 4a4 4 0 0 1 0 8"/><path d="M22 21c0-3-2-5.5-4-6.5"/>',
+  audit: '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
+};
+let adminPerms = null, admStats = null;
 async function loadAdminPerms(){
   if (adminPerms) return adminPerms;
   const perms = [...new Set(ADMIN_TABS.map(x => x[1]).filter(Boolean).concat(['admins.manage']))];
@@ -1012,20 +1025,29 @@ async function vAdmin(){
     return void ($('#adm').innerHTML = pend ? `<div class="banner" role="status">${t('adminNeedsMfa')}</div><a class="btn p" href="/app.html?settings=1#mfa">${t('mfaEnable')}</a>` : `<p class="banner bad" role="alert">${t('forbidden')}</p>`); }
   const tabs = ADMIN_TABS.filter(([, pm]) => !pm || pp[pm]);
   let tab = new URLSearchParams(location.search).get('tab') || 'dash'; if (!tabs.some(x => x[0] === tab)) tab = 'dash';
-  $('#admtabs').innerHTML = `<nav class="ptabs admtabs" aria-label="${t('modPanel')}">${tabs.map(([k]) => `<a class="ptab ${k === tab ? 'on' : ''}" ${k === tab ? 'aria-current="page"' : ''} href="/app.html?admin=1&tab=${k}">${t('adm_' + k)}</a>`).join('')}</nav>`;
+  // Admin redesign (2026-12-16): side menu with icons and queue counts on laptops, scrolling tabs on phones.
+  view.classList.add('v-wide', 'v-adm');
+  const shell = $('#admtabs'), body = $('#adm');
+  const wrap = document.createElement('div'); wrap.className = 'admwrap';
+  wrap.innerHTML = `<nav class="ptabs admtabs" aria-label="${t('modPanel')}">${tabs.map(([k]) => `<a class="ptab ${k === tab ? 'on' : ''}" ${k === tab ? 'aria-current="page"' : ''} href="/app.html?admin=1&tab=${k}"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true">${ADMIN_ICONS[k] || ''}</svg><span>${t('adm_' + k)}</span><b class="admcount" data-q="${k}" hidden></b></a>`).join('')}</nav><div class="admmain"><h2 class="admh">${t('adm_' + tab)}</h2></div>`;
+  shell.replaceWith(wrap); wrap.querySelector('.admmain').appendChild(body);
+  admStats = sb.rpc('admin_platform_stats').then(r => r.data || null, () => null);
+  admStats.then(st => { if (!st) return; const q = { reports: st.open_reports, verify: st.pending_skill_verifications, companies: st.pending_company_verifications };
+    wrap.querySelectorAll('.admcount').forEach(b => { const n = Number(q[b.dataset.q]) || 0; if (n > 0) { b.textContent = n > 99 ? '99+' : String(n); b.hidden = false; } }); });
   const fn = { works: adminWorks, opps: adminOpps, settings: adminSettings, cats: adminCategories, dash: adminDash, reports: adminReports, verify: adminVerify, suggest: adminSuggest, companies: window.adminCompanies, users: window.adminUsers, audit: window.adminAudit }[tab];
   if (typeof fn !== 'function') return void ($('#adm').innerHTML = `<p class="muted">${t('soon')}</p>`);
   return fn($('#adm'), pp);
 }
 async function adminDash(el, pp){
-  const [{ data: st }, { data: se }] = await Promise.all([sb.rpc('admin_platform_stats'), pp['audit.read'] ? sb.rpc('admin_security_events') : Promise.resolve({ data: null })]);
+  const [st, { data: se }] = await Promise.all([admStats || sb.rpc('admin_platform_stats').then(r => r.data, () => null), pp['audit.read'] ? sb.rpc('admin_security_events') : Promise.resolve({ data: null })]);
   if (!st) return void (el.innerHTML = `<p class="muted">${t('dashNote')}</p>`);
-  const tile = (k, v, href) => `<${href ? `a href="${href}"` : 'div'} class="stile"><b>${esc(String(v ?? '—'))}</b><span>${t('ps_' + k)}</span></${href ? 'a' : 'div'}>`;
-  el.innerHTML = `${window.WAHAJ_DEMO ? '' : `<p class="muted">${t('dashNote')}</p>`}<h2>${t('platformStats')}</h2><div class="stiles">
-      ${tile('users', st.users)}${tile('users_7d', st.users_7d)}${tile('companies', st.companies)}${tile('companies_verified', st.companies_verified)}
-      ${tile('works', st.works)}${tile('works_7d', st.works_7d)}${tile('messages_7d', st.messages_7d)}${tile('opportunities', st.opportunities)}${tile('applications_7d', st.applications_7d)}</div>
-    <h2>${t('queues')}</h2><div class="stiles">${tile('open_reports', st.open_reports, pp['moderation.manage'] ? '/app.html?admin=1&tab=reports' : '')}${tile('pending_skill_verifications', st.pending_skill_verifications, pp['verification.skills'] ? '/app.html?admin=1&tab=verify' : '')}${tile('pending_company_verifications', st.pending_company_verifications, pp['verification.companies'] ? '/app.html?admin=1&tab=companies' : '')}${tile('suspended', st.suspended)}</div>
-    ${se ? `<h2>${t('securityEvents')}</h2><div class="stiles">${tile('failed_logins_24h', se.failed_logins_24h)}${tile('reports_24h', se.reports_24h)}${tile('suspensions_7d', se.suspensions_7d)}${tile('role_changes_7d', se.role_changes_7d)}${tile('admins_total', se.admins_total)}${tile('admin_mfa', se.admin_mfa_required ? t('on') : t('off'))}</div><p class="hint">${t('securityNote')}</p>` : ''}`;
+  const kpi = (k, v, href, hot) => `<${href ? `a href="${href}"` : 'div'} class="akpi${hot ? ' hot' : ''}"><span>${t('ps_' + k)}</span><b>${esc(String(v ?? '—'))}</b></${href ? 'a' : 'div'}>`;
+  el.innerHTML = `${window.WAHAJ_DEMO ? '' : `<p class="muted">${t('dashNote')}</p>`}
+    <h3>${t('queues')}</h3><div class="akpis">${kpi('open_reports', st.open_reports, pp['moderation.manage'] ? '/app.html?admin=1&tab=reports' : '', Number(st.open_reports) > 0)}${kpi('pending_skill_verifications', st.pending_skill_verifications, pp['verification.skills'] ? '/app.html?admin=1&tab=verify' : '')}${kpi('pending_company_verifications', st.pending_company_verifications, pp['verification.companies'] ? '/app.html?admin=1&tab=companies' : '')}${kpi('suspended', st.suspended)}</div>
+    <h3>${t('platformStats')}</h3><div class="akpis">
+      ${kpi('users', st.users)}${kpi('users_7d', st.users_7d)}${kpi('companies', st.companies)}${kpi('companies_verified', st.companies_verified)}
+      ${kpi('works', st.works)}${kpi('works_7d', st.works_7d)}${kpi('messages_7d', st.messages_7d)}${kpi('opportunities', st.opportunities)}${kpi('applications_7d', st.applications_7d)}</div>
+    ${se ? `<h3>${t('securityEvents')}</h3><div class="akpis">${kpi('failed_logins_24h', se.failed_logins_24h)}${kpi('reports_24h', se.reports_24h)}${kpi('suspensions_7d', se.suspensions_7d)}${kpi('role_changes_7d', se.role_changes_7d)}${kpi('admins_total', se.admins_total)}${kpi('admin_mfa', se.admin_mfa_required ? t('on') : t('off'))}</div><p class="hint">${t('securityNote')}</p>` : ''}`;
   adminTrends(el);
 }
 async function adminCategories(el){
@@ -2085,12 +2107,12 @@ async function adminTrends(el){
   const box = document.createElement('section'); box.className = 'trends';
   const series = ['signups', 'works', 'reports', 'applications'];
   const col = { signups: '#0B1F3B', works: '#6B0F2B', reports: '#B42318', applications: '#5F6B7A' };
-  box.innerHTML = `<h2>${t('trend30')}</h2><div class="trgrid">` + series.map(k => {
+  box.innerHTML = `<h3>${t('trend30')}</h3><div class="trgrid">` + series.map(k => {
     const vals = data.map(r => Number(r[k]) || 0), max = Math.max(1, ...vals), total = vals.reduce((a, b) => a + b, 0), W = 300, H = 90, bw = W / vals.length;
     const bars = vals.map((v, i) => `<rect x="${(i * bw + 1).toFixed(1)}" y="${(H - (v / max) * (H - 4)).toFixed(1)}" width="${Math.max(1, bw - 2).toFixed(1)}" height="${((v / max) * (H - 4)).toFixed(1)}" rx="2" fill="${col[k]}"><title>${esc(String(data[i].day))}: ${v}</title></rect>`).join('');
     return `<figure class="trc"><figcaption><span>${t('tr_' + k)}</span><b>${total}</b></figcaption><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(t('tr_' + k))}: ${total}">${bars}</svg><div class="trax"><span>${esc(String(data[0].day).slice(5))}</span><span>${esc(String(data[data.length - 1].day).slice(5))}</span></div></figure>`;
   }).join('') + '</div>';
-  const firstH2 = el.querySelector('h2'); if (firstH2 && firstH2.nextElementSibling) firstH2.nextElementSibling.after(box); else el.appendChild(box);
+  const firstH = el.querySelector('h3'); if (firstH && firstH.nextElementSibling) firstH.nextElementSibling.after(box); else el.appendChild(box);
 }
 
 // ---------- Admin: list helpers ----------
