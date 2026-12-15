@@ -4,7 +4,7 @@
 // Deploy with "Verify JWT" OFF (public login endpoint). Uses env vars Supabase injects automatically.
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 
-const ALLOWED_ORIGINS = new Set(['https://wahaj.platformy.workers.dev']);
+const ALLOWED_ORIGINS = new Set(['https://wahaj.pro', 'https://www.wahaj.pro', 'https://wahaj.platformy.workers.dev']);
 const USERNAME_RE = /^[a-z0-9_]{3,30}$/;
 const GENERIC = { error: 'Invalid login credentials' };
 

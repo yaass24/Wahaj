@@ -25,7 +25,7 @@ Not tested here: the live Supabase project and live Cloudflare site (no network 
 1. SQL Editor → run `supabase/patches/2026-12-08-security-hardening.sql` once.
 2. Authentication → Providers → Email: keep **Confirm email** ON; set **Minimum password length** to 8.
 3. Advisors → **Security Advisor**: run and review (should report no RLS issues).
-4. Bot protection, in this order: (a) Cloudflare → Turnstile → add widget for wahaj.platformy.workers.dev, Managed mode; (b) put the **site key** in `site/config.js` → deploy; (c) Supabase → Authentication → Attack Protection → enable CAPTCHA, provider Turnstile, paste the **secret key**. Doing (c) before (b) would block all logins.
+4. Bot protection, in this order: (a) Cloudflare → Turnstile → add widget for wahaj.pro, Managed mode; (b) put the **site key** in `site/config.js` → deploy; (c) Supabase → Authentication → Attack Protection → enable CAPTCHA, provider Turnstile, paste the **secret key**. Doing (c) before (b) would block all logins.
 
 ## Rules
 Never ship the secret/service_role key to web or mobile. Never trust client-supplied roles. Report vulnerabilities privately to the owner.
