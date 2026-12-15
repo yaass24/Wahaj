@@ -679,6 +679,24 @@ select pg_temp.expect_fail($$select delete_my_account('DELETE')$$, 'anon cannot 
 select pg_temp.expect_fail($$select terms_accepted_at from profiles limit 1$$, 'terms fields are private');
 reset role;
 
+-- ===== Profile designer (0026) =====
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+update profiles set profile_design = '{"v":1,"template":"gallery","accent":"sand","header":"band","layout":"showcase","stats":false,"featured":null,"sections":["works","about","skills"]}' where id = auth.uid();
+select pg_temp.check((select profile_design->>'template' from profiles where id = auth.uid()) = 'gallery', 'owner saves own profile design');
+select pg_temp.expect_fail($$update profiles set profile_design = '{"v":1,"template":"gallery","accent":"#ff0000","header":"band","layout":"grid","stats":true,"sections":["works"]}' where id = auth.uid()$$, 'design rejects free-form colours');
+select pg_temp.expect_fail($$update profiles set profile_design = '{"v":1,"template":"gallery","accent":"navy","header":"band","layout":"grid","stats":true,"sections":["works"],"css":"body{}"}' where id = auth.uid()$$, 'design rejects unknown keys');
+select pg_temp.expect_fail($$update profiles set profile_design = '{"v":1,"template":"gallery","accent":"navy","header":"band","layout":"grid","stats":true,"sections":["about"]}' where id = auth.uid()$$, 'design cannot hide works');
+select pg_temp.expect_fail($$update profiles set profile_design = '{"v":1,"template":"gallery","accent":"navy","header":"band","layout":"grid","stats":true,"sections":["works","works"]}' where id = auth.uid()$$, 'design rejects duplicate sections');
+select pg_temp.expect_fail($$update profiles set profile_design = '{"v":1,"template":"gallery","accent":"navy","header":"band","layout":"grid","stats":true,"featured":"javascript:alert(1)","sections":["works"]}' where id = auth.uid()$$, 'design featured must be a uuid');
+update profiles set profile_design = '{"v":1,"template":"quiet","accent":"navy","header":"standard","layout":"grid","stats":true,"sections":["works"]}' where id = '22222222-2222-2222-2222-222222222222';
+select pg_temp.check((select profile_design from profiles where username = 'khalid') is null, 'cannot edit another profile design');
+reset role;
+select pg_temp.as_user(null);
+select pg_temp.check((select profile_design->>'accent' from profiles where username = 'noura') = 'sand', 'profile design is public (BR-03)');
+select pg_temp.check((select count(cover_key) + count(profile_template) >= 0 from profiles), 'cover and template are readable');
+select pg_temp.expect_fail($$update profiles set profile_design = null$$, 'anon cannot change designs');
+reset role;
+
 -- Default privileges: future objects are closed to clients
 create table public.zz_future_table (id int);
 create function public.zz_future_fn() returns int language sql as 'select 1';

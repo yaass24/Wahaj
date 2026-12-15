@@ -59,3 +59,11 @@
 - Logo kept (approved shape), recoloured fully navy (orange flick and gold star become navy); white variant for dark.
 - Like interaction renamed «وهّج / Spark»; database table `work_likes` unchanged, so all engagement records are preserved.
 - Dark theme follows the OS setting (no new settings UI added).
+
+## 2026-12-15 — Talents design their own profile (owner: «ابي الشخص يصمم بروفايله بنفسه ويكون فيه تمبلتس»)
+- New screen «صمّم ملفك / Design your profile» (`/app.html?design=1`, from My profile and Edit profile). Six ready templates (Classic, Gallery, Résumé, Story, Studio, Quiet), then the talent changes: colour tone (burgundy / navy / sand — official palette only), header (beside photo, centred, two columns, colour band), works layout (masonry, square grid, list, large showcase), section order and visibility (arrow buttons, keyboard accessible; works always shown), a featured work and the numbers row. Live preview with phone/desktop sizes; nothing is public until «حفظ ونشر».
+- Explored and rejected: a free drag-and-drop block canvas (hard to keep accessible, moderatable and on-brand) and colour-only skins (not real self-design). Chosen: structured composer of enumerated choices.
+- Migration 0026 (additive): `profiles.profile_design jsonb`, CHECK-validated by `profile_design_valid()` (enumerated values only, ≤1 KB, no free text/URLs/CSS). Owner-only update via existing RLS; public read like the rest of the profile (BR-03).
+- Fix: `cover_key` and `profile_template` (0019/0020) had no SELECT grant, so covers and the old 4 templates never loaded. 0026 grants them. Old templates map to the new ones (minimal→Quiet, creative→Gallery, professional→Résumé).
+- Desktop (owner: «لابتوب غير جوال»): individual public profiles now use a wide portfolio composition on laptops (up to 1280px; identity and numbers side by side, two-column sections, 4-column works) instead of a narrow phone column; the duplicated name in the top bar is visually hidden. Phones unchanged in structure. Layout uses container queries so the designer preview matches.
+- Company profiles keep their existing layout.
