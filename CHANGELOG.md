@@ -1,5 +1,6 @@
 # Changelog
 ## 2026-12-15 (hero ornament panels)
+- Night mode accent is now the logo gold #F2A300 instead of light pink (8.8:1 on the night background); burgundy stays for fills and navigation.
 - Hero mosaic without works now shows gypsum ornament panels instead of blank sand tiles; removed the half-hidden rosette behind the mosaic and the extra lattice behind the hero.
 ## 2026-12-15 (Al-Ahsa ornaments)
 - Ornaments redrawn in an Al-Ahsa gypsum style: triangle bands, petal-arch bands, four-leaf tile lattice and medallions, flower dividers.
