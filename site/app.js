@@ -183,7 +183,7 @@ async function setupGoogle(){
 // Website (≥1024px): sign-in pages get a two-panel layout (art panel + form); phones show the form only.
 function authWrap(html){
   view.classList.add('v-auth');
-  return `<aside class="auth-art" aria-hidden="true"><img class="aa-logo" src="/logo-navy.png" alt="" width="132" height="44">
+  return `<aside class="auth-art" aria-hidden="true"><img class="aa-logo" src="/logo-white.png" alt="" width="132" height="44">
   <div><h2>${t('authArtH')}</h2><p class="aa-en" lang="${L === 'ar' ? 'en' : 'ar'}" dir="${L === 'ar' ? 'ltr' : 'rtl'}">${L === 'ar' ? 'Every talent has a spark' : 'لكل موهبة وهج'}</p></div>
   <ul><li>${esc(t('authArt1'))}</li><li>${esc(t('authArt2'))}</li><li>${esc(t('authArt3'))}</li></ul><small>${esc(t('authArtFoot'))}</small></aside><div class="auth-form">${html}</div>`;
 }

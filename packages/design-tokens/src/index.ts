@@ -37,7 +37,7 @@ export const color = {
 export const colorDark = {
   bg: '#0A1424', surface: '#0F1D33', surface2: '#14243D', text: '#F3F1EC', textMuted: '#C3CAD5', textSubtle: '#A3ADBB',
   border: '#21324D', field: '#6F7E96', primary: '#F3F1EC', onPrimary: palette.navy, accent: '#E6A9BC', onAccent: palette.navy,
-  accentTint: '#2A1520', navBg: '#3D0818', navFg: palette.white,
+  accentTint: '#2A1520', navBg: palette.burgundy, navFg: palette.white,
 } as const;
 
 export * from './typography';
