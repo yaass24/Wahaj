@@ -96,7 +96,7 @@ body.has-tabs .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
 .ptab:hover,.navi:hover{color:var(--text)}
 .ptab.on,.navi.on{color:var(--accent);border-color:var(--accent);font-weight:600}
 .admtabs{flex-wrap:nowrap}
-/* Admin panel (redesign 2026-12-16): side menu ≥1024px, scrolling tabs below; queue counts; KPI cards */
+/* Admin panel (redesign 2026-12-16): side menu ≥1200px, scrolling tabs below; queue counts; KPI cards */
 .admmain{min-width:0}
 #view .admh{font-family:var(--font-display);font-size:var(--fs-h2);line-height:var(--lh-head);margin:0 0 var(--s-4)}
 .admtabs .ptab{gap:6px}
@@ -113,7 +113,7 @@ a.akpi:hover{border-color:var(--line-strong)}
 .akpi.hot{background:var(--accent);border-color:var(--accent);color:var(--on-accent)!important}
 .akpi.hot span{color:var(--on-accent)}
 a.akpi.hot:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
-@media (min-width:1024px){
+@media (min-width:1200px){ /* below this the site sidebar leaves too little room for a second menu */
   .v-adm .admwrap{display:grid;grid-template-columns:248px minmax(0,1fr);gap:var(--s-8);align-items:start;max-width:1280px;margin-inline:auto}
   .admtabs{flex-direction:column;gap:2px;overflow:visible;margin:0;padding:8px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);position:sticky;top:var(--s-6)}
   .admtabs .ptab{gap:10px;padding:0 12px;margin:0;border:0;border-inline-start:3px solid transparent;border-radius:var(--r-md);font-size:var(--fs-small);color:var(--text-2)}
@@ -247,6 +247,11 @@ a.statlink:hover{background:var(--surface-2)}
 .ctop{display:flex;justify-content:space-between;gap:8px}.ctop time{font-size:var(--fs-meta);color:var(--text-3);flex:none}
 .cprev{color:var(--text-3);font-size:var(--fs-small);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .crow.unread .cprev{color:var(--text);font-weight:500}
+/* Mixed-language titles (2026-12-16): an Arabic title on the English page (or the reverse) keeps its own reading order
+   but lines up with the page like the text around it; list meta lines that carry a name wrap instead of being cut. */
+html[dir=ltr] b[dir=auto],html[dir=ltr] strong[dir=auto]{text-align:left}
+html[dir=rtl] b[dir=auto],html[dir=rtl] strong[dir=auto]{text-align:right}
+.cprev.cwrap{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.6}
 .crow.unread,.nrow.new{background:var(--accent-tint)}
 .crow .badge-n{position:static;border:0}
 .nrow .ntext{flex:1;min-width:0}.nrow .ntext a{color:var(--text)!important;font-weight:600;text-decoration:none}

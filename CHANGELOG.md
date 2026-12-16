@@ -1,4 +1,8 @@
 # Changelog
+## 2026-12-16 (device polish)
+- Opportunities list: the company name comes first and the details line wraps on phones instead of being cut off.
+- Titles in another language (an Arabic title on the English page, or the reverse) now line up with the page.
+- Admin panel: the side menu starts at 1200px; between 1024 and 1199px the sections stay as tabs so the content keeps its width.
 ## 2026-12-16 (Other talent type)
 - Talent types gain «أخرى / Other», always listed last, for talents and hobbies that fit no category.
 - Talent types are now listed in their set order (admin «position»), not alphabetically by the English name.
