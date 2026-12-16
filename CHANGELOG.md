@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-16 (official contact email)
+- Terms, privacy, community guidelines, support, child safety and account deletion pages now list the official address Wahaj@wahaj.pro (as a mail link) instead of the owner's personal email.
 ## 2026-12-16 (device polish)
 - Opportunities list: the company name comes first and the details line wraps on phones instead of being cut off.
 - Titles in another language (an Arabic title on the English page, or the reverse) now line up with the page.
