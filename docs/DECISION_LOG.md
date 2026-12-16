@@ -77,3 +77,6 @@
 ## 2026-12-16 — «أخرى / Other» talent type (owner: «والهوايات مادري مواهب نحط اخرى»)
 - One new category row `other` (position 999) so anyone whose talent or hobby fits no category can still pick a type. Migration 0027 is data only.
 - Category lists now follow `position` (then English name), so «Other» stays last in Arabic and English and admins control the order.
+
+## 2026-12-16 — Official contact email (owner)
+- Wahaj@wahaj.pro is the public contact for support, appeals, privacy, child safety and account deletion. The owner's personal address no longer appears anywhere in the site or docs.
