@@ -18,3 +18,6 @@
 | D14 | Settings | Medium | Blocked list crashed when RPC returned no data | null-safe list | e2e | FIXED AND RETESTED |
 | D15 | My profile | Low (a11y) | Works filter chips < 44px | min-height 44px | e2e target check | FIXED AND RETESTED |
 | D16 | Work detail | Low (HCI) | Like/save/share placed under report/block | primary actions first | screenshot review | FIXED |
+| D17 | Opportunities (phone) | Medium | Meta line cut off with «…», hiding the company name | company first, line wraps | screenshot review 320/390 | FIXED AND RETESTED |
+| D18 | Lists (mixed language) | Low | Arabic title on the English page (or the reverse) aligned to the opposite side from its meta line | titles align with the page, keep their own reading order | screenshot review 1440 en | FIXED AND RETESTED |
+| D19 | Admin (1024px) | Low | App sidebar + admin side menu left ~500px for content | admin side menu from 1200px; tabs below | screenshot review 1024 | FIXED AND RETESTED |

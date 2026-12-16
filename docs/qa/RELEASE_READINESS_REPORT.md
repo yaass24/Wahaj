@@ -37,3 +37,9 @@ Open items:
 - Patches 0024 and 0025 must be run on production Supabase. Until they are, the new admin tabs show a "needs database update" notice.
 - Not tested against real Supabase from here.
 - Demo data resets on a full page reload; it is kept only during in-app navigation.
+
+## Update 2026-12-16 (branch fix/responsive-polish)
+- Production database: all patches through 2026-12-16 are applied (checked on the live project; profile-design 0026 and Other category 0027 applied today).
+- Public crawl 125 checks, signed-in crawl 264 checks (320/390/768/1280) and 132 checks (1024/1440): no issues. e2e: 77 PASS, 0 FAIL. Unit 21 PASS. i18n OK.
+- Screenshot review of 12 main screens at 320, 390, 820, 1024 and 1440 (ar and en): D17–D19 fixed.
+- Owner-only items still open: first super admin + admin two-step verification, leaked-password protection, Turnstile, legal identity, backups, native apps.
